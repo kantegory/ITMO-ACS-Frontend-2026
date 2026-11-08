@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-08",
+  "sources": [
+    {
+      "source": "course/README.md",
+      "purpose": "confirmed course requirements",
+      "sha256": "6c3a47e9f4064dab35414d703139d352349990e30de81456d3c7ea09b5066d88"
+    },
+    {
+      "source": "hw1-report-template.txt",
+      "purpose": "confirmed report template",
+      "sha256": "26025e9497730a109af7e79212a7a83a669f4bf4d276f54f54334ebd91f513c4"
+    },
+    {
+      "source": "https://flexboxfroggy.com/js/levels.js",
+      "purpose": "public game level definitions",
+      "sha256": "a37500d98aa9b9588050a8ca310ca92bef03740ddab51e09bdc65cb99f0124cc"
+    },
+    {
+      "source": "https://cssgridgarden.com/js/levels.js",
+      "purpose": "public game level definitions",
+      "sha256": "1f4f10ff085b981a46ce14f7b18552c8aaa4b525c79b465c6643619b20fb2fc4"
+    },
+    {
+      "source": "https://codeload.github.com/pcottle/learnGitBranching/tar.gz/refs/heads/main",
+      "purpose": "public game source archive",
+      "sha256": "114013db49ee6b34a94c7b4892c39932dd38a7a06974094c66d0e9e33bc710eb"
+    }
+  ]
+}
