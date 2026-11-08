@@ -1,0 +1,545 @@
+{
+  "timestamp": "2026-11-08T13:28:23.074Z",
+  "browser": "151.0.7922.34",
+  "axe": "4.14.0",
+  "results": [
+    {
+      "page": "index",
+      "theme": "light",
+      "violations": [],
+      "passes": 25,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 25 мин</span>",
+                      "target": [
+                        ".visual-1 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-1\">\n                  <span class=\"food-emoji\" aria-hidden=\"true\">🍝</span><span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 25 мин</span>\n                </div>",
+                      "target": [
+                        ".visual-1"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 25 мин</span>",
+              "target": [
+                ".visual-1 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 15 мин</span>",
+                      "target": [
+                        ".visual-2 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-2\">\n                  <span class=\"food-emoji\" aria-hidden=\"true\">🥗</span><span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 15 мин</span>\n                </div>",
+                      "target": [
+                        ".visual-2"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 15 мин</span>",
+              "target": [
+                ".visual-2 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 20 мин</span>",
+                      "target": [
+                        ".visual-3 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-3\">\n                  <span class=\"food-emoji\" aria-hidden=\"true\">🥞</span><span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 20 мин</span>\n                </div>",
+                      "target": [
+                        ".visual-3"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\"><i class=\"bi bi-clock\" aria-hidden=\"true\"></i> 20 мин</span>",
+              "target": [
+                ".visual-3 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "page": "search",
+      "theme": "light",
+      "violations": [],
+      "passes": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+                      "target": [
+                        "#type"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+              "target": [
+                "#type"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+                      "target": [
+                        "#difficulty"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+              "target": [
+                "#difficulty"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+                      "target": [
+                        "#time"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+              "target": [
+                "#time"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">25 мин</span>",
+                      "target": [
+                        ".visual-1 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-1\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🍝</span><span class=\"time-pill\">25 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-1"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">25 мин</span>",
+              "target": [
+                ".visual-1 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">15 мин</span>",
+                      "target": [
+                        ".visual-2 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-2\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🥗</span><span class=\"time-pill\">15 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-2"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">15 мин</span>",
+              "target": [
+                ".visual-2 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">20 мин</span>",
+                      "target": [
+                        ".visual-3 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-3\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🥞</span><span class=\"time-pill\">20 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-3"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">20 мин</span>",
+              "target": [
+                ".visual-3 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">40 мин</span>",
+                      "target": [
+                        ".visual-4 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-4\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🥣</span><span class=\"time-pill\">40 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-4"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">40 мин</span>",
+              "target": [
+                ".visual-4 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">35 мин</span>",
+                      "target": [
+                        ".visual-5 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-5\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🍳</span><span class=\"time-pill\">35 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-5"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">35 мин</span>",
+              "target": [
+                ".visual-5 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "9.4pt (12.48px)",
+                    "fontWeight": "bold",
+                    "messageKey": "bgGradient",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span class=\"time-pill\">60 мин</span>",
+                      "target": [
+                        ".visual-6 > .time-pill"
+                      ]
+                    },
+                    {
+                      "html": "<div class=\"recipe-visual visual-6\">\n                    <span class=\"food-emoji\" aria-hidden=\"true\">🍰</span><span class=\"time-pill\">60 мин</span>\n                  </div>",
+                      "target": [
+                        ".visual-6"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background gradient"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"time-pill\">60 мин</span>",
+              "target": [
+                ".visual-6 > .time-pill"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "page": "login",
+      "theme": "light",
+      "violations": [],
+      "passes": 23,
+      "incomplete": [],
+      "errors": []
+    },
+    {
+      "page": "register",
+      "theme": "light",
+      "violations": [],
+      "passes": 24,
+      "incomplete": [],
+      "errors": []
+    },
+    {
+      "page": "recipe",
+      "theme": "light",
+      "violations": [],
+      "passes": 27,
+      "incomplete": [],
+      "errors": []
+    },
+    {
+      "page": "profile",
+      "theme": "light",
+      "violations": [],
+      "passes": 24,
+      "incomplete": [],
+      "errors": []
+    },
+    {
+      "page": "community",
+      "theme": "light",
+      "violations": [],
+      "passes": 24,
+      "incomplete": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-08T13:07:31.403Z",
+  "browser": "chromium",
+  "checks": [
+    {
+      "name": "Favorite exposes state and announces both transitions",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\nnull !== 'false'\n"
+    },
+    {
+      "name": "Skip link reaches main with keyboard",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "name": "Filtering announces empty state and reset restores six recipes",
+      "passed": false,
+      "error": "The input did not match the regular expression /0 рецептов/. Input:\n\n'0 рецепта'\n"
+    },
+    {
+      "name": "Invalid form focuses email and describes error; valid submission clears state",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n'' !== 'email'\n"
+    },
+    {
+      "name": "Comment submission preserves literal user text and announces addition",
+      "passed": false,
+      "error": "locator.textContent: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n"
+    },
+    {
+      "name": "Tabs work with keyboard and modal returns focus",
+      "passed": false,
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Редактировать профиль' }) to be visible\u001b[22m\n"
+    }
+  ]
+}

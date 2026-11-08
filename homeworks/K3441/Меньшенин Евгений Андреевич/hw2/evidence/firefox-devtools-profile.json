@@ -1,0 +1,2592 @@
+{
+  "page": "profile",
+  "url": "http://127.0.0.1:8766/hw2/profile.html",
+  "state": {
+    "state": {
+      "enabled": true
+    },
+    "from": "server1.conn0.child14/accessibilityActor12"
+  },
+  "requestedTypes": [
+    "CONTRAST",
+    "KEYBOARD",
+    "TEXT_LABEL"
+  ],
+  "completion": {
+    "type": "audit-event",
+    "audit": {
+      "type": "completed",
+      "ancestries": [
+        [
+          {
+            "accessible": {
+              "actor": "server1.conn0.child14/accessible41",
+              "role": "generic",
+              "name": null,
+              "useChildTargetToFetchChildren": false,
+              "childCount": 11,
+              "checks": {
+                "CONTRAST": null,
+                "KEYBOARD": null,
+                "TEXT_LABEL": null
+              }
+            },
+            "children": [
+              {
+                "actor": "server1.conn0.child14/accessible42",
+                "role": "heading",
+                "level": "1",
+                "name": "Мария Петрова",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible43",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible44",
+                "role": "paragraph",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible45",
+                "role": "button",
+                "name": "Редактировать профиль",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible46",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible47",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible48",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible49",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible50",
+                "role": "button",
+                "name": "Новый рецепт",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible51",
+                "role": "tablist",
+                "name": "Рецепты в личном кабинете",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 3,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible52",
+                "role": "tabpanel",
+                "name": "Сохранённые",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": {
+                    "score": "WARNING",
+                    "issue": "FOCUSABLE_NO_SEMANTICS"
+                  },
+                  "TEXT_LABEL": null
+                }
+              }
+            ]
+          },
+          {
+            "accessible": {
+              "actor": "server1.conn0.child14/accessible22",
+              "role": "main",
+              "name": null,
+              "useChildTargetToFetchChildren": false,
+              "childCount": 1,
+              "checks": {
+                "CONTRAST": null,
+                "KEYBOARD": null,
+                "TEXT_LABEL": null
+              }
+            },
+            "children": [
+              {
+                "actor": "server1.conn0.child14/accessible41",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 11,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              }
+            ]
+          },
+          {
+            "accessible": {
+              "actor": "server1.conn0.child14/accessible19",
+              "role": "document",
+              "name": "Моя кухня — Ложка",
+              "useChildTargetToFetchChildren": false,
+              "childCount": 5,
+              "checks": {
+                "CONTRAST": null,
+                "KEYBOARD": null,
+                "TEXT_LABEL": null
+              }
+            },
+            "children": [
+              {
+                "actor": "server1.conn0.child14/accessible20",
+                "role": "link",
+                "name": "Перейти к содержимому",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible21",
+                "role": "navigation",
+                "name": "Главная навигация",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 2,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible22",
+                "role": "main",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible23",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 0,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              {
+                "actor": "server1.conn0.child14/accessible24",
+                "role": "status",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 0,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "from": "server1.conn0.child14/accessiblewalker18"
+  },
+  "events": [
+    {
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible19"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible20"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible21"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible26"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible27"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible29"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible31"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible34"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible32"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible36"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible33"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible38"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible30"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible22"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible41"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible42"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible43"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible44"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible45"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible46"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible57"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible47"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible60"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible48"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible63"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible49"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible67"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible50"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible51"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible70"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible71"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible72"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": {
+          "score": "WARNING",
+          "issue": "FOCUSABLE_NO_SEMANTICS"
+        },
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible52"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible76"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible78"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible80"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible81"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible77"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible84"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible86"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible87"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible23"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": null,
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible24"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 1,
+          "completed": 1
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 3,
+          "completed": 2
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 4,
+          "completed": 3
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 6,
+          "completed": 4
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 7,
+          "completed": 5
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 8,
+          "completed": 6
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 10,
+          "completed": 7
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 11,
+          "completed": 8
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 13,
+          "completed": 9
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 14,
+          "completed": 10
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 15,
+          "completed": 11
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 17,
+          "completed": 12
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 18,
+          "completed": 13
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 20,
+          "completed": 14
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 21,
+          "completed": 15
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 23,
+          "completed": 16
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 24,
+          "completed": 17
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 25,
+          "completed": 18
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 27,
+          "completed": 19
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 28,
+          "completed": 20
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 30,
+          "completed": 21
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 31,
+          "completed": 22
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 32,
+          "completed": 23
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 34,
+          "completed": 24
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 35,
+          "completed": 25
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 37,
+          "completed": 26
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 38,
+          "completed": 27
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 39,
+          "completed": 28
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 41,
+          "completed": 29
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 42,
+          "completed": 30
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 44,
+          "completed": 31
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 45,
+          "completed": 32
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 46,
+          "completed": 33
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 48,
+          "completed": 34
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 49,
+          "completed": 35
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 51,
+          "completed": 36
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 52,
+          "completed": 37
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 54,
+          "completed": 38
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 55,
+          "completed": 39
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 56,
+          "completed": 40
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 58,
+          "completed": 41
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 59,
+          "completed": 42
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 61,
+          "completed": 43
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "selectable text",
+        "opaque",
+        "enabled",
+        "sensitive"
+      ],
+      "from": "server1.conn0.child14/accessible26"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "selectable text",
+        "opaque",
+        "enabled",
+        "sensitive"
+      ],
+      "from": "server1.conn0.child14/accessible34"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "opaque",
+        "enabled",
+        "sensitive"
+      ],
+      "from": "server1.conn0.child14/accessible30"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "selectable text",
+        "opaque",
+        "enabled",
+        "sensitive"
+      ],
+      "from": "server1.conn0.child14/accessible81"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "selectable text",
+        "opaque",
+        "enabled",
+        "sensitive"
+      ],
+      "from": "server1.conn0.child14/accessible87"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 8.945751587933865,
+          "color": [
+            47,
+            75,
+            62,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible28"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 62,
+          "completed": 44
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.03682541385029,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible35"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 63,
+          "completed": 45
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.03682541385029,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible37"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 65,
+          "completed": 46
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 19.65255117416382,
+          "color": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible39"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 66,
+          "completed": 47
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 5.9643131702801195,
+          "color": [
+            163,
+            63,
+            37,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible40"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 68,
+          "completed": 48
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible53"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 69,
+          "completed": 49
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 6.012145633666629,
+          "color": [
+            88,
+            101,
+            94,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible54"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 70,
+          "completed": 50
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible55"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 72,
+          "completed": 51
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 6.273103562101183,
+          "color": [
+            163,
+            63,
+            37,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible56"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 73,
+          "completed": 52
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible59"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 75,
+          "completed": 53
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible58"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 76,
+          "completed": 54
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible62"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 77,
+          "completed": 55
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible61"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 79,
+          "completed": 56
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible65"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 80,
+          "completed": 57
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 11.527468684535702,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            247,
+            242,
+            232,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible64"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 82,
+          "completed": 58
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "min": 8.048115691113528,
+          "max": 8.118688661092303,
+          "color": [
+            132,
+            48,
+            28,
+            1
+          ],
+          "backgroundColorMin": [
+            250,
+            246,
+            238,
+            1
+          ],
+          "backgroundColorMax": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA",
+          "scoreMin": "AAA",
+          "scoreMax": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible66"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 83,
+          "completed": 59
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "min": 11.932193427820033,
+          "max": 12.03682541385029,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColorMin": [
+            250,
+            246,
+            238,
+            1
+          ],
+          "backgroundColorMax": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA",
+          "scoreMin": "AAA",
+          "scoreMax": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible68"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 85,
+          "completed": 60
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 6.373247700305846,
+          "color": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "backgroundColor": [
+            163,
+            63,
+            37,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible69"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 86,
+          "completed": 61
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 9.559104142854588,
+          "color": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "backgroundColor": [
+            47,
+            75,
+            62,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible73"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 87,
+          "completed": 62
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.03682541385029,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible74"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 89,
+          "completed": 63
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.03682541385029,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            251,
+            247,
+            239,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible75"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 90,
+          "completed": 64
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 8.114412687832173,
+          "color": [
+            47,
+            75,
+            62,
+            1
+          ],
+          "backgroundColor": [
+            232,
+            238,
+            232,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible79"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 92,
+          "completed": 65
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible82"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 93,
+          "completed": 66
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible83"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 94,
+          "completed": 67
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 8.114412687832173,
+          "color": [
+            47,
+            75,
+            62,
+            1
+          ],
+          "backgroundColor": [
+            232,
+            238,
+            232,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible85"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 96,
+          "completed": 68
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": true,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible88"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 97,
+          "completed": 69
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.660007988223727,
+          "color": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "backgroundColor": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible89"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 99,
+          "completed": 70
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audited",
+      "audit": {
+        "CONTRAST": {
+          "value": 12.862112987303346,
+          "color": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "backgroundColor": [
+            38,
+            53,
+            47,
+            1
+          ],
+          "isLargeText": false,
+          "score": "AAA"
+        },
+        "KEYBOARD": null,
+        "TEXT_LABEL": null
+      },
+      "from": "server1.conn0.child14/accessible25"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "progress",
+        "progress": {
+          "total": 71,
+          "percentage": 100,
+          "completed": 71
+        }
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "audit-event",
+      "audit": {
+        "type": "completed",
+        "ancestries": [
+          [
+            {
+              "accessible": {
+                "actor": "server1.conn0.child14/accessible41",
+                "role": "generic",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 11,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              "children": [
+                {
+                  "actor": "server1.conn0.child14/accessible42",
+                  "role": "heading",
+                  "level": "1",
+                  "name": "Мария Петрова",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible43",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible44",
+                  "role": "paragraph",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible45",
+                  "role": "button",
+                  "name": "Редактировать профиль",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible46",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible47",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible48",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible49",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible50",
+                  "role": "button",
+                  "name": "Новый рецепт",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible51",
+                  "role": "tablist",
+                  "name": "Рецепты в личном кабинете",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 3,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible52",
+                  "role": "tabpanel",
+                  "name": "Сохранённые",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": {
+                      "score": "WARNING",
+                      "issue": "FOCUSABLE_NO_SEMANTICS"
+                    },
+                    "TEXT_LABEL": null
+                  }
+                }
+              ]
+            },
+            {
+              "accessible": {
+                "actor": "server1.conn0.child14/accessible22",
+                "role": "main",
+                "name": null,
+                "useChildTargetToFetchChildren": false,
+                "childCount": 1,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              "children": [
+                {
+                  "actor": "server1.conn0.child14/accessible41",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 11,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                }
+              ]
+            },
+            {
+              "accessible": {
+                "actor": "server1.conn0.child14/accessible19",
+                "role": "document",
+                "name": "Моя кухня — Ложка",
+                "useChildTargetToFetchChildren": false,
+                "childCount": 5,
+                "checks": {
+                  "CONTRAST": null,
+                  "KEYBOARD": null,
+                  "TEXT_LABEL": null
+                }
+              },
+              "children": [
+                {
+                  "actor": "server1.conn0.child14/accessible20",
+                  "role": "link",
+                  "name": "Перейти к содержимому",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible21",
+                  "role": "navigation",
+                  "name": "Главная навигация",
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 2,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible22",
+                  "role": "main",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 1,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible23",
+                  "role": "generic",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 0,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                },
+                {
+                  "actor": "server1.conn0.child14/accessible24",
+                  "role": "status",
+                  "name": null,
+                  "useChildTargetToFetchChildren": false,
+                  "childCount": 0,
+                  "checks": {
+                    "CONTRAST": null,
+                    "KEYBOARD": null,
+                    "TEXT_LABEL": null
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "from": "server1.conn0.child14/accessiblewalker18"
+    },
+    {
+      "type": "statesChange",
+      "states": [
+        "focusable",
+        "linked",
+        "traversed",
+        "selectable text",
+        "opaque",
+        "enabled",
+        "sensitive",
+        "current"
+      ],
+      "from": "server1.conn0.child14/accessible38"
+    }
+  ]
+}
