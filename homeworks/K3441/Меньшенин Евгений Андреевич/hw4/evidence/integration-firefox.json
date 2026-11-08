@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-08T13:30:58.500Z",
+  "browser": "firefox",
+  "checks": [
+    {
+      "name": "Favorite exposes state and announces both transitions",
+      "passed": true
+    },
+    {
+      "name": "Skip link reaches main with keyboard",
+      "passed": true
+    },
+    {
+      "name": "Filtering announces empty state and reset restores six recipes",
+      "passed": true
+    },
+    {
+      "name": "Invalid form focuses email and describes error; valid submission clears state",
+      "passed": true
+    },
+    {
+      "name": "Comment submission preserves literal user text and announces addition",
+      "passed": true
+    },
+    {
+      "name": "Follow keeps author context and visible label; like count name stays current",
+      "passed": true
+    },
+    {
+      "name": "Tabs work with keyboard and modal returns focus",
+      "passed": true
+    },
+    {
+      "name": "System theme, explicit preference across pages, reset and changing OS preference",
+      "passed": true
+    },
+    {
+      "name": "Shared SVG icons have rendered geometry",
+      "passed": true
+    },
+    {
+      "name": "Mobile menu sprite renders and opens navigation",
+      "passed": true
+    }
+  ]
+}
