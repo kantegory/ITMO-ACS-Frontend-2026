@@ -1,0 +1,26 @@
+
+> lozhka-notes-hw5@1.0.0 test
+> vitest run && node --test server/server.test.js
+
+
+ RUN  v4.1.12 /Users/mezhendosina/yeba/frontend/homeworks/K3441/Меньшенин Евгений Андреевич/hw5
+
+(node:16035) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  16:18:41
+   Duration  565ms (transform 80ms, setup 0ms, import 169ms, tests 68ms, environment 204ms)
+
+✔ GET /notes returns JSON and browser CORS headers (22.844708ms)
+✔ POST /notes validates, assigns id, persists to disk and appears in GET (9.59575ms)
+✔ invalid and malformed POST requests do not change the data (7.318709ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.23825

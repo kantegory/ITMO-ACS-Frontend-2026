@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-11-08T13:19:36.860Z",
+  "browser": "Chromium 151.0.7922.34",
+  "baseURL": "http://127.0.0.1:8080/",
+  "viewport": {
+    "desktop": "1440×1150",
+    "mobile": "390×844"
+  },
+  "checks": [
+    "mounted GET renders the real API notes and NoteCard props",
+    "real POST 201 followed by GET renders the created note and clears both inputs",
+    "empty second submission does not reuse the cleared reactive model or create a duplicate",
+    "after reload, Pinia persistence keeps cards visible when API requests are blocked",
+    "retry recovers the real API list",
+    "real GET [] displays the empty state and replaces the cached list",
+    "390px mobile viewport has no horizontal overflow",
+    "no uncaught browser JavaScript errors"
+  ],
+  "screenshots": 8,
+  "pageErrors": [],
+  "note": "Offline scenario blocks API requests in Playwright; empty state uses a temporary empty local database. Original database restored."
+}
