@@ -141,7 +141,7 @@ function initSearchPage() {
     if (!container) return;
 
     const filters = {
-        query: document.getElementById('search-query'), // <-- Новое поле поиска в навбаре
+        query: document.getElementById('search-query'),
         type: document.getElementById('filter-type'),
         city: document.getElementById('filter-city'),
         price: document.getElementById('filter-price'),
@@ -153,13 +153,13 @@ function initSearchPage() {
     });
 
     function render() {
-        const q = (filters.query.value || '').toLowerCase().trim(); // <-- Текст из поиска
+        const q = (filters.query.value || '').toLowerCase().trim();
         const type = filters.type.value;
         const city = filters.city.value;
         const maxPrice = Number(filters.price.value) || Infinity;
 
         const list = properties.filter(p => {
-            const matchQuery = !q || p.title.toLowerCase().includes(q); // <-- Фильтр по названию
+            const matchQuery = !q || p.title.toLowerCase().includes(q);
             const matchType = !type || p.type === type;
             const matchCity = !city || p.city === city;
             const matchPrice = p.price <= maxPrice;
