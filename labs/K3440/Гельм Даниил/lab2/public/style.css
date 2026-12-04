@@ -1,0 +1,20 @@
+body {
+  background-color: #f5f5f5;
+}
+
+.site-header {
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+a {
+  color: #084298;
+}
