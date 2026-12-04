@@ -1,0 +1,81 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  line-height: 1;
+  border: 1px solid transparent;
+  vertical-align: middle;
+  width: fit-content;
+}
+
+.sm {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  padding: 4px 10px;
+  min-height: 24px;
+}
+
+.md {
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  padding: 6px 12px;
+  min-height: 32px;
+}
+
+.green {
+  background: var(--color-badge-green-bg);
+  color: var(--color-primary-darker);
+}
+
+.blue {
+  background: var(--color-badge-blue-bg);
+  color: #075985;
+}
+
+.orange {
+  background: var(--color-badge-orange-bg);
+  color: #9a3412;
+}
+
+.neutral {
+  background: var(--color-neutral-100);
+  color: var(--color-text-secondary);
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: #b91c1c;
+}
+
+.success {
+  background: var(--color-badge-green-bg);
+  color: var(--color-success);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  flex: 0 0 auto;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.icon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.7;
+}
+
+.label {
+  display: inline-block;
+}

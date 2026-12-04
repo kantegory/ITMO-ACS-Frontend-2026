@@ -1,0 +1,12 @@
+.container {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  color: var(--color-text);
+  font-weight: var(--fw-extra-bold);
+  border: none;
+}

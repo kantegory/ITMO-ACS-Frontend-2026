@@ -1,0 +1,724 @@
+.page {
+  width: 100%;
+}
+
+.contentWidth,
+.planLayout,
+.scheduleLayout,
+.recommendationsInner {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.contentWidth {
+  padding-top: 30px;
+  padding-bottom: 48px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.breadcrumbs a {
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-primary-dark);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workoutHeader {
+  margin-block: 14px 26px;
+}
+
+.workoutHeader h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.workoutHeader p {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.player {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-800);
+  aspect-ratio: 16 / 8.3;
+}
+
+.player::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(15, 23, 42, 0.62));
+  content: "";
+  pointer-events: none;
+}
+
+.player > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.playButton {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+  box-shadow: var(--shadow-hover);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.playButton:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  background: var(--color-primary-bg);
+}
+
+.playButton svg {
+  margin-left: 4px;
+}
+
+.playerControls {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 11px;
+}
+
+.playerTime {
+  flex: 0 0 auto;
+}
+
+.playerTrack {
+  display: block;
+  height: 3px;
+  flex: 1;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.playerTrack span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.playerVolume {
+  flex: 0 0 auto;
+  font-size: 10px;
+}
+
+.workoutSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 18px;
+}
+
+.trainer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.trainer img {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.trainer span {
+  display: grid;
+  gap: 3px;
+}
+
+.trainer strong {
+  font-size: 13px;
+}
+
+.trainer small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.summaryFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.summaryFacts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.summaryFacts > span:first-child svg {
+  color: var(--color-success);
+}
+
+.summaryFacts > span:nth-child(2) svg {
+  color: var(--color-accent);
+}
+
+.summaryFacts > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+}
+
+.planSection {
+  padding-block: 56px;
+  background: var(--color-surface-2);
+}
+
+.planLayout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.planIntro {
+  padding-top: 3px;
+}
+
+.planIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--color-badge-green-bg);
+  color: var(--color-primary-dark);
+}
+
+.planIntro h2,
+.exercisePlan > h2,
+.scheduleCopy h2,
+.recommendationsHeader h2 {
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.planIntro > p {
+  margin-top: 12px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.equipment {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.equipment h3 {
+  margin-bottom: 1px;
+  font-size: 13px;
+}
+
+.equipment > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.equipment > span svg {
+  color: var(--color-primary-dark);
+}
+
+.planIntro > .safetyNote {
+  margin-top: 16px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.exercisePlan > h2 {
+  margin-bottom: 14px;
+}
+
+.exerciseList {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.exerciseList > section {
+  padding-inline: 18px;
+}
+
+.exerciseList > section:last-child {
+  border-bottom: 0;
+}
+
+.exerciseTitle {
+  display: grid;
+  gap: 4px;
+}
+
+.exerciseTitle strong {
+  font-size: 13px;
+}
+
+.exerciseTitle small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: var(--fw-regular);
+}
+
+.exerciseList [role="region"] {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.scheduleSection {
+  padding-block: 56px;
+}
+
+.scheduleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.scheduleCopy {
+  padding-top: 5px;
+}
+
+.sectionKicker {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scheduleCopy p,
+.recommendationsHeader p {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.scheduleCopy > :global(span[role="status"]) {
+  margin-top: 18px;
+}
+
+.scheduleCopy > span {
+  margin-top: 16px;
+}
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-primary-dark) !important;
+}
+
+.scheduleForm {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.scheduleFormHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scheduleFormHeader h3 {
+  font-size: 20px;
+}
+
+.closeSchedule {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.closeSchedule:hover {
+  background: var(--color-neutral-100);
+}
+
+.scheduleForm > p {
+  margin-top: -10px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-regular);
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.scheduleForm > :global(div[class*="choice"]) {
+  font-size: 11px;
+}
+
+.scheduleForm > :global(div[class*="choice"]) input {
+  width: 16px;
+  height: 16px;
+}
+
+.scheduleForm > :global(div[class*="choice"]) label {
+  font-weight: var(--fw-regular);
+}
+
+.scheduleActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scheduleActions button {
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.profileLink {
+  font-size: 12px;
+  text-align: center;
+}
+
+.recommendations {
+  padding-block: 56px 64px;
+  background: var(--color-surface-2);
+}
+
+.recommendationsHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.recommendationsHeader > button {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.recommendationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.recommendationGrid > article {
+  height: 100%;
+}
+
+.notFound {
+  display: grid;
+  min-height: 55vh;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.notFound h1 {
+  font-size: 32px;
+}
+
+.notFound p {
+  color: var(--color-text-muted);
+}
+
+.notFound button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.previewMessage {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.previewMessage > svg {
+  color: var(--color-primary-dark);
+}
+
+.previewMessage p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.previewMessage button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .planLayout {
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: 28px;
+  }
+
+  .summaryFacts {
+    gap: 12px;
+  }
+
+  .summaryFacts > button {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .contentWidth,
+  .planLayout,
+  .scheduleLayout,
+  .recommendationsInner {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .contentWidth {
+    padding-top: 20px;
+    padding-bottom: 32px;
+  }
+
+  .breadcrumbs {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .workoutHeader {
+    margin-block: 12px 18px;
+  }
+
+  .workoutHeader h1 {
+    font-size: 32px;
+  }
+
+  .workoutHeader p {
+    font-size: 13px;
+  }
+
+  .player {
+    aspect-ratio: 16 / 10;
+  }
+
+  .playButton {
+    width: 60px;
+    height: 60px;
+  }
+
+  .workoutSummary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .summaryFacts {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .planSection,
+  .scheduleSection,
+  .recommendations {
+    padding-block: 40px;
+  }
+
+  .planLayout,
+  .scheduleLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .planIntro {
+    max-width: 560px;
+  }
+
+  .planIntro h2,
+  .exercisePlan > h2,
+  .scheduleCopy h2,
+  .recommendationsHeader h2 {
+    font-size: 24px;
+  }
+
+  .scheduleForm {
+    width: 100%;
+  }
+
+  .recommendationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .recommendationsHeader {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .contentWidth,
+  .planLayout,
+  .scheduleLayout,
+  .recommendationsInner {
+    width: min(100% - 28px, 1200px);
+  }
+
+  .breadcrumbs {
+    margin-bottom: 18px;
+  }
+
+  .workoutHeader h1 {
+    font-size: 28px;
+  }
+
+  .player {
+    aspect-ratio: 4 / 3;
+  }
+
+  .playerControls {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .trainer img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .trainer small {
+    font-size: 10px;
+  }
+
+  .summaryFacts {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px 18px;
+  }
+
+  .summaryFacts > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .exerciseList > section {
+    padding-inline: 14px;
+  }
+
+  .scheduleForm {
+    padding: 18px;
+  }
+
+  .recommendationsHeader {
+    display: grid;
+  }
+
+  .recommendationsHeader > button {
+    width: 100%;
+  }
+
+  .recommendationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

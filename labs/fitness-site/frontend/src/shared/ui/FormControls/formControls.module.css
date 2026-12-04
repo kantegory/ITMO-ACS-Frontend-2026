@@ -1,0 +1,103 @@
+.field {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text);
+}
+
+.label {
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-medium);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.input:focus {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+.passwordInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordField {
+  padding-right: 48px;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.passwordToggle:hover {
+  background: var(--color-neutral-50);
+  color: var(--color-text);
+}
+
+.hint,
+.error {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: var(--fs-body-s);
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--color-primary-dark);
+}
+
+.choiceContent {
+  display: grid;
+  gap: 2px;
+}
+
+.choiceLabel {
+  font-weight: var(--fw-medium);
+}
+
+.choice small {
+  color: var(--color-text-muted);
+}

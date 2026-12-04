@@ -1,0 +1,104 @@
+.chartCard {
+  padding: 24px 28px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.chartHeader h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.chartHeader p {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.chartPeriod {
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-100);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: visible;
+}
+
+.chart svg text {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.chart svg line {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.chartDates {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 0 5.2%;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.chartNote {
+  margin-top: 18px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .chartCard {
+    padding: 20px 18px 18px;
+  }
+
+  .chart svg {
+    height: 180px;
+  }
+}
+
+@media (max-width: 520px) {
+  .chartHeader {
+    align-items: flex-start;
+  }
+
+  .chartPeriod {
+    max-width: 115px;
+    text-align: center;
+  }
+
+  .chart svg {
+    height: 140px;
+  }
+
+  .chartDates {
+    font-size: 8px;
+  }
+
+  .chartNote {
+    line-height: 1.5;
+  }
+}

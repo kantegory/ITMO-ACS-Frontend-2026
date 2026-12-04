@@ -1,0 +1,35 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tabs button {
+  position: relative;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+  transition: all var(--transition-base);
+}
+
+.tabs button:hover:not(:disabled):not(.active) {
+  border-color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-bg);
+}
+
+.tabs button.active {
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.tabs button:disabled {
+  color: var(--color-neutral-400);
+  cursor: not-allowed;
+}

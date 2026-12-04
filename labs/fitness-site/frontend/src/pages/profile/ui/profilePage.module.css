@@ -1,0 +1,817 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.header {
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+
+.headerInner,
+.profileIntro,
+.goal,
+.sectionNav,
+.contentWidth,
+.addProgressLayout,
+.footer {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+}
+
+.mainNav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.mainNav a,
+.account {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+}
+
+.account :global(span[role="img"]) {
+  width: 34px;
+  height: 34px;
+}
+
+.closeButton {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.profileIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 34px 28px;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.greeting > :global(span[role="img"]) {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+}
+
+.eyebrow,
+.sectionKicker {
+  display: block;
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.greeting h1 {
+  margin-top: 2px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.greeting p,
+.sectionHeader p,
+.workoutDetails p,
+.completionCard > p,
+.completionCopy > p,
+.addProgressCopy > p {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.greeting p {
+  margin-top: 5px;
+}
+
+.editButton {
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.goal {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg);
+  color: var(--color-primary-darker);
+}
+
+.goalCopy {
+  display: grid;
+  gap: 3px;
+}
+
+.goalCopy strong {
+  font-size: 13px;
+}
+
+.goalCopy > span {
+  font-size: 12px;
+}
+
+.goalProgress {
+  display: grid;
+}
+
+.goalProgressLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.goalProgressLabel strong {
+  color: var(--color-primary-darker);
+  font-weight: var(--fw-semibold);
+}
+
+.goalTrack {
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: #d7eee0;
+}
+
+.goalTrack > span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.sectionNav {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 0;
+}
+
+.sectionNav a {
+  position: relative;
+  display: block;
+  padding: 20px 0 15px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.sectionNav .sectionNavActive {
+  color: var(--color-primary-dark);
+  font-weight: var(--fw-semibold);
+}
+
+.sectionNavActive::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  content: "";
+}
+
+.progressSection {
+  padding-block: 64px;
+  background: var(--color-surface-2);
+}
+
+.sectionHeader {
+  margin-bottom: 28px;
+}
+
+.sectionHeader h2,
+.addProgressCopy h2 {
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.sectionHeader p {
+  margin-top: 6px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.metrics > article {
+  min-height: 120px;
+  box-shadow: none;
+}
+
+.workoutsSection {
+  padding-block: 64px;
+}
+
+.sectionKicker {
+  margin-bottom: 12px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.workoutsSection .sectionHeader {
+  margin-bottom: 24px;
+}
+
+.workoutsSection [role="group"] {
+  margin-bottom: 20px;
+}
+
+.workoutList {
+  display: grid;
+  gap: 10px;
+}
+
+.workoutRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  padding: 12px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.workoutIcon,
+.workoutIconDone {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-badge-blue-bg);
+  color: #075985;
+}
+
+.workoutIconDone {
+  background: var(--color-badge-green-bg);
+  color: var(--color-success);
+}
+
+.workoutDetails {
+  min-width: 0;
+  flex: 1;
+}
+
+.workoutDetails h3 {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workoutDetails p {
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.workoutActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statusPlanned,
+.statusDone,
+.durationBadge,
+.caloriesBadge {
+  padding: 5px 9px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.statusPlanned,
+.durationBadge {
+  background: var(--color-badge-blue-bg);
+  color: #075985;
+}
+
+.statusDone {
+  background: var(--color-badge-green-bg);
+  color: var(--color-primary-darker);
+}
+
+.finishButton {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.completionLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.9fr);
+  align-items: start;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.completionCopy {
+  padding-top: 6px;
+}
+
+.completionCopy h3 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.completionCopy > p {
+  max-width: 500px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 11px 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+}
+
+.completionCard {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+}
+
+.completionCard h3 {
+  padding-right: 32px;
+  font-size: 20px;
+}
+
+.completionCard > p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.workoutMeta {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.durationBadge,
+.caloriesBadge {
+  font-size: 10px;
+}
+
+.durationBadge {
+  background: var(--color-badge-green-bg);
+  color: var(--color-primary-darker);
+}
+
+.caloriesBadge {
+  background: var(--color-badge-orange-bg);
+  color: #9a3412;
+}
+
+.feelingOptions {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.feelingOptions legend {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+}
+
+.feelingOptions > div {
+  gap: 9px;
+}
+
+.feelingOptions input {
+  accent-color: var(--color-success);
+}
+
+.feelingOptions label {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.completionActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.completionActions button {
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.addProgressSection {
+  padding-block: 64px;
+  background: var(--color-surface-2);
+}
+
+.addProgressLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.95fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.addProgressCopy {
+  max-width: 480px;
+  padding-top: 4px;
+}
+
+.addProgressCopy h2 {
+  margin-bottom: 8px;
+}
+
+.addProgressCopy > p {
+  line-height: 1.6;
+}
+
+.privateNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+}
+
+.progressForm {
+  margin: 0 auto;
+  width: 500px;
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-regular);
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.saveButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-block: 10px;
+  font-size: 12px;
+}
+
+.formSuccess {
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 82px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.footer a {
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .headerInner,
+  .profileIntro,
+  .goal,
+  .sectionNav,
+  .contentWidth,
+  .addProgressLayout,
+  .footer {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .headerInner {
+    min-height: 72px;
+  }
+
+  .mainNav {
+    gap: 14px;
+  }
+
+  .mainNav a {
+    font-size: 11px;
+  }
+
+  .mainNav a:nth-child(3),
+  .account > span {
+    display: none;
+  }
+
+  .account {
+    gap: 6px;
+  }
+
+  .profileIntro {
+    align-items: flex-start;
+    padding-block: 26px 20px;
+  }
+
+  .greeting {
+    gap: 14px;
+  }
+
+  .greeting > :global(span[role="img"]) {
+    width: 56px;
+    height: 56px;
+  }
+
+  .greeting h1 {
+    font-size: 24px;
+  }
+
+  .greeting p {
+    font-size: 11px;
+  }
+
+  .editButton {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .editButton svg {
+    flex: 0 0 auto;
+  }
+
+  .sectionNav {
+    gap: 22px;
+    overflow-x: auto;
+  }
+
+  .sectionNav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  .progressSection,
+  .workoutsSection,
+  .addProgressSection {
+    padding-block: 44px;
+  }
+
+  .sectionHeader h2,
+  .addProgressCopy h2 {
+    font-size: 25px;
+  }
+
+  .metrics {
+    gap: 12px;
+  }
+
+  .metrics > article {
+    gap: 5px;
+    padding: 16px;
+  }
+
+  .completionLayout,
+  .addProgressLayout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .headerInner,
+  .profileIntro,
+  .goal,
+  .sectionNav,
+  .contentWidth,
+  .addProgressLayout,
+  .footer {
+    width: min(100% - 28px, 1200px);
+  }
+
+  .headerInner {
+    min-height: 64px;
+  }
+
+  .mainNav {
+    gap: 12px;
+  }
+
+  .mainNav a {
+    font-size: 10px;
+  }
+
+  .profileIntro {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .greeting {
+    gap: 10px;
+  }
+
+  .greeting > :global(span[role="img"]) {
+    width: 46px;
+    height: 46px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .greeting h1 {
+    font-size: 21px;
+  }
+
+  .greeting p {
+    max-width: 230px;
+    font-size: 10px;
+  }
+
+  .goal {
+    padding: 15px;
+  }
+
+  .sectionNav {
+    gap: 18px;
+  }
+
+  .sectionNav a {
+    padding-block: 16px 13px;
+    font-size: 11px;
+  }
+
+  .progressSection,
+  .workoutsSection,
+  .addProgressSection {
+    padding-block: 36px;
+  }
+
+  .sectionHeader h2,
+  .addProgressCopy h2 {
+    font-size: 23px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .metrics > article {
+    min-height: 0;
+  }
+
+  .workoutRow {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .workoutIcon,
+  .workoutIconDone {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .workoutDetails h3 {
+    font-size: 12px;
+  }
+
+  .workoutDetails p {
+    font-size: 10px;
+  }
+
+  .workoutActions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .statusPlanned,
+  .statusDone {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .finishButton {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .completionLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .completionCard,
+  .progressForm {
+    padding: 18px;
+  }
+
+  .measurements {
+    gap: 10px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-block: 18px;
+  }
+}
