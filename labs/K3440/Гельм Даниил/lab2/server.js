@@ -1,0 +1,62 @@
+const fs = require('node:fs');
+const jsonServer = require('json-server');
+const auth = require('json-server-auth');
+
+if (!fs.existsSync('local-db.json')) {
+  fs.copyFileSync('db.json', 'local-db.json');
+}
+
+const app = jsonServer.create();
+const api = jsonServer.create();
+const router = jsonServer.router('local-db.json');
+const port = process.env.PORT || 3000;
+
+api.db = router.db;
+api.use(jsonServer.bodyParser);
+api.use((req, res, next) => {
+  const reading = req.method === 'GET';
+  const writing = req.method === 'POST';
+  if ((reading && /^\/restaurants(\/[-a-z0-9]+)?$/.test(req.path))
+    || ((reading || writing) && req.path === '/bookings')
+    || (writing && (req.path === '/login' || req.path === '/register'))) {
+    next();
+  } else {
+    res.sendStatus(404);
+  }
+});
+api.use(auth.rewriter({ restaurants: 444, bookings: 660 }));
+api.use(auth);
+
+api.get('/bookings', (req, res) => {
+  const bookings = api.db.get('bookings').value();
+  res.json(bookings.filter(booking => String(booking.userId) === req.claims.sub));
+});
+
+api.post('/bookings', (req, res, next) => {
+  const { restaurantId, date, time, guests } = req.body;
+  const restaurant = api.db.get('restaurants').find({ id: restaurantId }).value();
+  const startsAt = new Date(date + 'T' + time);
+  if (!restaurant || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:(00|30)$/.test(time)
+    || !(startsAt > new Date()) || time < '12:00' || time > '21:30'
+    || !Number.isInteger(guests) || guests < 1 || guests > 8) {
+    res.status(400).json('Проверьте ресторан, дату, время и число гостей.');
+    return;
+  }
+  req.body = {
+    userId: Number(req.claims.sub),
+    restaurantId,
+    restaurantName: restaurant.name,
+    date,
+    time,
+    guests,
+  };
+  next();
+});
+
+api.use(router);
+app.use('/api', api);
+app.use(jsonServer.defaults({ static: 'public' }));
+
+app.listen(port, '127.0.0.1', () => {
+  console.log('Столик: http://127.0.0.1:' + port);
+});
