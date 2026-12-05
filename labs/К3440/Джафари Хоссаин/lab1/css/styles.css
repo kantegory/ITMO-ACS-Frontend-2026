@@ -1,0 +1,72 @@
+:root {
+  --ink: #172924;
+  --surface: #f3f7f4;
+  --accent: #205743;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #d5e0d9;
+}
+
+a {
+  color: var(--accent);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.hero {
+  border-radius: 1.5rem;
+  padding: clamp(2rem, 7vw, 6rem);
+  background: linear-gradient(115deg, #102d25, #215744);
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero p {
+  max-width: 35rem;
+}
+
+.eyebrow {
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d5e0d9;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.workout-card {
+  border-top: 4px solid #4f906d;
+}
+
+.auth {
+  max-width: 32rem;
+}
+
+.video {
+  max-width: 42rem;
+}
+
+footer {
+  color: #4a6056;
+}
