@@ -1,0 +1,6 @@
+body { background: #f5f6f8; }
+main.container { max-width: 960px; }
+.card { height: 100%; }
+.card-title, .card-text { overflow-wrap: anywhere; }
+.card-text { white-space: pre-wrap; }
+:focus-visible { outline: 3px solid #2053a4; outline-offset: 3px; }
