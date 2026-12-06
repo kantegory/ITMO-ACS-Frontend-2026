@@ -1,0 +1,1 @@
+export { WeightProgressChart } from "./WeightProgressChart";

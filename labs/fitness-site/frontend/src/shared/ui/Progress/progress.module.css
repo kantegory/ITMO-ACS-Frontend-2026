@@ -1,0 +1,29 @@
+.wrapper {
+  display: grid;
+  gap: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body-s);
+}
+
+.header strong {
+  color: var(--color-text);
+}
+
+.track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-200);
+}
+
+.value {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}

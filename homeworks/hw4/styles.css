@@ -1,0 +1,13 @@
+body {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+}
+
+svg {
+  width: 48px;
+  height: 48px;
+}

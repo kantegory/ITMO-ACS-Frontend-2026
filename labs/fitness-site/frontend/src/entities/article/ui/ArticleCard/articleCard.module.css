@@ -1,0 +1,82 @@
+.card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 1.78;
+  object-fit: cover;
+  object-position: top;
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.category {
+  color: var(--color-primary-dark);
+  font-size: 10px;
+}
+
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.card p {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.action {
+  justify-self: start;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  transition: color 0.2s ease-in-out;
+
+  &:hover {
+    color: var(--color-primary-darker);
+  }
+}
+
+@media (max-width: 520px) {
+  .image {
+    aspect-ratio: 1.8;
+  }
+
+  .body {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+  }
+}
