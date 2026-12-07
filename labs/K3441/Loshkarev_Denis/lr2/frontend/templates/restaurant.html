@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Ресторан — Ресторатор{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Рестораны</a></li>
+            <li class="breadcrumb-item active" id="breadcrumbName">Загрузка...</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img id="restaurantImage" src="https://placehold.co/600x400"
+                 class="img-fluid rounded shadow" alt="Фото ресторана">
+        </div>
+        <div class="col-lg-6">
+            <h1 class="fw-bold" id="restaurantName">Загрузка...</h1>
+            <p class="text-muted mb-2" id="restaurantAddress">
+                <i class="bi bi-geo-alt"></i> Загрузка...
+            </p>
+            <p class="mb-2" id="restaurantRating">
+                <span class="text-warning">★★★★★</span>
+                <span class="ms-2">Рейтинг</span>
+            </p>
+            <p class="mb-3">
+                <span class="badge bg-primary" id="restaurantCuisine">Кухня</span>
+                <span class="badge bg-secondary" id="restaurantPrice">Цена</span>
+            </p>
+            <p class="lead" id="restaurantDescription">
+                Описание ресторана загружается...
+            </p>
+            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                <i class="bi bi-calendar-check"></i> Забронировать столик
+            </button>
+        </div>
+    </div>
+
+    <section class="mt-5">
+        <h2 class="fw-bold mb-3">Меню</h2>
+        <ul class="nav nav-tabs" id="menuTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#starters" type="button">Закуски</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#mains" type="button">Основные блюда</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#desserts" type="button">Десерты</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#drinks" type="button">Напитки</button>
+            </li>
+        </ul>
+        <div class="tab-content mt-3" id="menuTabContent">
+            <div class="tab-pane fade show active" id="starters">
+                <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Брускетта с томатами</span><strong>350 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Капрезе</span><strong>420 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Антипасти микс</span><strong>590 ₽</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="mains">
+                <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Паста Карбонара</span><strong>550 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Пицца Маргарита</span><strong>490 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Ризотто с грибами</span><strong>620 ₽</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="desserts">
+                <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Тирамису</span><strong>380 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Панна котта</span><strong>320 ₽</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="drinks">
+                <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Домашний лимонад</span><strong>250 ₽</strong>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Итальянское вино (бокал)</span><strong>450 ₽</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-5">
+        <h2 class="fw-bold mb-3">Отзывы</h2>
+        <div class="row g-3" id="reviewsContainer">
+            <div class="col-12">
+                <div class="alert alert-info">Загрузка отзывов...</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bookingModalLabel">Бронирование столика</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="mb-3">
+                        <label for="bookingDate" class="form-label">Дата</label>
+                        <input type="date" class="form-control" id="bookingDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="bookingTime" class="form-label">Время</label>
+                        <input type="time" class="form-control" id="bookingTime" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="bookingGuests" class="form-label">Количество гостей</label>
+                        <select class="form-select" id="bookingGuests">
+                            <option>1</option>
+                            <option selected>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5+</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="bookingWishes" class="form-label">Пожелания</label>
+                        <textarea class="form-control" id="bookingWishes" rows="3" placeholder="Например: столик у окна"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-primary" id="btnSubmitBooking">Забронировать</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="js/restaurant.js"></script>
+{% endblock %}

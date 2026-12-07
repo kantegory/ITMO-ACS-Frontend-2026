@@ -1,0 +1,11 @@
+{
+  "name": "restaurant-booking",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "nunjucks": "^3.2.4"
+  }
+}
