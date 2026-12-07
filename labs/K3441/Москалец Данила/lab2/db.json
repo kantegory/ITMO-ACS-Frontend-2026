@@ -1,0 +1,15 @@
+{
+  "users": [
+    {"id":1,"email":"vera@example.test","password":"$2a$10$/7Tix4LMfD5B5GPvi0f49OeECn7hPlJl.Wl8LeSG9.45qGKzGBC4C","firstName":"Вера","lastName":"Павлова"}
+  ],
+  "services": [
+    { "id": 1, "name": "Охрана объектов", "category": "Охрана объектов", "company": "Рубеж", "price": 1530, "oldPrice": 1800, "discount": 15 },
+    { "id": 2, "name": "Пультовое наблюдение", "category": "Пультовое наблюдение", "company": "Рубеж", "price": 2800, "discount": 0 },
+    { "id": 3, "name": "Охрана объектов", "category": "Охрана объектов", "company": "Дозор", "price": 1800, "discount": 0 },
+    { "id": 4, "name": "Пультовое наблюдение", "category": "Пультовое наблюдение", "company": "Дозор", "price": 2800, "discount": 0 }
+  ],
+  "requests": [
+    { "id": 1, "userId": 1, "serviceId": 1, "status": "Принята", "description": "Демонстрационная заявка на охрану объекта" },
+    { "id": 2, "userId": 1, "serviceId": 3, "status": "На рассмотрении", "description": "" }
+  ]
+}
