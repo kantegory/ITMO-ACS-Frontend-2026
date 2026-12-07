@@ -1,0 +1,77 @@
+body {
+    min-height: 100vh;
+    background-color: #f5f6f8;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.75rem;
+    z-index: 1;
+    padding: 0.5rem 0.75rem;
+    color: #163549;
+    background-color: #fff;
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #163549;
+    outline-offset: 3px;
+}
+
+.navbar a:focus-visible {
+    outline-color: #fff;
+}
+
+.navbar .nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+main a,
+dialog a {
+    color: #084298;
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+    border-color: #737a82;
+}
+
+input[aria-invalid="true"] {
+    border-color: #b02a37;
+}
+
+.container {
+    max-width: 1080px;
+}
+
+.form-card {
+    max-width: 440px;
+}
+
+.service-price {
+    font-size: 1.125rem;
+}
+
+#profile-name,
+#profile-email,
+.request-description {
+    overflow-wrap: anywhere;
+}
+
+.request-description {
+    white-space: pre-wrap;
+}
+
+dialog {
+    width: calc(100% - 2rem);
+    max-width: 440px;
+    padding: 1.25rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}
+
+dialog::backdrop {
+    background-color: rgb(0 0 0 / 45%);
+}
