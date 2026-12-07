@@ -1,0 +1,38 @@
+body {
+    min-height: 100vh;
+    background-color: #f5f6f8;
+}
+
+.container {
+    max-width: 1080px;
+}
+
+.form-card {
+    max-width: 440px;
+}
+
+.service-price {
+    font-size: 1.125rem;
+}
+
+#profile-name,
+#profile-email,
+.request-description {
+    overflow-wrap: anywhere;
+}
+
+.request-description {
+    white-space: pre-wrap;
+}
+
+dialog {
+    width: calc(100% - 2rem);
+    max-width: 440px;
+    padding: 1.25rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}
+
+dialog::backdrop {
+    background-color: rgb(0 0 0 / 45%);
+}

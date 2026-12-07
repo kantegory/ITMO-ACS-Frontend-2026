@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Личный кабинет — Sangel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="navbar bg-dark" data-bs-theme="dark">
+        <nav class="container flex-wrap gap-2" aria-label="Основная навигация">
+            <a class="navbar-brand fw-semibold" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-row flex-wrap gap-3">
+                <a class="nav-link" href="index.html">Поиск услуг</a>
+                <a class="nav-link active" href="profile.html" aria-current="page">Личный кабинет</a>
+                <a class="nav-link" href="login.html" data-guest>Вход</a>
+                <a class="nav-link" href="register.html" data-guest>Регистрация</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4">
+        <h1 class="h2 mb-4">Личный кабинет</h1>
+        <div id="guest-profile" class="alert alert-light border" hidden>
+            <a href="login.html">Войдите</a> или <a href="register.html">зарегистрируйтесь</a>, чтобы открыть профиль и посмотреть заявки.
+        </div>
+        <div id="profile" class="row g-4" hidden>
+            <section class="col-md-4" aria-labelledby="profile-title">
+                <div class="card card-body">
+                    <h2 id="profile-title" class="h5 mb-3">Профиль</h2>
+                    <p id="profile-name" class="fw-semibold mb-1"></p>
+                    <p id="profile-email" class="text-body-secondary mb-3"></p>
+                    <div>
+                        <button id="logout" class="btn btn-outline-secondary" type="button">Выйти</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col-md-8" aria-labelledby="requests-title">
+                <h2 id="requests-title" class="h5 mb-3">Мои заявки</h2>
+                <ul id="requests" class="list-group"></ul>
+                <p id="no-requests" class="text-body-secondary" hidden>Заявок пока нет. <a href="index.html">Перейти к поиску услуг</a>.</p>
+            </section>
+        </div>
+    </main>
+
+    <template id="request-item">
+        <li class="list-group-item py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                <h3 class="request-name h6 mb-0"></h3>
+                <span class="request-status badge text-bg-light border"></span>
+            </div>
+            <p class="request-company small text-body-secondary mb-0"></p>
+            <p class="request-description mb-0 mt-2" hidden></p>
+        </li>
+    </template>
+</body>
+</html>
