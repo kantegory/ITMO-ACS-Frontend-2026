@@ -1,0 +1,74 @@
+
+:root {
+    --rb-primary-color: #0d6efd;
+    --rb-dark-bg: #212529;
+    --rb-hero-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.rb-hero {
+    background: var(--rb-hero-bg);
+    border-radius: 0 0 20px 20px;
+}
+
+.rb-restaurant-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+
+.rb-restaurant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.rb-restaurant-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .rb-hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .rb-hero .lead {
+        font-size: 1rem;
+    }
+}
+
+.rb-form-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    display: none;
+}
+
+.rb-form-error.show {
+    display: block;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.rb-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.rb-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.rb-footer p {
+    font-size: 0.9rem;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторатор — Поиск ресторанов</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-cup-hot-fill text-warning"></i> Ресторатор
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Рестораны</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Вход</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Регистрация</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Личный кабинет</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="rb-hero text-center text-white py-5 mb-4">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Найдите идеальный ресторан</h1>
+            <p class="lead">Бронируйте столики в лучших заведениях города</p>
+        </div>
+    </section>
+
+    <section class="rb-filters mb-4">
+        <div class="container">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label for="filterCuisine" class="form-label">Кухня</label>
+                            <select id="filterCuisine" class="form-select">
+                                <option value="">Все кухни</option>
+                                <option value="Итальянская">Итальянская</option>
+                                <option value="Японская">Японская</option>
+                                <option value="Русская">Русская</option>
+                                <option value="Грузинская">Грузинская</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="filterDistrict" class="form-label">Район</label>
+                            <select id="filterDistrict" class="form-select">
+                                <option value="">Все районы</option>
+                                <option value="Центральный">Центральный</option>
+                                <option value="Северный">Северный</option>
+                                <option value="Южный">Южный</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="filterPrice" class="form-label">Цена</label>
+                            <select id="filterPrice" class="form-select">
+                                <option value="">Любая</option>
+                                <option value="$">$</option>
+                                <option value="$$">$$</option>
+                                <option value="$$$">$$$</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button id="btnResetFilters" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-x-circle"></i> Сбросить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rb-restaurants">
+        <div class="container">
+            <div id="restaurantsContainer" class="row g-4">
+            </div>
+            <div id="noResults" class="alert alert-info text-center d-none">
+                По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
+            </div>
+        </div>
+    </section>
+
+    <footer class="rb-footer bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Ресторатор. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

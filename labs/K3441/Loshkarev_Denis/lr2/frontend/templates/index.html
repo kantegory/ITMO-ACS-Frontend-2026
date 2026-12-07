@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Ресторатор — Поиск ресторанов{% endblock %}
+
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<section class="rb-hero text-center text-white py-5 mb-4">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Найдите идеальный ресторан</h1>
+        <p class="lead">Бронируйте столики в лучших заведениях города</p>
+    </div>
+</section>
+
+<section class="rb-filters mb-4">
+    <div class="container">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label for="filterCuisine" class="form-label">Кухня</label>
+                        <select id="filterCuisine" class="form-select">
+                            <option value="">Все кухни</option>
+                            <option value="Итальянская">Итальянская</option>
+                            <option value="Японская">Японская</option>
+                            <option value="Русская">Русская</option>
+                            <option value="Грузинская">Грузинская</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filterDistrict" class="form-label">Район</label>
+                        <select id="filterDistrict" class="form-select">
+                            <option value="">Все районы</option>
+                            <option value="Центральный">Центральный</option>
+                            <option value="Северный">Северный</option>
+                            <option value="Южный">Южный</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filterPrice" class="form-label">Цена</label>
+                        <select id="filterPrice" class="form-select">
+                            <option value="">Любая</option>
+                            <option value="$">$</option>
+                            <option value="$$">$$</option>
+                            <option value="$$$">$$$</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="btnResetFilters" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-x-circle"></i> Сбросить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rb-restaurants">
+    <div class="container">
+        <div id="restaurantsContainer" class="row g-4"></div>
+        <div id="noResults" class="alert alert-info text-center d-none">
+            По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
+        </div>
+    </div>
+</section>
+<p></p>
+{% endblock %}
+
+{% block scripts %}
+<script src="js/main.js"></script>
+{% endblock %}

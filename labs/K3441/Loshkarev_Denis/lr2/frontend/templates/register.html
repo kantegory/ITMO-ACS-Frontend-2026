@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — Ресторатор{% endblock %}
+
+{% block nav_register %}active{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Регистрация</h2>
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="regName" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" placeholder="example@mail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Пароль</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPasswordConfirm" class="form-label">Подтвердите пароль</label>
+                            <input type="password" class="form-control" id="regPasswordConfirm" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                        </div>
+                    </form>
+                    <p class="text-center mt-3 mb-0">
+                        Уже есть аккаунт? <a href="login.html">Войдите</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="js/auth.js"></script>
+{% endblock %}
