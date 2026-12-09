@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · Рецепты</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" aria-current="page" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <section class="surface auth-panel mx-auto" aria-labelledby="login-title">
+      <h1 class="h2 mb-4" id="login-title">Вход</h1>
+      <form method="post" data-auth-form="login">
+        <div class="mb-3">
+          <label class="form-label" for="email">Электронная почта</label>
+          <input class="form-control" id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Пароль</label>
+          <input class="form-control" id="password" type="password" autocomplete="current-password"
+            aria-describedby="password-hint" minlength="6" required>
+          <div class="form-text" id="password-hint">Минимум 6 символов.</div>
+        </div>
+        <button class="btn btn-success w-100" type="submit">Войти</button>
+      </form>
+      <p class="text-danger mt-3 mb-0" data-auth-error role="alert" hidden></p>
+      <p class="text-body-secondary mt-3 mb-4">Для тестового входа подойдут masha@example.test и пароль recipehub-demo.</p>
+      <p class="mb-0">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </section>
+  </main>
+</body>
+</html>
