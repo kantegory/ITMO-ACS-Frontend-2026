@@ -119,7 +119,6 @@
 }
 
 .btn[aria-disabled="true"] {
-  opacity: var(--bs-btn-disabled-opacity);
   cursor: default;
 }
 
