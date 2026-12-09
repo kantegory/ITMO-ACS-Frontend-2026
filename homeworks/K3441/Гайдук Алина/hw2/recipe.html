@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рецепт</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/auth.js"></script>
+  <script type="module" src="assets/recipe-page.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <main class="container page recipe-page">
+    <a class="back-link d-inline-block mb-3" href="index.html">← Все рецепты</a>
+    <noscript><p>Включите JavaScript, чтобы открыть рецепт.</p></noscript>
+    <p class="text-body-secondary" id="recipe-loading" role="status" hidden>Загрузка…</p>
+    <p class="surface content-panel" id="recipe-load-error" role="alert" hidden>
+      Не удалось загрузить рецепт. Обновите страницу, чтобы повторить.
+    </p>
+    <div id="recipe-not-found" hidden>
+      <h1 class="page-title">Рецепт не найден</h1>
+    </div>
+
+    <article id="recipe-details" hidden>
+      <header class="mb-4">
+        <p class="recipe-type mb-2" id="recipe-type"></p>
+        <h1 class="page-title mb-2" id="recipe-title"></h1>
+        <p class="text-body-secondary mb-3" id="recipe-meta"></p>
+        <div data-guest-only>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
+            <a class="btn btn-success" href="login.html">Сохранить</a>
+            <a class="btn btn-outline-success" href="login.html">Нравится · <span data-like-count>0</span></a>
+            <a class="btn btn-outline-success" href="login.html">Подписаться</a>
+          </div>
+        </div>
+        <div id="member-actions" hidden>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
+            <button class="btn btn-success" id="save-recipe" type="button">Сохранить</button>
+            <button class="btn btn-outline-success" id="like-recipe" type="button" aria-pressed="false">
+              Нравится · <span data-like-count>0</span>
+            </button>
+            <button class="btn btn-outline-success" id="follow-recipe-author" type="button">Подписаться</button>
+          </div>
+        </div>
+        <p class="text-danger mt-3 mb-0" id="recipe-action-error" role="alert" hidden></p>
+      </header>
+
+      <div class="row align-items-start g-4">
+        <figure class="col-md-7 mb-0" id="recipe-figure">
+          <img class="recipe-photo" id="recipe-photo" alt="">
+          <figcaption class="small text-body-secondary mt-2" id="photo-attribution">
+            <a id="photo-credit" href="#"></a> · <a id="photo-license" href="#"></a> · уменьшено для сайта
+          </figcaption>
+        </figure>
+
+        <div class="col-md-5" id="recipe-ingredients-column">
+          <section class="surface content-panel" aria-labelledby="ingredients-title">
+            <h2 class="h4 mb-1" id="ingredients-title">Ингредиенты</h2>
+            <p class="text-body-secondary mb-3">На 2 порции</p>
+            <ul class="divided-list list-unstyled mb-0" id="recipe-ingredients"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="surface content-panel mt-4" aria-labelledby="steps-title">
+        <h2 class="h4 mb-3" id="steps-title">Как приготовить</h2>
+        <ol class="step-list mb-0" id="recipe-steps"></ol>
+      </section>
+
+      <section class="surface content-panel mt-4" id="recipe-video-section" aria-labelledby="video-title">
+        <h2 class="h4 mb-3" id="video-title">Видео</h2>
+        <div class="ratio ratio-16x9 video-frame" id="recipe-video-frame">
+          <iframe id="recipe-video" title="Видеорецепт" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <a class="small d-inline-block mt-2" id="video-source" href="#">Открыть видео на сайте автора</a>
+      </section>
+
+      <section class="surface content-panel mt-4" aria-labelledby="comments-title">
+        <h2 class="h4 mb-3" id="comments-title">Комментарии</h2>
+        <p class="text-body-secondary" id="comments-empty" role="status">Загрузка комментариев…</p>
+        <p class="text-danger" id="comments-load-error" role="alert" hidden>Не удалось загрузить комментарии.</p>
+        <ul class="recipe-comments list-unstyled mb-3" id="recipe-comments" aria-live="polite" hidden></ul>
+        <a href="login.html" data-guest-only>Войти, чтобы оставить комментарий</a>
+        <form id="comment-form" hidden>
+          <label class="form-label" for="comment-text">Ваш комментарий</label>
+          <textarea class="form-control mb-3" id="comment-text" rows="3" maxlength="500" required></textarea>
+          <button class="btn btn-success" type="submit">Отправить</button>
+          <p class="text-danger mt-3 mb-0" id="comment-error" role="alert" hidden>
+            Не удалось отправить комментарий. Попробуйте ещё раз.
+          </p>
+        </form>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
