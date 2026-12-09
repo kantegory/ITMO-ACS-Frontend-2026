@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог рецептов</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/auth.js"></script>
+  <script type="module" src="assets/catalog.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html" aria-current="page">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <h1 class="page-title mb-4">Каталог рецептов</h1>
+
+    <form id="catalog-search" class="surface filters mb-4 mb-lg-5" role="search" aria-label="Поиск и фильтры">
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <label class="form-label" for="recipe-search">Поиск по названию</label>
+          <input class="form-control" id="recipe-search" name="search" type="search" placeholder="Например, шакшука">
+        </div>
+        <div class="col-sm-6 col-lg">
+          <label class="form-label" for="meal-type">Тип блюда</label>
+          <select class="form-select" id="meal-type" name="type">
+            <option value="">Все типы</option>
+            <option>Завтрак</option>
+            <option>Суп</option>
+            <option>Салат</option>
+            <option>Основное блюдо</option>
+            <option>Десерт</option>
+          </select>
+        </div>
+        <div class="col-sm-6 col-lg">
+          <label class="form-label" for="difficulty">Сложность</label>
+          <select class="form-select" id="difficulty" name="difficulty">
+            <option value="">Любая</option>
+            <option>Лёгкая</option>
+            <option>Средняя</option>
+            <option>Сложная</option>
+          </select>
+        </div>
+        <div class="col-sm-8 col-lg">
+          <label class="form-label" for="ingredient">Ингредиент</label>
+          <select class="form-select" id="ingredient" name="ingredient">
+            <option value="">Любой</option>
+          </select>
+        </div>
+        <div class="col-sm-4 col-lg-auto align-self-end">
+          <button class="btn btn-outline-secondary w-100" type="reset" aria-label="Сбросить фильтры">Сбросить</button>
+        </div>
+      </div>
+    </form>
+
+    <section aria-labelledby="results-title">
+      <div class="d-flex align-items-baseline justify-content-between gap-3 mb-3">
+        <h2 class="h4 mb-0" id="results-title">Все рецепты</h2>
+        <p class="text-body-secondary mb-0" id="recipe-count" role="status"></p>
+      </div>
+      <noscript><p>Включите JavaScript, чтобы открыть список рецептов.</p></noscript>
+      <p class="surface content-panel mb-0" id="no-recipes" hidden>Рецепты не найдены.</p>
+      <p class="surface content-panel mb-0" id="catalog-error" role="alert" hidden>
+        Не удалось загрузить рецепты. Обновите страницу, чтобы повторить.
+      </p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="catalog-recipes"></div>
+    </section>
+
+    <template id="recipe-card">
+      <article class="col">
+        <div class="card recipe-card h-100">
+          <img class="card-img-top recipe-card-image" alt="">
+          <div class="card-body">
+            <p class="recipe-type mb-2"></p>
+            <h3 class="h5 card-title mb-2"><a class="recipe-card-link stretched-link" href="recipe.html"></a></h3>
+            <p class="recipe-card-meta mb-0"></p>
+          </div>
+        </div>
+      </article>
+    </template>
+  </main>
+</body>
+</html>
