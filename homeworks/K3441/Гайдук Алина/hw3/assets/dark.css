@@ -1,0 +1,16 @@
+:root {
+  color-scheme: dark;
+  --page-background: #1c1e1d;
+  --surface: #292c2a;
+  --line: #454b47;
+  --text-color: #e9ede9;
+  --muted-text: #b7c0b9;
+  --accent-rgb: 125, 180, 145;
+  --accent-hover-rgb: 152, 200, 168;
+  --on-accent: #132019;
+  --error-rgb: 244, 154, 157;
+  --field-border: #728075;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 5 6 6 6-6' fill='none' stroke='%23b7c0b9' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+  --image-background: #353b37;
+  --video-background: #141715;
+}
