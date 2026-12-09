@@ -1,5 +1,5 @@
 import { request } from "./api.js";
-import { setupRecipeSocial, watchSocialView } from "./recipe-social.js";
+import { setupRecipeSocial } from "./recipe-social.js";
 import { renderRecipe } from "./recipe-views.js";
 
 function showRecipeNotFound() {
@@ -32,7 +32,7 @@ async function loadRecipe() {
     loading.hidden = true;
   }
 
-  watchSocialView(setupRecipeSocial(recipe));
+  setupRecipeSocial(recipe);
 }
 
 loadRecipe();

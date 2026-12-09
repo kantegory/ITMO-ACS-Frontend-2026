@@ -1,9 +1,18 @@
+import { httpUrl } from "./recipe-fields.js";
+
 function recipeUrl(recipe) {
   return "recipe.html?id=" + recipe.id;
 }
 
 function photoUrl(recipe) {
-  return "assets/photos/" + recipe.photo.file;
+  if (recipe.photo?.file) return "assets/photos/" + encodeURIComponent(recipe.photo.file);
+  return httpUrl(recipe.photo?.url);
+}
+
+function renderListPhoto(image, recipe) {
+  const source = photoUrl(recipe);
+  image.hidden = !source;
+  if (source) image.src = source;
 }
 
 export function renderCatalog(catalog, matchingRecipes) {
@@ -14,7 +23,7 @@ export function renderCatalog(catalog, matchingRecipes) {
     const card = template.content.cloneNode(true);
     card.querySelector("a").href = recipeUrl(recipe);
 
-    card.querySelector("img").src = photoUrl(recipe);
+    renderListPhoto(card.querySelector("img"), recipe);
     card.querySelector(".recipe-type").textContent = recipe.type;
     card.querySelector(".card-title").textContent = recipe.title;
     card.querySelector(".recipe-card-meta").textContent =
@@ -41,24 +50,39 @@ export function renderRecipe(details, recipe) {
   document.getElementById("recipe-meta").textContent =
     recipe.author + " · " + recipe.difficulty + " · " + recipe.minutes + " мин";
 
-  const photo = document.getElementById("recipe-photo");
-  photo.src = photoUrl(recipe);
-  photo.alt = recipe.photo.alt;
+  const imageSource = photoUrl(recipe);
+  document.getElementById("recipe-figure").hidden = !imageSource;
+  document.getElementById("recipe-ingredients-column").classList.toggle("col-md-5", Boolean(imageSource));
+  if (imageSource) {
+    const photo = document.getElementById("recipe-photo");
+    photo.src = imageSource;
+    photo.alt = recipe.photo.alt ?? recipe.title;
+  }
 
-  const credit = document.getElementById("photo-credit");
-  credit.href = recipe.photo.source;
-  credit.textContent = "Фото: " + recipe.photo.author;
+  const creditUrl = httpUrl(recipe.photo?.source);
+  const licenseUrl = httpUrl(recipe.photo?.licenseUrl);
+  document.getElementById("photo-attribution").hidden = !creditUrl || !licenseUrl;
+  if (creditUrl && licenseUrl) {
+    const credit = document.getElementById("photo-credit");
+    credit.href = creditUrl;
+    credit.textContent = "Фото: " + recipe.photo.author;
+    const license = document.getElementById("photo-license");
+    license.href = licenseUrl;
+    license.textContent = recipe.photo.license;
+  }
 
-  const license = document.getElementById("photo-license");
-  license.href = recipe.photo.licenseUrl;
-  license.textContent = recipe.photo.license;
+  const videoSource = httpUrl(recipe.video?.source);
+  const videoEmbed = httpUrl(recipe.video?.embed);
+  document.getElementById("recipe-video-section").hidden = !videoSource;
+  document.getElementById("recipe-video-frame").hidden = !videoEmbed;
+  if (videoSource) document.getElementById("video-source").href = videoSource;
+  if (videoEmbed) {
+    const video = document.getElementById("recipe-video");
+    video.src = videoEmbed;
+    video.title = "Видеорецепт «" + recipe.title + "»";
+  }
 
-  const video = document.getElementById("recipe-video");
-  video.src = recipe.video.embed;
-  video.title = "Видеорецепт «" + recipe.title + "»";
-  document.getElementById("video-source").href = recipe.video.source;
-
-  const ingredients = recipe.ingredients.map(({ name, amount }) => name + " — " + amount);
+  const ingredients = recipe.ingredients.map(({ name, amount }) => amount ? name + " — " + amount : name);
   appendListItems(document.getElementById("recipe-ingredients"), ingredients);
   appendListItems(document.getElementById("recipe-steps"), recipe.steps);
   details.hidden = false;
@@ -71,7 +95,7 @@ export function renderProfileRecipes(list, items) {
   for (const recipe of items) {
     const entry = template.content.cloneNode(true);
     entry.querySelector("a").href = recipeUrl(recipe);
-    entry.querySelector("img").src = photoUrl(recipe);
+    renderListPhoto(entry.querySelector("img"), recipe);
     entry.querySelector(".profile-recipe-title").textContent = recipe.title;
     entry.querySelector(".profile-recipe-meta").textContent = recipe.type + " · " + recipe.minutes + " мин";
     entries.append(entry);

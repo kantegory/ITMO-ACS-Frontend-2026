@@ -39,6 +39,7 @@ function updateCatalog() {
 
 async function loadCatalog() {
   resultsCount.textContent = "Загрузка…";
+  loadError.hidden = true;
   try {
     const recipes = await request("/recipes");
     indexedRecipes = recipes.map((recipe) => ({
@@ -49,9 +50,12 @@ async function loadCatalog() {
 
     const ingredientNames = [...new Set(indexedRecipes.flatMap((item) => item.ingredients))]
       .sort((left, right) => left.localeCompare(right, "ru"));
+    const selectedIngredient = ingredientSelect.value;
+    ingredientSelect.options.length = 1;
     for (const name of ingredientNames) {
       ingredientSelect.add(new Option(name, name));
     }
+    if (ingredientNames.includes(selectedIngredient)) ingredientSelect.value = selectedIngredient;
 
     updateCatalog();
   } catch {
@@ -68,7 +72,7 @@ searchForm.addEventListener("submit", (event) => {
 searchForm.addEventListener("reset", () => requestAnimationFrame(updateCatalog));
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
-    updateCatalog();
+    loadCatalog();
   }
 });
 loadCatalog();

@@ -25,6 +25,22 @@ export function onUserChange(listener) {
   sessionEvents.addEventListener("change", listener);
 }
 
+export async function requestAsUser(path, options) {
+  const token = readToken();
+  if (!token || !currentUser) throw new Error("Войдите, чтобы продолжить.");
+
+  try {
+    return await request(path, { ...options, token });
+  } catch (error) {
+    if (error.status === 401 && readToken() === token) {
+      sessionStorage.removeItem(tokenKey);
+      renderUser(null);
+      if (profile) location.replace("login.html");
+    }
+    throw error;
+  }
+}
+
 function renderUser(user) {
   currentUser = user;
   accountLink.href = user ? "profile.html" : "login.html";

@@ -49,20 +49,18 @@
             <button class="btn btn-outline-success" id="follow-recipe-author" type="button">Подписаться</button>
           </div>
         </div>
-        <p class="text-danger mt-3 mb-0" id="recipe-action-error" role="alert" hidden>
-          Проверьте, доступно ли хранилище браузера, и повторите действие.
-        </p>
+        <p class="text-danger mt-3 mb-0" id="recipe-action-error" role="alert" hidden></p>
       </header>
 
       <div class="row align-items-start g-4">
-        <figure class="col-md-7 mb-0">
+        <figure class="col-md-7 mb-0" id="recipe-figure">
           <img class="recipe-photo" id="recipe-photo" alt="">
-          <figcaption class="small text-body-secondary mt-2">
+          <figcaption class="small text-body-secondary mt-2" id="photo-attribution">
             <a id="photo-credit" href="#"></a> · <a id="photo-license" href="#"></a> · уменьшено для сайта
           </figcaption>
         </figure>
 
-        <div class="col-md-5">
+        <div class="col-md-5" id="recipe-ingredients-column">
           <section class="surface content-panel" aria-labelledby="ingredients-title">
             <h2 class="h4 mb-1" id="ingredients-title">Ингредиенты</h2>
             <p class="text-body-secondary mb-3">На 2 порции</p>
@@ -76,9 +74,9 @@
         <ol class="step-list mb-0" id="recipe-steps"></ol>
       </section>
 
-      <section class="surface content-panel mt-4" aria-labelledby="video-title">
+      <section class="surface content-panel mt-4" id="recipe-video-section" aria-labelledby="video-title">
         <h2 class="h4 mb-3" id="video-title">Видео</h2>
-        <div class="ratio ratio-16x9 video-frame">
+        <div class="ratio ratio-16x9 video-frame" id="recipe-video-frame">
           <iframe id="recipe-video" title="Видеорецепт" loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </div>
@@ -87,7 +85,8 @@
 
       <section class="surface content-panel mt-4" aria-labelledby="comments-title">
         <h2 class="h4 mb-3" id="comments-title">Комментарии</h2>
-        <p class="text-body-secondary" id="comments-empty">Пока нет комментариев.</p>
+        <p class="text-body-secondary" id="comments-empty" role="status">Загрузка комментариев…</p>
+        <p class="text-danger" id="comments-load-error" role="alert" hidden>Не удалось загрузить комментарии.</p>
         <ul class="recipe-comments list-unstyled mb-3" id="recipe-comments" aria-live="polite" hidden></ul>
         <a href="login.html" data-guest-only>Войти, чтобы оставить комментарий</a>
         <form id="comment-form" hidden>
@@ -95,7 +94,7 @@
           <textarea class="form-control mb-3" id="comment-text" rows="3" maxlength="500" required></textarea>
           <button class="btn btn-success" type="submit">Отправить</button>
           <p class="text-danger mt-3 mb-0" id="comment-error" role="alert" hidden>
-            Проверьте, доступно ли хранилище браузера, и отправьте комментарий ещё раз.
+            Не удалось отправить комментарий. Попробуйте ещё раз.
           </p>
         </form>
       </section>

@@ -1,139 +1,163 @@
-import { getCurrentUser, onUserChange } from "./auth.js";
-import { recipeData } from "./recipe-data.js";
-import { appendListItems, renderProfileRecipes } from "./recipe-views.js";
+import { request } from "./api.js";
+import { getCurrentUser, onUserChange, requestAsUser } from "./auth.js";
 
 export function setupRecipeSocial(recipe) {
-  const actions = document.getElementById("member-actions");
-  const saveButton = document.getElementById("save-recipe");
-  const likeButton = document.getElementById("like-recipe");
-  const followButton = document.getElementById("follow-recipe-author");
-  const likeCounts = document.querySelectorAll("[data-like-count]");
+  const memberActions = document.getElementById("member-actions");
   const actionError = document.getElementById("recipe-action-error");
   const commentForm = document.getElementById("comment-form");
   const commentInput = document.getElementById("comment-text");
-  const commentList = document.getElementById("recipe-comments");
+  const commentSubmit = commentForm.querySelector("button[type=submit]");
   const commentError = document.getElementById("comment-error");
+  const commentList = document.getElementById("recipe-comments");
+  const commentsEmpty = document.getElementById("comments-empty");
+  const commentsLoadError = document.getElementById("comments-load-error");
+  const likeCounts = document.querySelectorAll("[data-like-count]");
+  const buttons = {
+    saved: document.getElementById("save-recipe"),
+    likes: document.getElementById("like-recipe"),
+    follows: document.getElementById("follow-recipe-author"),
+  };
+  const recipeFilter = `recipeId=${recipe.id}`;
+  const commentsPath = `/comments?${recipeFilter}`;
+  let records = { saved: [], likes: [], follows: [] };
+  let actionsReady = false;
+  let writingAction = false;
+  let actionLoad = 0;
+  let commentLoad = 0;
+
+  function ownRecord(resource) {
+    const user = getCurrentUser();
+    return records[resource].find((record) => record.userId === user?.id);
+  }
 
   function renderActions() {
     const user = getCurrentUser();
-    const { likes, liked, saved, following } = recipeData.getRecipeActions(recipe, user);
-    likeCounts.forEach((count) => {
-      count.textContent = likes;
-    });
-    actions.hidden = !user;
+    const liked = Boolean(ownRecord("likes"));
+    memberActions.hidden = !user;
     commentForm.hidden = !user;
-
-    if (!user) {
-      actionError.hidden = true;
-      return;
-    }
-
-    likeButton.setAttribute("aria-pressed", String(liked));
-    likeButton.classList.toggle("active", liked);
-    saveButton.textContent = saved ? "Убрать из сохранённых" : "Сохранить";
-    followButton.textContent = following ? "Отписаться" : "Подписаться";
+    likeCounts.forEach((element) => { element.textContent = records.likes.length; });
+    for (const button of Object.values(buttons)) button.disabled = !actionsReady || writingAction;
+    buttons.likes.setAttribute("aria-pressed", String(liked));
+    buttons.likes.classList.toggle("active", liked);
+    buttons.saved.textContent = ownRecord("saved") ? "Убрать из сохранённых" : "Сохранить";
+    buttons.follows.textContent = ownRecord("follows") ? "Отписаться" : "Подписаться";
+    buttons.follows.hidden = !recipe.userId || recipe.userId === user?.id;
   }
 
-  function renderComments() {
-    const comments = recipeData.getRecipeComments(recipe);
-    const items = document.createDocumentFragment();
-
-    for (const comment of comments) {
-      const item = document.createElement("li");
-      const author = document.createElement("strong");
-      const text = document.createElement("p");
-      author.textContent = comment.author;
-      text.className = "recipe-comment-text mb-0";
-      text.textContent = comment.text;
-      item.append(author, text);
-      items.append(item);
-    }
-
-    commentList.replaceChildren(items);
-    commentList.hidden = comments.length === 0;
-    document.getElementById("comments-empty").hidden = comments.length > 0;
-  }
-
-  function applyAction(action) {
+  async function loadActions() {
+    const loadId = ++actionLoad;
     const user = getCurrentUser();
-    if (!user) {
-      return;
-    }
-
-    try {
-      action(recipe, user);
-    } catch {
-      actionError.hidden = false;
-      return;
-    }
-
+    actionsReady = false;
     actionError.hidden = true;
     renderActions();
+    try {
+      const [likes, saved, follows] = await Promise.all([
+        request(`/likes?${recipeFilter}`),
+        user ? requestAsUser(`/saved?${recipeFilter}`) : [],
+        user && !buttons.follows.hidden ? requestAsUser(`/follows?authorId=${recipe.userId}`) : [],
+      ]);
+      if (loadId !== actionLoad) return;
+      records = { likes, saved, follows };
+      actionsReady = true;
+      renderActions();
+    } catch {
+      if (loadId !== actionLoad) return;
+      actionError.textContent = "Не удалось загрузить действия. Обновите страницу, чтобы повторить.";
+      actionError.hidden = false;
+    }
   }
 
-  saveButton.addEventListener("click", () => applyAction(recipeData.toggleSaved));
-  likeButton.addEventListener("click", () => applyAction(recipeData.toggleLike));
-  followButton.addEventListener("click", () => applyAction(recipeData.toggleFollow));
+  async function toggle(resource) {
+    const user = getCurrentUser();
+    if (!user || !actionsReady || writingAction || buttons[resource].hidden) return;
+
+    const previous = ownRecord(resource);
+    const snapshot = records;
+    writingAction = true;
+    actionError.hidden = true;
+    renderActions();
+    try {
+      if (previous) {
+        await requestAsUser(`/${resource}/${previous.id}`, { method: "DELETE" });
+        if (records === snapshot) records[resource] = records[resource].filter((record) => record.id !== previous.id);
+      } else {
+        const body = resource === "follows" ? { authorId: recipe.userId } : { recipeId: recipe.id };
+        const record = await requestAsUser(`/${resource}`, { method: "POST", body });
+        if (records === snapshot) records[resource].push(record);
+      }
+    } catch (error) {
+      if (getCurrentUser() !== user) return;
+      await loadActions();
+      if (getCurrentUser() !== user) return;
+      actionError.textContent = error.status === 400 ? error.message : "Не удалось выполнить действие. Попробуйте ещё раз.";
+      actionError.hidden = false;
+    } finally {
+      writingAction = false;
+      renderActions();
+    }
+  }
+
+  async function loadComments() {
+    const loadId = ++commentLoad;
+    commentsLoadError.hidden = true;
+    try {
+      const comments = await request(commentsPath);
+      if (loadId !== commentLoad) return;
+      const items = document.createDocumentFragment();
+      for (const comment of comments) {
+        const item = document.createElement("li");
+        const author = document.createElement("strong");
+        const text = document.createElement("p");
+        author.textContent = comment.author;
+        text.className = "recipe-comment-text mb-0";
+        text.textContent = comment.text;
+        item.append(author, text);
+        items.append(item);
+      }
+      commentList.replaceChildren(items);
+      commentList.hidden = comments.length === 0;
+      commentsEmpty.textContent = "Пока нет комментариев.";
+      commentsEmpty.hidden = comments.length > 0;
+    } catch {
+      if (loadId !== commentLoad) return;
+      commentsEmpty.hidden = true;
+      commentsLoadError.hidden = false;
+    }
+  }
+
+  for (const [resource, button] of Object.entries(buttons)) {
+    button.addEventListener("click", () => toggle(resource));
+  }
 
   commentInput.addEventListener("input", () => commentInput.setCustomValidity(""));
-  commentForm.addEventListener("submit", (event) => {
+  commentForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const user = getCurrentUser();
+    if (!user || commentSubmit.disabled) return;
     const text = commentInput.value.trim();
-
-    if (!user) {
-      return;
-    }
-
     if (!text) {
       commentInput.setCustomValidity("Введите комментарий.");
       commentInput.reportValidity();
       return;
     }
 
-    try {
-      recipeData.addComment(recipe, user, text);
-    } catch {
-      commentError.hidden = false;
-      return;
-    }
-
+    commentSubmit.disabled = true;
     commentError.hidden = true;
-    commentForm.reset();
-    renderComments();
+    try {
+      await requestAsUser("/comments", { method: "POST", body: { recipeId: recipe.id, text } });
+      commentForm.reset();
+      await loadComments();
+    } catch {
+      if (getCurrentUser() === user) commentError.hidden = false;
+    } finally {
+      commentSubmit.disabled = false;
+    }
   });
 
-  return () => {
-    renderActions();
-    renderComments();
-  };
-}
-
-function renderProfileSocial() {
-  const user = getCurrentUser();
-  if (!user) {
-    return;
-  }
-
-  const { saved, published, following } = recipeData.getProfileLists(user, recipes);
-
-  renderProfileRecipes(document.getElementById("saved-recipes"), saved);
-  renderProfileRecipes(document.getElementById("published-recipes"), published);
-  const followedList = document.getElementById("followed-authors");
-  followedList.replaceChildren();
-  appendListItems(followedList, following);
-
-  document.getElementById("saved-empty").hidden = saved.length > 0;
-  document.getElementById("published-empty").hidden = published.length > 0;
-  document.getElementById("following-empty").hidden = following.length > 0;
-}
-
-export function watchSocialView(render) {
-  render();
-  onUserChange(render);
-  recipeData.onStorageChange(render);
-}
-
-if (document.getElementById("saved-recipes")) {
-  watchSocialView(renderProfileSocial);
+  onUserChange(loadActions);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) loadComments();
+  });
+  loadActions();
+  loadComments();
 }
