@@ -6,17 +6,16 @@
 }
 
 :root {
-  --page-background: #f7f8f4;
-  --surface: #fff;
-  --line: #dde4db;
-  --accent: #286044;
-  --accent-dark: #1d4933;
+  --accent: rgb(var(--accent-rgb));
+  --accent-hover: rgb(var(--accent-hover-rgb));
   --bs-font-sans-serif: "Golos Text", system-ui, sans-serif;
-  --bs-body-color: #1f2c24;
+  --bs-body-color: var(--text-color);
   --bs-body-bg: var(--page-background);
-  --bs-secondary-color: #556259;
-  --bs-link-color-rgb: 40, 96, 68;
-  --bs-link-hover-color-rgb: 29, 73, 51;
+  --bs-secondary-color: var(--muted-text);
+  --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color-rgb: var(--accent-hover-rgb);
+  --bs-success-rgb: var(--accent-rgb);
+  --bs-danger-rgb: var(--error-rgb);
 }
 
 .container {
@@ -80,40 +79,55 @@
 
 .form-control,
 .form-select {
-  --bs-border-color: #adb9af;
+  --bs-border-color: var(--field-border);
   background-color: var(--surface);
+}
+
+.form-select {
+  background-image: var(--select-arrow, var(--bs-form-select-bg-img)), var(--bs-form-select-bg-icon, none);
 }
 
 .form-control:focus,
 .form-select:focus {
   background-color: var(--surface);
   border-color: var(--accent);
-  box-shadow: 0 0 0 .2rem rgb(40 96 68 / 20%);
+  box-shadow: 0 0 0 .2rem rgba(var(--accent-rgb), .2);
+}
+
+.btn {
+  --bs-btn-focus-box-shadow: none;
 }
 
 .btn-success {
+  --bs-btn-color: var(--on-accent);
   --bs-btn-bg: var(--accent);
   --bs-btn-border-color: var(--accent);
-  --bs-btn-hover-bg: var(--accent-dark);
-  --bs-btn-hover-border-color: var(--accent-dark);
-  --bs-btn-active-bg: var(--accent-dark);
-  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
 }
 
 .btn-outline-success {
   --bs-btn-color: var(--accent);
   --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--on-accent);
   --bs-btn-hover-bg: var(--accent);
   --bs-btn-hover-border-color: var(--accent);
-  --bs-btn-active-bg: var(--accent-dark);
-  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
 }
 
-#logout-button {
+.btn-outline-secondary {
   --bs-btn-color: var(--bs-secondary-color);
   --bs-btn-border-color: var(--bs-secondary-color);
+  --bs-btn-hover-color: var(--on-accent);
   --bs-btn-hover-bg: var(--bs-secondary-color);
   --bs-btn-hover-border-color: var(--bs-secondary-color);
+  --bs-btn-active-color: var(--on-accent);
   --bs-btn-active-bg: var(--bs-secondary-color);
   --bs-btn-active-border-color: var(--bs-secondary-color);
 }
@@ -132,7 +146,7 @@
 }
 
 .recipe-card:hover {
-  color: var(--accent-dark);
+  color: var(--accent-hover);
   border-color: var(--accent);
 }
 
@@ -141,7 +155,7 @@
   aspect-ratio: 16 / 9;
   width: 100%;
   object-fit: cover;
-  background: #e7ece4;
+  background: var(--image-background);
 }
 
 .recipe-type {
@@ -200,7 +214,7 @@
 .video-frame {
   overflow: hidden;
   border-radius: .5rem;
-  background: #18251e;
+  background: var(--video-background);
 }
 
 .recipe-comments > li {
