@@ -18,12 +18,16 @@
   </header>
 
   <main class="container page recipe-page">
-    <a class="back-link d-inline-block mb-3" href="index.html">← Все рецепты</a>
-    <noscript><p>Включите JavaScript, чтобы открыть рецепт.</p></noscript>
+    <a class="back-link d-inline-block mb-3" href="index.html"><span aria-hidden="true">←</span> Все рецепты</a>
+    <noscript>
+      <h1 class="page-title">Рецепт</h1>
+      <p>Включите JavaScript, чтобы открыть рецепт.</p>
+    </noscript>
     <p class="text-body-secondary" id="recipe-loading" role="status" hidden>Загрузка…</p>
-    <p class="surface content-panel" id="recipe-load-error" role="alert" hidden>
-      Не удалось загрузить рецепт. Обновите страницу, чтобы повторить.
-    </p>
+    <div class="surface content-panel" id="recipe-load-error" hidden>
+      <h1 class="h4">Не удалось загрузить рецепт</h1>
+      <p class="mb-0" role="alert">Обновите страницу, чтобы повторить.</p>
+    </div>
     <div id="recipe-not-found" hidden>
       <h1 class="page-title">Рецепт не найден</h1>
     </div>
@@ -34,22 +38,28 @@
         <h1 class="page-title mb-2" id="recipe-title"></h1>
         <p class="text-body-secondary mb-3" id="recipe-meta"></p>
         <div data-guest-only>
+          <span id="recipe-guest-hint" hidden>Откроется страница входа.</span>
           <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
-            <a class="btn btn-success" href="login.html">Сохранить</a>
-            <a class="btn btn-outline-success" href="login.html">Нравится · <span data-like-count>0</span></a>
-            <a class="btn btn-outline-success" href="login.html">Подписаться</a>
+            <a class="btn btn-success" href="login.html" aria-describedby="recipe-guest-hint">Сохранить</a>
+            <a class="btn btn-outline-success" href="login.html" aria-describedby="recipe-guest-hint">Нравится · <span data-like-count>0</span></a>
+            <a class="btn btn-outline-success" href="login.html" aria-describedby="recipe-guest-hint">Подписаться</a>
           </div>
         </div>
         <div id="member-actions" hidden>
           <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
             <button class="btn btn-success" id="save-recipe" type="button">Сохранить</button>
-            <button class="btn btn-outline-success" id="like-recipe" type="button" aria-pressed="false">
-              Нравится · <span data-like-count>0</span>
-            </button>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-success" id="like-recipe" type="button" aria-pressed="false"
+                aria-describedby="recipe-like-count">Нравится</button>
+              <span class="text-body-secondary small" id="recipe-like-count">
+                <span class="visually-hidden">Отметок «Нравится»: </span><span data-like-count>0</span>
+              </span>
+            </div>
             <button class="btn btn-outline-success" id="follow-recipe-author" type="button">Подписаться</button>
           </div>
         </div>
-        <p class="text-danger mt-3 mb-0" id="recipe-action-error" role="alert" hidden></p>
+        <p class="visually-hidden" id="recipe-action-status" role="status"></p>
+        <p class="text-danger feedback-message mb-0" id="recipe-action-error" role="alert"></p>
       </header>
 
       <div class="row align-items-start g-4">
@@ -87,15 +97,16 @@
         <h2 class="h4 mb-3" id="comments-title">Комментарии</h2>
         <p class="text-body-secondary" id="comments-empty" role="status">Загрузка комментариев…</p>
         <p class="text-danger" id="comments-load-error" role="alert" hidden>Не удалось загрузить комментарии.</p>
-        <ul class="recipe-comments list-unstyled mb-3" id="recipe-comments" aria-live="polite" hidden></ul>
+        <ul class="recipe-comments list-unstyled mb-3" id="recipe-comments" hidden></ul>
         <a href="login.html" data-guest-only>Войти, чтобы оставить комментарий</a>
         <form id="comment-form" hidden>
           <label class="form-label" for="comment-text">Ваш комментарий</label>
-          <textarea class="form-control mb-3" id="comment-text" rows="3" maxlength="500" required></textarea>
-          <button class="btn btn-success" type="submit">Отправить</button>
-          <p class="text-danger mt-3 mb-0" id="comment-error" role="alert" hidden>
-            Не удалось отправить комментарий. Попробуйте ещё раз.
-          </p>
+          <textarea class="form-control" id="comment-text" rows="3" maxlength="500"
+            aria-describedby="comment-hint" required></textarea>
+          <p class="form-text mb-3" id="comment-hint">До 500 символов.</p>
+          <button class="btn btn-success" type="submit">Отправить комментарий</button>
+          <p class="text-success feedback-message mb-0" id="comment-status" role="status"></p>
+          <p class="text-danger feedback-message mb-0" id="comment-error" role="alert"></p>
         </form>
       </section>
     </article>

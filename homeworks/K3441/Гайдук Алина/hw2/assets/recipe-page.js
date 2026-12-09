@@ -26,6 +26,7 @@ async function loadRecipe() {
       showRecipeNotFound();
     } else {
       document.getElementById("recipe-load-error").hidden = false;
+      document.title = "Не удалось загрузить рецепт · Рецепты";
     }
     return;
   } finally {

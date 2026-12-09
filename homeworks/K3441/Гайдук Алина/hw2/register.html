@@ -17,9 +17,9 @@
   </header>
 
   <main class="container page">
-    <section class="surface auth-panel mx-auto" aria-labelledby="register-title">
+    <section class="surface auth-panel mx-auto">
       <h1 class="h2 mb-4" id="register-title">Регистрация</h1>
-      <form method="post" data-auth-form="register">
+      <form method="post" data-auth-form="register" aria-labelledby="register-title">
         <div class="mb-3">
           <label class="form-label" for="display-name">Имя</label>
           <input class="form-control" id="display-name" type="text" autocomplete="given-name"
@@ -27,7 +27,8 @@
         </div>
         <div class="mb-3">
           <label class="form-label" for="email">Электронная почта</label>
-          <input class="form-control" id="email" type="email" autocomplete="email" required>
+          <input class="form-control" id="email" type="email" autocomplete="username"
+            aria-describedby="register-email-hint" required>
         </div>
         <div class="mb-4">
           <label class="form-label" for="password">Пароль</label>
@@ -37,8 +38,8 @@
         </div>
         <button class="btn btn-success w-100" type="submit">Зарегистрироваться</button>
       </form>
-      <p class="text-danger mt-3 mb-0" data-auth-error role="alert" hidden></p>
-      <p class="text-body-secondary mt-3 mb-4">Для регистрации можно использовать тестовую электронную почту.</p>
+      <p class="text-danger feedback-message mb-0" data-auth-error role="alert"></p>
+      <p class="text-body-secondary mt-3 mb-4" id="register-email-hint">Для регистрации можно использовать тестовую электронную почту.</p>
       <p class="mb-0">Уже есть аккаунт? <a href="login.html">Войти</a></p>
     </section>
   </main>

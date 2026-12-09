@@ -21,11 +21,12 @@ export function renderCatalog(catalog, matchingRecipes) {
 
   for (const recipe of matchingRecipes) {
     const card = template.content.cloneNode(true);
-    card.querySelector("a").href = recipeUrl(recipe);
+    const link = card.querySelector("a");
+    link.href = recipeUrl(recipe);
+    link.textContent = recipe.title;
 
     renderListPhoto(card.querySelector("img"), recipe);
     card.querySelector(".recipe-type").textContent = recipe.type;
-    card.querySelector(".card-title").textContent = recipe.title;
     card.querySelector(".recipe-card-meta").textContent =
       recipe.difficulty + " · " + recipe.minutes + " мин · " + recipe.author;
 
@@ -56,7 +57,8 @@ export function renderRecipe(details, recipe) {
   if (imageSource) {
     const photo = document.getElementById("recipe-photo");
     photo.src = imageSource;
-    photo.alt = recipe.photo.alt ?? recipe.title;
+    const description = typeof recipe.photo.alt === "string" ? recipe.photo.alt.trim() : "";
+    photo.alt = description || recipe.title;
   }
 
   const creditUrl = httpUrl(recipe.photo?.source);
@@ -94,9 +96,10 @@ export function renderProfileRecipes(list, items) {
 
   for (const recipe of items) {
     const entry = template.content.cloneNode(true);
-    entry.querySelector("a").href = recipeUrl(recipe);
+    const link = entry.querySelector("a");
+    link.href = recipeUrl(recipe);
+    link.textContent = recipe.title;
     renderListPhoto(entry.querySelector("img"), recipe);
-    entry.querySelector(".profile-recipe-title").textContent = recipe.title;
     entry.querySelector(".profile-recipe-meta").textContent = recipe.type + " · " + recipe.minutes + " мин";
     entries.append(entry);
   }

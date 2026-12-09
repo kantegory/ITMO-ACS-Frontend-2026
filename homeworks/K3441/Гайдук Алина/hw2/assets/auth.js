@@ -64,7 +64,6 @@ function renderUser(user) {
 
 function showError(message) {
   authError.textContent = message;
-  authError.hidden = false;
 }
 
 async function restoreSession() {
@@ -74,8 +73,8 @@ async function restoreSession() {
     return;
   }
 
-  if (submitButton) submitButton.disabled = true;
-  if (profile) authError.hidden = true;
+  submitButton?.setAttribute("aria-disabled", "true");
+  if (profile) authError.textContent = "";
 
   try {
     const user = await request("/me", { token });
@@ -92,13 +91,13 @@ async function restoreSession() {
       showError("Не удалось проверить вход. Обновите страницу, чтобы повторить.");
     }
   } finally {
-    if (submitButton) submitButton.disabled = false;
+    submitButton?.removeAttribute("aria-disabled");
   }
 }
 
 async function submitAuth(event) {
   event.preventDefault();
-  if (submitButton.disabled) return;
+  if (submitButton.hasAttribute("aria-disabled")) return;
 
   const registering = form.dataset.authForm === "register";
   const body = {
@@ -107,8 +106,8 @@ async function submitAuth(event) {
   };
   if (registering) body.name = document.getElementById("display-name").value.trim();
 
-  submitButton.disabled = true;
-  authError.hidden = true;
+  submitButton.setAttribute("aria-disabled", "true");
+  authError.textContent = "";
   try {
     const { accessToken } = await request(registering ? "/register" : "/login", { method: "POST", body });
     if (!accessToken) throw new Error("В ответе сервера отсутствует токен.");
@@ -122,7 +121,7 @@ async function submitAuth(event) {
     } else {
       showError(registering ? "Не удалось зарегистрироваться. Попробуйте ещё раз." : "Не удалось войти. Попробуйте ещё раз.");
     }
-    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-disabled");
   }
 }
 

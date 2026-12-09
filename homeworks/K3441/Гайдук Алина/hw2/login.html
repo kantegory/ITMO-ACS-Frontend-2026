@@ -17,12 +17,13 @@
   </header>
 
   <main class="container page">
-    <section class="surface auth-panel mx-auto" aria-labelledby="login-title">
+    <section class="surface auth-panel mx-auto">
       <h1 class="h2 mb-4" id="login-title">Вход</h1>
-      <form method="post" data-auth-form="login">
+      <form method="post" data-auth-form="login" aria-labelledby="login-title">
         <div class="mb-3">
           <label class="form-label" for="email">Электронная почта</label>
-          <input class="form-control" id="email" type="email" autocomplete="email" required>
+          <input class="form-control" id="email" type="email" autocomplete="username"
+            aria-describedby="login-demo-hint" required>
         </div>
         <div class="mb-4">
           <label class="form-label" for="password">Пароль</label>
@@ -32,8 +33,8 @@
         </div>
         <button class="btn btn-success w-100" type="submit">Войти</button>
       </form>
-      <p class="text-danger mt-3 mb-0" data-auth-error role="alert" hidden></p>
-      <p class="text-body-secondary mt-3 mb-4">Для тестового входа подойдут masha@example.test и пароль recipehub-demo.</p>
+      <p class="text-danger feedback-message mb-0" data-auth-error role="alert"></p>
+      <p class="text-body-secondary mt-3 mb-4" id="login-demo-hint">Для тестового входа подойдут masha@example.test и пароль recipehub-demo.</p>
       <p class="mb-0">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
     </section>
   </main>

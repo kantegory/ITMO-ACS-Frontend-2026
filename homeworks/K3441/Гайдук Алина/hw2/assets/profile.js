@@ -79,7 +79,7 @@ function textLines(text) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!getCurrentUser() || publishButton.disabled) return;
+  if (!getCurrentUser() || publishButton.hasAttribute("aria-disabled")) return;
 
   const fields = new FormData(form);
   const ingredients = textLines(fields.get("ingredients")).map((line) => {
@@ -96,22 +96,21 @@ form.addEventListener("submit", async (event) => {
   };
   const photo = fields.get("photo").trim();
   const video = fields.get("video").trim();
-  if (photo) body.photo = { url: photo };
+  if (photo) body.photo = { url: photo, alt: fields.get("photoAlt").trim() };
   if (video) body.video = { source: video };
 
-  publishButton.disabled = true;
-  publishStatus.hidden = true;
-  publishError.hidden = true;
+  publishButton.setAttribute("aria-disabled", "true");
+  publishStatus.textContent = "";
+  publishError.textContent = "";
   try {
     await requestAsUser("/recipes", { method: "POST", body });
     form.reset();
-    publishStatus.hidden = false;
+    publishStatus.textContent = "Рецепт опубликован.";
     await loadProfile();
   } catch (error) {
     publishError.textContent = error.status === 400 ? error.message : "Не удалось опубликовать рецепт. Попробуйте ещё раз.";
-    publishError.hidden = false;
   } finally {
-    publishButton.disabled = false;
+    publishButton.removeAttribute("aria-disabled");
   }
 });
 
