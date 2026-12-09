@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет · Рецепты</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/recipes.js" defer></script>
+  <script src="assets/recipe-data.js" defer></script>
+  <script src="assets/demo-auth.js" defer></script>
+  <script type="module" src="assets/recipe-social.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <noscript><p class="container mt-4">Включите JavaScript, чтобы открыть личный кабинет.</p></noscript>
+  <main class="container page" id="demo-profile" hidden>
+    <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="page-title mb-2">Личный кабинет</h1>
+        <p class="text-body-secondary text-break mb-0" id="profile-name"></p>
+      </div>
+      <button class="btn btn-outline-secondary" id="logout-button" type="button">Выйти</button>
+    </header>
+    <p class="text-danger mb-3" data-auth-error role="alert" hidden>Разрешите хранение данных в браузере и повторите выход.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="saved-title">
+          <h2 class="h4 mb-3" id="saved-title">Сохранённые рецепты</h2>
+          <ul class="profile-recipes list-unstyled mb-0" id="saved-recipes"></ul>
+          <p class="text-body-secondary mb-0" id="saved-empty" hidden>Здесь появятся сохранённые рецепты.</p>
+        </section>
+      </div>
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="published-title">
+          <h2 class="h4 mb-3" id="published-title">Мои публикации</h2>
+          <ul class="profile-recipes list-unstyled mb-0" id="published-recipes"></ul>
+          <p class="text-body-secondary mb-0" id="published-empty" hidden>Здесь появятся ваши публикации.</p>
+        </section>
+      </div>
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="following-title">
+          <h2 class="h4 mb-3" id="following-title">Подписки</h2>
+          <ul class="divided-list list-unstyled mb-0" id="followed-authors"></ul>
+          <p class="text-body-secondary mb-0" id="following-empty" hidden>Здесь появятся кулинары, на которых вы подпишетесь.</p>
+        </section>
+      </div>
+    </div>
+
+    <template id="profile-recipe">
+      <li>
+        <a class="profile-recipe" href="recipe.html">
+          <img class="profile-recipe-image" alt="" width="68" height="56">
+          <div>
+            <span class="profile-recipe-title d-block"></span>
+            <span class="profile-recipe-meta small d-block"></span>
+          </div>
+        </a>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
