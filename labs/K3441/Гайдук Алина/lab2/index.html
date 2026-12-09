@@ -53,7 +53,7 @@
           </select>
         </div>
         <div class="col-sm-4 col-lg-auto align-self-end">
-          <button class="btn btn-outline-secondary w-100" type="reset">Сбросить</button>
+          <button class="btn btn-outline-secondary w-100" type="reset" aria-label="Сбросить фильтры">Сбросить</button>
         </div>
       </div>
     </form>
@@ -73,14 +73,14 @@
 
     <template id="recipe-card">
       <article class="col">
-        <a class="card recipe-card h-100" href="recipe.html">
+        <div class="card recipe-card h-100">
           <img class="card-img-top recipe-card-image" alt="">
           <div class="card-body">
             <p class="recipe-type mb-2"></p>
-            <h3 class="h5 card-title mb-2"></h3>
+            <h3 class="h5 card-title mb-2"><a class="recipe-card-link stretched-link" href="recipe.html"></a></h3>
             <p class="recipe-card-meta mb-0"></p>
           </div>
-        </a>
+        </div>
       </article>
     </template>
   </main>

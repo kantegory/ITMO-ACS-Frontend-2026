@@ -52,7 +52,10 @@ export function readRecipeInput(body) {
     })),
     steps: steps.map((step) => step.trim()),
   };
-  if (photoUrl) recipe.photo = { url: photoUrl, alt: recipe.title };
+  if (photoUrl) {
+    const description = hasText(photo.alt) ? photo.alt.trim().slice(0, 200) : recipe.title;
+    recipe.photo = { url: photoUrl, alt: description };
+  }
   if (videoUrl) recipe.video = recipeVideo(videoUrl);
   return recipe;
 }

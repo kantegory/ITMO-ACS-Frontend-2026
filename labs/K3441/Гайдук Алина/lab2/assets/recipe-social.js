@@ -3,10 +3,12 @@ import { getCurrentUser, onUserChange, requestAsUser } from "./auth.js";
 
 export function setupRecipeSocial(recipe) {
   const memberActions = document.getElementById("member-actions");
+  const actionStatus = document.getElementById("recipe-action-status");
   const actionError = document.getElementById("recipe-action-error");
   const commentForm = document.getElementById("comment-form");
   const commentInput = document.getElementById("comment-text");
   const commentSubmit = commentForm.querySelector("button[type=submit]");
+  const commentStatus = document.getElementById("comment-status");
   const commentError = document.getElementById("comment-error");
   const commentList = document.getElementById("recipe-comments");
   const commentsEmpty = document.getElementById("comments-empty");
@@ -36,7 +38,9 @@ export function setupRecipeSocial(recipe) {
     memberActions.hidden = !user;
     commentForm.hidden = !user;
     likeCounts.forEach((element) => { element.textContent = records.likes.length; });
-    for (const button of Object.values(buttons)) button.disabled = !actionsReady || writingAction;
+    for (const button of Object.values(buttons)) {
+      button.setAttribute("aria-disabled", String(!actionsReady || writingAction));
+    }
     buttons.likes.setAttribute("aria-pressed", String(liked));
     buttons.likes.classList.toggle("active", liked);
     buttons.saved.textContent = ownRecord("saved") ? "Убрать из сохранённых" : "Сохранить";
@@ -48,7 +52,7 @@ export function setupRecipeSocial(recipe) {
     const loadId = ++actionLoad;
     const user = getCurrentUser();
     actionsReady = false;
-    actionError.hidden = true;
+    actionError.textContent = "";
     renderActions();
     try {
       const [likes, saved, follows] = await Promise.all([
@@ -63,7 +67,6 @@ export function setupRecipeSocial(recipe) {
     } catch {
       if (loadId !== actionLoad) return;
       actionError.textContent = "Не удалось загрузить действия. Обновите страницу, чтобы повторить.";
-      actionError.hidden = false;
     }
   }
 
@@ -74,7 +77,8 @@ export function setupRecipeSocial(recipe) {
     const previous = ownRecord(resource);
     const snapshot = records;
     writingAction = true;
-    actionError.hidden = true;
+    actionStatus.textContent = "";
+    actionError.textContent = "";
     renderActions();
     try {
       if (previous) {
@@ -85,12 +89,14 @@ export function setupRecipeSocial(recipe) {
         const record = await requestAsUser(`/${resource}`, { method: "POST", body });
         if (records === snapshot) records[resource].push(record);
       }
+      if (resource === "saved" && getCurrentUser() === user) {
+        actionStatus.textContent = previous ? "Рецепт удалён из сохранённых." : "Рецепт сохранён.";
+      }
     } catch (error) {
       if (getCurrentUser() !== user) return;
       await loadActions();
       if (getCurrentUser() !== user) return;
       actionError.textContent = error.status === 400 ? error.message : "Не удалось выполнить действие. Попробуйте ещё раз.";
-      actionError.hidden = false;
     } finally {
       writingAction = false;
       renderActions();
@@ -133,7 +139,9 @@ export function setupRecipeSocial(recipe) {
   commentForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const user = getCurrentUser();
-    if (!user || commentSubmit.disabled) return;
+    if (!user || commentSubmit.hasAttribute("aria-disabled")) return;
+    commentStatus.textContent = "";
+    commentError.textContent = "";
     const text = commentInput.value.trim();
     if (!text) {
       commentInput.setCustomValidity("Введите комментарий.");
@@ -141,16 +149,16 @@ export function setupRecipeSocial(recipe) {
       return;
     }
 
-    commentSubmit.disabled = true;
-    commentError.hidden = true;
+    commentSubmit.setAttribute("aria-disabled", "true");
     try {
       await requestAsUser("/comments", { method: "POST", body: { recipeId: recipe.id, text } });
       commentForm.reset();
       await loadComments();
+      if (getCurrentUser() === user) commentStatus.textContent = "Комментарий отправлен.";
     } catch {
-      if (getCurrentUser() === user) commentError.hidden = false;
+      if (getCurrentUser() === user) commentError.textContent = "Не удалось отправить комментарий. Попробуйте ещё раз.";
     } finally {
-      commentSubmit.disabled = false;
+      commentSubmit.removeAttribute("aria-disabled");
     }
   });
 
