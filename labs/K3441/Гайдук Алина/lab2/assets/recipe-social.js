@@ -1,3 +1,5 @@
+import { getCurrentUser, onUserChange } from "./auth.js";
+import { recipeData } from "./recipe-data.js";
 import { appendListItems, renderProfileRecipes } from "./recipe-views.js";
 
 export function setupRecipeSocial(recipe) {
@@ -13,7 +15,7 @@ export function setupRecipeSocial(recipe) {
   const commentError = document.getElementById("comment-error");
 
   function renderActions() {
-    const user = recipeData.getDemoUser();
+    const user = getCurrentUser();
     const { likes, liked, saved, following } = recipeData.getRecipeActions(recipe, user);
     likeCounts.forEach((count) => {
       count.textContent = likes;
@@ -53,7 +55,7 @@ export function setupRecipeSocial(recipe) {
   }
 
   function applyAction(action) {
-    const user = recipeData.getDemoUser();
+    const user = getCurrentUser();
     if (!user) {
       return;
     }
@@ -76,7 +78,7 @@ export function setupRecipeSocial(recipe) {
   commentInput.addEventListener("input", () => commentInput.setCustomValidity(""));
   commentForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const user = recipeData.getDemoUser();
+    const user = getCurrentUser();
     const text = commentInput.value.trim();
 
     if (!user) {
@@ -108,7 +110,7 @@ export function setupRecipeSocial(recipe) {
 }
 
 function renderProfileSocial() {
-  const user = recipeData.getDemoUser();
+  const user = getCurrentUser();
   if (!user) {
     return;
   }
@@ -128,11 +130,7 @@ function renderProfileSocial() {
 
 export function watchSocialView(render) {
   render();
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) {
-      render();
-    }
-  });
+  onUserChange(render);
   recipeData.onStorageChange(render);
 }
 

@@ -1,7 +1,6 @@
-const recipeData = (() => {
-  const sessionKey = "recipes.demo-session";
-  const profilePrefix = "recipes.demo-profile:";
+export const recipeData = (() => {
   const socialPrefix = "recipes.social:";
+  const exampleUserId = 1;
   const exampleName = "Маша";
   const exampleSavedIds = [2, 3];
 
@@ -11,76 +10,6 @@ const recipeData = (() => {
     } catch {
       return null;
     }
-  }
-
-  function demoProfileKey(email) {
-    return profilePrefix + encodeURIComponent(email);
-  }
-
-  function readDemoSession() {
-    try {
-      const session = JSON.parse(sessionStorage.getItem(sessionKey));
-      if (typeof session?.activeEmail === "string") {
-        return session;
-      }
-    } catch {
-      return { activeEmail: "" };
-    }
-
-    return { activeEmail: "" };
-  }
-
-  function migrateDemoProfiles() {
-    const { activeEmail, names } = readDemoSession();
-    if (!names || typeof names !== "object") {
-      return;
-    }
-
-    try {
-      for (const [email, name] of Object.entries(names)) {
-        const key = demoProfileKey(email);
-        if (typeof name === "string" && name.trim() && localStorage.getItem(key) === null) {
-          localStorage.setItem(key, name);
-        }
-      }
-      sessionStorage.setItem(sessionKey, JSON.stringify({ activeEmail }));
-    } catch {
-      // Keep the old names in the session so a later visit can retry the migration.
-    }
-  }
-
-  function getDemoUser() {
-    const { activeEmail, names } = readDemoSession();
-    if (!activeEmail) {
-      return null;
-    }
-
-    const name = readLocalValue(demoProfileKey(activeEmail)) || names?.[activeEmail];
-    return { email: activeEmail, name: name || exampleName, hasExampleRecipes: !name };
-  }
-
-  function startDemoSession(email, name) {
-    const previousSession = sessionStorage.getItem(sessionKey);
-    const activeEmail = email.trim().toLowerCase();
-    const profileName = name?.trim();
-    sessionStorage.setItem(sessionKey, JSON.stringify({ ...readDemoSession(), activeEmail }));
-
-    if (profileName) {
-      try {
-        localStorage.setItem(demoProfileKey(activeEmail), profileName);
-      } catch (error) {
-        if (previousSession === null) {
-          sessionStorage.removeItem(sessionKey);
-        } else {
-          sessionStorage.setItem(sessionKey, previousSession);
-        }
-        throw error;
-      }
-    }
-  }
-
-  function endDemoSession() {
-    sessionStorage.setItem(sessionKey, JSON.stringify({ ...readDemoSession(), activeEmail: "" }));
   }
 
   function socialKey(kind, target, owner = "") {
@@ -111,7 +40,7 @@ const recipeData = (() => {
   }
 
   function isExampleSaved(recipe, user) {
-    return user.hasExampleRecipes && exampleSavedIds.includes(recipe.id);
+    return user.id === exampleUserId && exampleSavedIds.includes(recipe.id);
   }
 
   function isSaved(recipe, user) {
@@ -175,23 +104,20 @@ const recipeData = (() => {
     const authors = [...new Set(recipes.map((recipe) => recipe.author))];
     return {
       saved: recipes.filter((recipe) => isSaved(recipe, user)),
-      published: user.hasExampleRecipes ? recipes.filter((recipe) => recipe.author === exampleName) : [],
+      published: user.id === exampleUserId ? recipes.filter((recipe) => recipe.author === exampleName) : [],
       following: authors.filter((author) => isFollowing(author, user)),
     };
   }
 
   function onStorageChange(listener) {
     window.addEventListener("storage", (event) => {
-      if (event.key === null || event.key.startsWith(socialPrefix) || event.key.startsWith(profilePrefix)) {
+      if (event.key === null || event.key.startsWith(socialPrefix)) {
         listener();
       }
     });
   }
 
-  migrateDemoProfiles();
-
   return {
-    getDemoUser, startDemoSession, endDemoSession,
     getRecipeActions, toggleLike, toggleSaved, toggleFollow, getRecipeComments, addComment,
     getProfileLists, onStorageChange,
   };

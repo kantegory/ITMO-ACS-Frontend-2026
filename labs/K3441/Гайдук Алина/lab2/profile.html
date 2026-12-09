@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/recipes.js" defer></script>
-  <script src="assets/recipe-data.js" defer></script>
-  <script src="assets/demo-auth.js" defer></script>
+  <script type="module" src="assets/auth.js"></script>
   <script type="module" src="assets/recipe-social.js"></script>
 </head>
 <body>
@@ -20,7 +19,8 @@
   </header>
 
   <noscript><p class="container mt-4">Включите JavaScript, чтобы открыть личный кабинет.</p></noscript>
-  <main class="container page" id="demo-profile" hidden>
+  <p class="container text-danger mt-4" data-auth-error role="alert" hidden></p>
+  <main class="container page" id="account-profile" hidden>
     <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
       <div>
         <h1 class="page-title mb-2">Личный кабинет</h1>
@@ -28,8 +28,6 @@
       </div>
       <button class="btn btn-outline-secondary" id="logout-button" type="button">Выйти</button>
     </header>
-    <p class="text-danger mb-3" data-auth-error role="alert" hidden>Разрешите хранение данных в браузере и повторите выход.</p>
-
     <div class="row g-4">
       <div class="col-md-6">
         <section class="surface content-panel" aria-labelledby="saved-title">

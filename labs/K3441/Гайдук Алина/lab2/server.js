@@ -29,6 +29,12 @@ const privateResources = new Set(["saved", "follows"]);
 const authoredResources = new Set(["recipes", "posts", "comments"]);
 
 function prepareRequest(req, res, next) {
+  if (req.method === "GET" && req.path === "/me") {
+    res.set("Cache-Control", "no-store");
+    req.url = `/660${req.url}`;
+    return next();
+  }
+
   const isPost = req.method === "POST";
   if (isPost && (!req.body || typeof req.body !== "object" || Array.isArray(req.body))) {
     return res.status(400).json("Ожидается объект JSON.");
@@ -73,12 +79,17 @@ function applyOwner(req, res, next) {
   const userId = Number(req.claims.sub);
   const user = router.db.get("users").getById(userId).value();
   if (!user) return res.status(401).json("Пользователь не найден.");
+  const name = user.name ?? user.email.split("@")[0];
+
+  if (req.path === "/me") {
+    return res.json({ id: user.id, email: user.email, name });
+  }
 
   const { resource, id } = res.locals;
   if (req.method === "POST") {
     delete req.body.id;
     req.body.userId = userId;
-    if (authoredResources.has(resource)) req.body.author = user.name ?? user.email.split("@")[0];
+    if (authoredResources.has(resource)) req.body.author = name;
   } else if (id) {
     const record = router.db.get(resource).getById(Number(id)).value();
     if (!record) return res.status(404).json("Запись не найдена.");

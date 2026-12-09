@@ -6,9 +6,7 @@
   <title>Регистрация · Рецепты</title>
   <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/recipes.js" defer></script>
-  <script src="assets/recipe-data.js" defer></script>
-  <script src="assets/demo-auth.js" defer></script>
+  <script type="module" src="assets/auth.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +19,7 @@
   <main class="container page">
     <section class="surface auth-panel mx-auto" aria-labelledby="register-title">
       <h1 class="h2 mb-4" id="register-title">Регистрация</h1>
-      <form action="profile.html" data-demo-auth>
+      <form method="post" data-auth-form="register">
         <div class="mb-3">
           <label class="form-label" for="display-name">Имя</label>
           <input class="form-control" id="display-name" type="text" autocomplete="given-name"
@@ -39,8 +37,8 @@
         </div>
         <button class="btn btn-success w-100" type="submit">Зарегистрироваться</button>
       </form>
-      <p class="text-danger mt-3 mb-0" data-auth-error role="alert" hidden>Для демо-регистрации разрешите хранение данных в браузере.</p>
-      <p class="text-body-secondary mt-3 mb-4">Для демо-регистрации подойдут тестовые данные.</p>
+      <p class="text-danger mt-3 mb-0" data-auth-error role="alert" hidden></p>
+      <p class="text-body-secondary mt-3 mb-4">Для регистрации можно использовать тестовую электронную почту.</p>
       <p class="mb-0">Уже есть аккаунт? <a href="login.html">Войти</a></p>
     </section>
   </main>
