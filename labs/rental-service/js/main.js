@@ -1,144 +1,35 @@
-// Мок обьектов
-const properties = [
-    { id: 1, title: "2-комн. квартира, центр", type: "apartment", city: "Москва", price: 55000,
-        rooms: 2, area: 65, img: "https://fastly.picsum.photos/id/43/1280/831.jpg?hmac=glK-rQ0ppFClW-lvjk9FqEWKog07XkOxJf6Xg_cU9LI",
-        desc: "Уютная квартира в центре города. Много вопросов, мало денег." },
-    { id: 2, title: "Студия у метро", type: "apartment", city: "Москва", price: 32000,
-        rooms: 1, area: 28, img: "https://fastly.picsum.photos/id/48/5000/3333.jpg?hmac=y3_1VDNbhii0vM_FN6wxMlvK27vFefflbUSH06z98so",
-        desc: "Современная студия рядом с метро. Все еще хуже чем у других." },
-    { id: 3, title: "Загородный дом", type: "house", city: "Санкт-Петербург", price: 120000,
-        rooms: 4, area: 180, img: "https://fastly.picsum.photos/id/49/1280/792.jpg?hmac=NnUJy0O9-pXHLmY2loqVs2pJmgw9xzuixgYOk4ALCXU",
-        desc: "Просторный дом с участком, гаражом и сауной, На фото обои." },
-    { id: 4, title: "Апартаменты бизнес-класса", type: "apartment", city: "Казань", price: 75000,
-        rooms: 3, area: 95, img: "https://fastly.picsum.photos/id/57/2448/3264.jpg?hmac=ewraXYesC6HuSEAJsg3Q80bXd1GyJTxekI05Xt9YjfQ",
-        desc: "Как похорошела Казань при этом, ну как его там..." },
-    { id: 5, title: "Таунхаус с террасой", type: "house", city: "Москва", price: 95000,
-        rooms: 3, area: 140, img: "https://fastly.picsum.photos/id/69/4912/3264.jpg?hmac=Q08LW3SoOxPfaE-y8-braexxvm5PESXMCdEDqFbEhQ8",
-        desc: "Современный таунхаус с террасой и парковкой, но есть ньюанс." },
-    { id: 6, title: "Однокомнатная квартира", type: "apartment", city: "Екатеринбург", price: 28000,
-        rooms: 1, area: 35, img: "https://fastly.picsum.photos/id/78/1584/2376.jpg?hmac=80UVSwpa9Nfcq7sQ5kxb9Z5sD2oLsbd5zkFO5ybMC4E",
-        desc: "Компактная квартира с ремонтом и всей мебелью. Если со своим." }
-];
-
-// Мок чатов
-const chatData = {
-    1: [
-        { from: 'owner', name: 'Анна (арендодатель)', text: 'Здравствуйте! Квартира свободна с 1 декабря. Готовы показать в выходные.', time: '12.11.2025 14:32' },
-        { from: 'me',    text: 'Отлично! Давайте в субботу в 12:00.', time: '12.11.2025 14:40' },
-        { from: 'owner', name: 'Анна (арендодатель)', text: 'Договорились 👍', time: '12.11.2025 14:41' }
-    ],
-    2: [
-        { from: 'owner', name: 'Игорь (арендодатель)', text: 'Добрый день! Студия готова к заселению.', time: '10.11.2025 10:15' }
-    ],
-    3: [
-        { from: 'owner', name: 'Мария (арендодатель)', text: 'Здравствуйте! Дом свободен с 1 декабря.', time: '08.11.2025 16:20' }
-    ],
-    5: [
-        { from: 'owner', name: 'Ольга (арендодатель)', text: 'Здравствуйте! Таунхаус свободен.', time: '05.11.2025 12:00' }
-    ]
-};
-
-// Утилита для показа уведомлений
 function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed bottom-0 end-0 m-3`;
     toast.style.zIndex = 2000;
     toast.innerHTML = `
     <div class="d-flex">
-      <div class="toast-body">${message}</div>
+      <div class="toast-body"></div>
       <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
     </div>`;
+    toast.querySelector('.toast-body').textContent = message;
     document.body.appendChild(toast);
+    if (!window.bootstrap) {
+        toast.classList.add('show');
+        setTimeout(() => toast.remove(), 2500);
+        return;
+    }
     new bootstrap.Toast(toast, { delay: 2500 }).show();
     toast.addEventListener('hidden.bs.toast', () => toast.remove());
 }
 
-// состояние авторизации
-function initAuthNavbar() {
-    const user = localStorage.getItem('userName');
-
-    document.querySelectorAll('.guest-only').forEach(el => {
-        el.style.display = user ? 'none' : '';
-    });
-
-    document.querySelectorAll('.auth-only').forEach(el => {
-        el.style.display = user ? 'inline-flex' : '';
-    });
-
-    document.querySelectorAll('.user-name-display').forEach(el => {
-        el.textContent = user || '';
-    });
-}
-
-window.logout = function () {
-    localStorage.removeItem('userName');
-    showToast('Вы вышли из аккаунта', 'secondary');
-    setTimeout(() => window.location.href = 'index.html', 600);
-};
-
-// чатикс
-function renderChatMessages(propertyId) {
-    const messages = chatData[propertyId] || [];
-    if (!messages.length) {
-        return '<p class="text-muted text-center py-3">Пока нет сообщений. Напишите первым!</p>';
-    }
-    return messages.map(m => `
-        <div class="mb-3 p-2 rounded ${m.from === 'me' ? 'bg-primary bg-opacity-10 text-end' : 'bg-light'}">
-            <strong>${m.from === 'me' ? 'Вы' : m.name}</strong>
-            <p class="mb-1 small">${m.text}</p>
-            <small class="text-muted">${m.time}</small>
-        </div>
-    `).join('');
-}
-
-function openChatFor(propertyId) {
-    const modalEl = document.getElementById('chatModal');
-    if (!modalEl) return;
-    const p = properties.find(x => x.id === propertyId);
-    if (p) {
-        document.getElementById('chatModalLabel').textContent =
-            'Чат — ' + p.title;
-    }
-    modalEl.dataset.propertyId = propertyId;
-    const body = document.getElementById('chat-messages');
-    body.innerHTML = renderChatMessages(propertyId);
-    document.getElementById('chat-input').value = '';
-    new bootstrap.Modal(modalEl).show();
-    setTimeout(() => {
-        body.scrollTop = body.scrollHeight;
-        document.getElementById('chat-input').focus();
-    }, 300);
-}
-
-function initChatHandlers() {
-    const sendBtn = document.getElementById('chat-send');
-    const chatInput = document.getElementById('chat-input');
-    const modalEl = document.getElementById('chatModal');
-    if (!sendBtn || !chatInput || !modalEl) return;
-
-    const send = () => {
-        const pid = Number(modalEl.dataset.propertyId);
-        const text = chatInput.value.trim();
-        if (!text || !pid) return;
-        if (!chatData[pid]) chatData[pid] = [];
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        const time = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-        chatData[pid].push({ from: 'me', text, time });
-        const body = document.getElementById('chat-messages');
-        body.innerHTML = renderChatMessages(pid);
-        body.scrollTop = body.scrollHeight;
-        chatInput.value = '';
-    };
-
-    sendBtn.onclick = send;
-    chatInput.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
-}
-
-// поиск
-function initSearchPage() {
+async function initSearchPage() {
     const container = document.getElementById('property-list');
     if (!container) return;
+
+    container.textContent = 'Загрузка каталога…';
+    let properties;
+    try {
+        properties = await api('/properties');
+    } catch (error) {
+        container.textContent = error.message;
+        return;
+    }
 
     const filters = {
         query: document.getElementById('search-query'),
@@ -176,11 +67,11 @@ function initSearchPage() {
         container.innerHTML = list.map(p => `
       <div class="col-md-6 col-lg-4">
         <div class="card property-card h-100">
-          <img src="${p.img}" alt="${p.title}">
+          <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}">
           <div class="card-body d-flex flex-column">
-            <h6 class="card-title">${p.title}</h6>
+            <h6 class="card-title">${escapeHtml(p.title)}</h6>
             <p class="text-muted small mb-2">
-              <i class="bi bi-geo-alt"></i> ${p.city} • ${p.rooms} комн. • ${p.area} м²
+              <i class="bi bi-geo-alt"></i> ${escapeHtml(p.city)} • ${p.rooms} комн. • ${p.area} м²
             </p>
             <div class="mt-auto d-flex justify-content-between align-items-center">
               <span class="price-tag">${p.price.toLocaleString('ru-RU')} ₽/мес</span>
@@ -197,7 +88,7 @@ function initSearchPage() {
     filters.price.addEventListener('input', render);
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-        filters.query.value = ''; // <-- Очищаем и поле поиска
+        filters.query.value = '';
         filters.type.value = '';
         filters.city.value = '';
         filters.price.value = 200000;
@@ -208,84 +99,310 @@ function initSearchPage() {
     render();
 }
 
-// логин
-function initLoginPage() {
-    const form = document.getElementById('login-form');
+const tokenKey = 'rentalAccessToken';
+let currentUser;
+let activeChat;
+
+function getToken() {
+    return localStorage.getItem(tokenKey) || sessionStorage.getItem(tokenKey);
+}
+
+function clearSession() {
+    localStorage.removeItem(tokenKey);
+    sessionStorage.removeItem(tokenKey);
+    currentUser = null;
+}
+
+function escapeHtml(value) {
+    const span = document.createElement('span');
+    span.textContent = value;
+    return span.innerHTML.replaceAll('"', '&quot;');
+}
+
+async function api(path, { method = 'GET', body, authorized = false } = {}) {
+    const headers = { Accept: 'application/json' };
+    if (body) headers['Content-Type'] = 'application/json';
+    if (authorized) headers.Authorization = 'Bearer ' + getToken();
+
+    let response;
+    try {
+        response = await fetch(path, { method, headers, body: JSON.stringify(body) });
+    } catch {
+        throw new Error('Сервер недоступен. Попробуйте ещё раз.');
+    }
+
+    const data = await response.json().catch(() => null);
+    if (response.ok && data !== null) return data;
+    if (authorized && response.status === 401) {
+        clearSession();
+        location.href = 'login.html';
+    }
+
+    const messages = {
+        'Cannot find user': 'Неверная почта или пароль.',
+        'Incorrect password': 'Неверная почта или пароль.',
+        'Email already exists': 'Этот адрес уже зарегистрирован.'
+    };
+    const detail = typeof data === 'string' ? data : '';
+    if (!detail && response.status === 404 && path.startsWith('/properties/')) {
+        throw new Error('Объект не найден.');
+    }
+    throw new Error(messages[detail] || detail || 'Не удалось выполнить запрос.');
+}
+
+function initAuthNavbar() {
+    document.querySelectorAll('.guest-only').forEach(el => {
+        el.style.display = currentUser ? 'none' : '';
+    });
+    document.querySelectorAll('.auth-only').forEach(el => {
+        el.style.display = currentUser ? 'inline-flex' : '';
+    });
+    document.querySelectorAll('.user-name-display').forEach(el => {
+        el.textContent = currentUser?.name || '';
+    });
+}
+
+window.logout = function () {
+    clearSession();
+    location.href = 'index.html';
+};
+
+function initAuthForm() {
+    const form = document.querySelector('#login-form, #register-form');
     if (!form) return;
 
-    form.addEventListener('submit', e => {
-        e.preventDefault();
+    const register = form.id === 'register-form';
+    const submit = form.querySelector('[type="submit"]');
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
         if (!form.checkValidity()) {
             form.classList.add('was-validated');
             return;
         }
-        localStorage.setItem('userName', form.email.value.split('@')[0]);
-        showToast('Вы успешно вошли!');
-        setTimeout(() => window.location.href = 'cabinet.html', 800);
-    });
-}
 
-// рега
-function initRegisterPage() {
-    const form = document.getElementById('register-form');
-    if (!form) return;
-
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        if (form.password.value !== form.password2.value) {
-            showToast('Пароли не совпадают', 'danger');
-            return;
+        const values = new FormData(form);
+        const body = { email: values.get('email'), password: values.get('password') };
+        if (register) {
+            if (body.password !== values.get('password2')) {
+                showToast('Пароли не совпадают', 'danger');
+                return;
+            }
+            body.name = values.get('name');
+            body.phone = values.get('phone');
         }
-        if (!form.checkValidity()) {
-            form.classList.add('was-validated');
-            return;
+
+        submit.disabled = true;
+        try {
+            const { accessToken } = await api(register ? '/register' : '/login', { method: 'POST', body });
+            clearSession();
+            const storage = document.getElementById('remember')?.checked ? localStorage : sessionStorage;
+            storage.setItem(tokenKey, accessToken);
+            location.href = 'cabinet.html';
+        } catch (error) {
+            showToast(error.message, 'danger');
+            submit.disabled = false;
         }
-        localStorage.setItem('userName', form.name.value);
-        showToast('Регистрация прошла успешно!');
-        setTimeout(() => window.location.href = 'cabinet.html', 800);
     });
 }
 
-// лк
-function initCabinetPage() {
-    const greeting = document.getElementById('user-greeting');
-    if (!greeting) return;
+function renderRental(rental, property) {
+    const rented = rental.kind === 'rented';
+    return `
+        <div class="col-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="mb-1">${escapeHtml(property.title)}</h6>
+                        <span class="badge ${rented ? 'bg-success' : 'bg-warning text-dark'}">${rented ? 'Активна' : 'Сдаётся'}</span>
+                    </div>
+                    <p class="text-muted small mb-2">${escapeHtml(property.city)} • ${escapeHtml(rental.details)}</p>
+                    <p class="price-tag mb-2">${property.price.toLocaleString('ru-RU')} ₽/мес</p>
+                    <div class="d-flex gap-2">
+                        <a href="property.html?id=${property.id}" class="btn btn-sm btn-outline-primary">Открыть объект</a>
+                        <button class="btn btn-sm btn-primary" data-chat="${property.id}">Чат</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+}
 
-    const name = localStorage.getItem('userName') || 'Гость';
-    greeting.textContent = name;
-    document.getElementById('avatar-letter').textContent = name.charAt(0).toUpperCase();
+async function initCabinetPage() {
+    const status = document.getElementById('cabinet-status');
+    if (!status) return;
+    if (!currentUser) {
+        location.href = 'login.html';
+        return;
+    }
 
-    document.querySelectorAll('[data-chat]').forEach(btn => {
-        btn.addEventListener('click', () => openChatFor(Number(btn.dataset.chat)));
+    try {
+        const [rentals, deals, properties] = await Promise.all([
+            api('/rentals', { authorized: true }),
+            api('/deals', { authorized: true }),
+            api('/properties')
+        ]);
+        const propertiesById = new Map(properties.map(property => [property.id, property]));
+        const name = currentUser.name || currentUser.email;
+        document.getElementById('user-greeting').textContent = name;
+        document.getElementById('avatar-letter').textContent = name.charAt(0).toUpperCase();
+
+        for (const kind of ['rented', 'renting']) {
+            const cards = rentals.filter(rental => rental.kind === kind && propertiesById.has(rental.propertyId));
+            document.querySelector('#tab-' + kind + ' .row').innerHTML = cards
+                .map(rental => renderRental(rental, propertiesById.get(rental.propertyId))).join('') ||
+                '<p class="text-muted">Пока нет объектов.</p>';
+        }
+        document.querySelector('#tab-history tbody').innerHTML = deals.map(deal => `
+            <tr>
+                <td>${escapeHtml(deal.date)}</td>
+                <td>${escapeHtml(propertiesById.get(deal.propertyId)?.title || 'Объект недоступен')}</td>
+                <td>${deal.amount.toLocaleString('ru-RU')} ₽</td>
+                <td>${escapeHtml(deal.status)}</td>
+            </tr>`).join('') || '<tr><td colspan="4" class="text-muted">Пока нет сделок.</td></tr>';
+
+        document.querySelectorAll('[data-chat]').forEach(button => {
+            const property = propertiesById.get(Number(button.dataset.chat));
+            button.addEventListener('click', () => openChat(property, button));
+        });
+        status.hidden = true;
+        document.getElementById('cabinet-content').classList.remove('d-none');
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+async function initPropertyPage() {
+    const status = document.getElementById('property-status');
+    if (!status) return;
+
+    try {
+        const id = new URLSearchParams(location.search).get('id') ?? '1';
+        const property = await api('/properties/' + encodeURIComponent(id));
+        document.title = property.title + ' — Аренда жилья';
+        document.getElementById('prop-title').textContent = property.title;
+        document.getElementById('prop-price').textContent = property.price.toLocaleString('ru-RU') + ' ₽/мес';
+        document.getElementById('prop-city').textContent = property.city;
+        document.getElementById('prop-rooms').textContent = property.rooms + ' комн.';
+        document.getElementById('prop-area').textContent = property.area + ' м²';
+        document.getElementById('prop-desc').textContent = property.desc;
+        document.getElementById('prop-owner').textContent = property.owner;
+        document.getElementById('prop-owner-letter').textContent = property.owner.charAt(0);
+        document.getElementById('prop-conditions').innerHTML = property.conditions
+            .map(condition => '<li>' + escapeHtml(condition) + '</li>').join('');
+        const photo = document.getElementById('main-photo');
+        photo.src = property.img;
+        photo.alt = property.title;
+
+        const button = document.getElementById('btn-chat');
+        button.addEventListener('click', () => openChat(property, button));
+        status.hidden = true;
+        document.getElementById('property-content').classList.remove('d-none');
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+function renderChat() {
+    const container = document.getElementById('chat-messages');
+    container.innerHTML = activeChat.messages.map(message => {
+        const own = message.from === 'me';
+        const time = message.time.includes('T') ? new Date(message.time).toLocaleString('ru-RU') : message.time;
+        return `
+            <div class="mb-3 p-2 rounded ${own ? 'bg-primary bg-opacity-10 text-end' : 'bg-light'}">
+                <strong>${own ? 'Вы' : escapeHtml(message.name)}</strong>
+                <p class="mb-1 small">${escapeHtml(message.text)}</p>
+                <small class="text-muted">${escapeHtml(time)}</small>
+            </div>`;
+    }).join('') || '<p class="text-muted text-center py-3">Пока нет сообщений. Напишите первым!</p>';
+    container.scrollTop = container.scrollHeight;
+}
+
+async function openChat(property, button) {
+    if (!currentUser) {
+        location.href = 'login.html';
+        return;
+    }
+    if (activeChat) return;
+    const chat = { propertyId: property.id };
+    activeChat = chat;
+    button.disabled = true;
+    try {
+        chat.messages = await api('/messages?propertyId=' + property.id, { authorized: true });
+        document.getElementById('chatModalLabel').textContent = 'Чат — ' + property.title;
+        document.getElementById('chat-input').value = '';
+        renderChat();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('chatModal')).show();
+    } catch (error) {
+        activeChat = null;
+        showToast(error.message, 'danger');
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function initChatHandlers() {
+    const modal = document.getElementById('chatModal');
+    if (!modal) return;
+
+    const input = document.getElementById('chat-input');
+    const button = document.getElementById('chat-send');
+    input.maxLength = 2000;
+    const send = async () => {
+        const chat = activeChat;
+        const text = input.value.trim();
+        if (!chat || !text || button.disabled) return;
+
+        button.disabled = true;
+        input.disabled = true;
+        try {
+            const message = await api('/messages', {
+                method: 'POST', body: { propertyId: chat.propertyId, text }, authorized: true
+            });
+            if (activeChat === chat) {
+                chat.messages.push(message);
+                input.value = '';
+                renderChat();
+            }
+        } catch (error) {
+            showToast(error.message, 'danger');
+        } finally {
+            button.disabled = false;
+            input.disabled = false;
+            if (activeChat === chat) input.focus();
+        }
+    };
+
+    button.addEventListener('click', send);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            send();
+        }
     });
+    modal.addEventListener('shown.bs.modal', () => {
+        const messages = document.getElementById('chat-messages');
+        messages.scrollTop = messages.scrollHeight;
+        input.focus();
+    });
+    modal.addEventListener('hidden.bs.modal', () => { activeChat = null; });
 }
 
-// страница обьекта
-function initPropertyPage() {
-    const titleEl = document.getElementById('prop-title');
-    if (!titleEl) return;
-
-    const id = Number(new URLSearchParams(location.search).get('id')) || 1;
-    const p = properties.find(x => x.id === id) || properties[0];
-
-    document.title = p.title + ' — Аренда жилья';
-    titleEl.textContent = p.title;
-    document.getElementById('prop-price').textContent = p.price.toLocaleString('ru-RU') + ' ₽/мес';
-    document.getElementById('prop-city').textContent = p.city;
-    document.getElementById('prop-rooms').textContent = p.rooms + ' комн.';
-    document.getElementById('prop-area').textContent = p.area + ' м²';
-    document.getElementById('prop-desc').textContent = p.desc;
-    document.getElementById('main-photo').src = p.img;
-
-    document.getElementById('btn-chat').addEventListener('click', () => openChatFor(p.id));
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    initAuthNavbar();
+document.addEventListener('DOMContentLoaded', async () => {
     initSearchPage();
-    initLoginPage();
-    initRegisterPage();
+    initAuthForm();
+    initChatHandlers();
+
+    if (getToken()) {
+        try {
+            currentUser = await api('/me', { authorized: true });
+        } catch (error) {
+            const status = document.getElementById('cabinet-status');
+            if (status) status.textContent = error.message;
+            else initPropertyPage();
+            return;
+        }
+    }
+    initAuthNavbar();
     initCabinetPage();
     initPropertyPage();
-    initChatHandlers();
 });
