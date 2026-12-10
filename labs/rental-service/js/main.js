@@ -341,7 +341,7 @@ function renderChatMessage(message) {
     const own = message.from === 'me';
     const time = message.time.includes('T') ? new Date(message.time).toLocaleString('ru-RU') : message.time;
     return `
-            <div class="mb-3 p-2 rounded ${own ? 'bg-primary bg-opacity-10 text-end' : 'bg-light'}">
+            <div class="mb-3 p-2 rounded ${own ? 'chat-message-own text-end' : 'bg-body-tertiary'}">
                 <strong>${own ? 'Вы' : escapeHtml(message.name)}</strong>
                 <p class="mb-1 small">${escapeHtml(message.text)}</p>
                 <small class="text-muted">${escapeHtml(time)}</small>

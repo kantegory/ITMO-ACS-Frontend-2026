@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Объект — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
@@ -11,13 +13,21 @@
 <body>
 <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
 
-<nav aria-label="Основная навигация" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+<nav aria-label="Основная навигация" class="navbar navbar-expand-lg bg-body shadow-sm sticky-top">
     <div class="container">
         <a class="navbar-brand" href="index.html">Аренда жилья</a>
-        <div class="ms-auto d-flex align-items-center gap-2">
+        <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
             <a class="btn btn-outline-primary btn-sm auth-only" href="cabinet.html">Кабинет</a>
             <a class="btn btn-outline-primary btn-sm guest-only" href="login.html">Вход</a>
             <a class="btn btn-primary btn-sm guest-only" href="register.html">Регистрация</a>
+            <div class="d-inline-flex align-items-center gap-1">
+                <label class="small" for="theme-choice">Тема</label>
+                <select class="form-select form-select-sm w-auto" id="theme-choice">
+                    <option value="system">Как в системе</option>
+                    <option value="light">Светлая</option>
+                    <option value="dark">Тёмная</option>
+                </select>
+            </div>
             <button class="btn btn-outline-danger btn-sm auth-only" type="button" onclick="logout()">Выйти</button>
         </div>
     </div>

@@ -1,66 +1,136 @@
-/* Переопределяем переменные Bootstrap на фиолетовую палитру */
 :root {
-    --bs-primary: #8720ae;
-    --bs-primary-rgb: 135, 32, 174;
-    --bs-link-color: #8720ae;
-    --bs-link-color-rgb: 135, 32, 174;
-    --bs-link-hover-color: #980d7c;
-    --bs-primary-bg-subtle: #f3e1fa;
-    --bs-primary-border-subtle: #e2b8f5;
-    --bs-primary-text-emphasis: #4a0d66;
+    --page-bg: #f5f6f8;
+    --theme-accent: #8720ae;
+    --theme-accent-hover: #741593;
+    --theme-accent-active: #611478;
+    --theme-on-accent: #fff;
+    --theme-brand: #980d7c;
+    --theme-hero-start: #762290;
+    --theme-hero-end: #862bb4;
+    --theme-footer-bg: #361e3a;
+    --theme-footer-text: #c7b8cd;
+    --theme-shadow: rgb(39 18 52 / 12%);
+    --theme-chat-own: #f3e1fa;
+    --theme-focus: #4a0d66;
+    --theme-link-rgb: 135, 32, 174;
+    --theme-link-hover-rgb: 116, 21, 147;
 }
 
-/* Переопределяем синие кнопки, чтобы они стали фиолетовыми */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #211a2a;
+    --bs-body-bg-rgb: 33, 26, 42;
+    --bs-body-color: #f1e8f5;
+    --bs-body-color-rgb: 241, 232, 245;
+    --bs-secondary-color: #c6b8ce;
+    --bs-tertiary-bg: #2f2639;
+    --bs-tertiary-bg-rgb: 47, 38, 57;
+    --bs-border-color: #61516c;
+    --page-bg: #15111c;
+    --theme-accent: #d19af5;
+    --theme-accent-hover: #e1b8fb;
+    --theme-accent-active: #e8c8fc;
+    --theme-on-accent: #251232;
+    --theme-brand: #e1b8fb;
+    --theme-hero-start: #321a48;
+    --theme-hero-end: #4a245b;
+    --theme-footer-bg: #1d1428;
+    --theme-footer-text: #c6b8ce;
+    --theme-shadow: rgb(0 0 0 / 42%);
+    --theme-chat-own: #432852;
+    --theme-focus: #e8c8fc;
+    --theme-link-rgb: 209, 154, 245;
+    --theme-link-hover-rgb: 225, 184, 251;
+}
+
+:root[data-bs-theme="light"] {
+    color-scheme: light;
+}
+
+:root, [data-bs-theme="dark"] {
+    --bs-link-color: var(--theme-accent);
+    --bs-link-color-rgb: var(--theme-link-rgb);
+    --bs-link-hover-color: var(--theme-accent-hover);
+    --bs-link-hover-color-rgb: var(--theme-link-hover-rgb);
+}
+
 .btn-primary {
-    --bs-btn-bg: #8720ae;
-    --bs-btn-border-color: #8720ae;
-    --bs-btn-hover-bg: #980d7c;
-    --bs-btn-hover-border-color: #980d7c;
-    --bs-btn-active-bg: #7a0a63;
-    --bs-btn-active-border-color: #7a0a63;
-    --bs-btn-disabled-bg: #d49bf0;
-    --bs-btn-disabled-border-color: #d49bf0;
+    --bs-btn-color: var(--theme-on-accent);
+    --bs-btn-bg: var(--theme-accent);
+    --bs-btn-border-color: var(--theme-accent);
+    --bs-btn-hover-color: var(--theme-on-accent);
+    --bs-btn-hover-bg: var(--theme-accent-hover);
+    --bs-btn-hover-border-color: var(--theme-accent-hover);
+    --bs-btn-active-color: var(--theme-on-accent);
+    --bs-btn-active-bg: var(--theme-accent-active);
+    --bs-btn-active-border-color: var(--theme-accent-active);
+    --bs-btn-disabled-color: var(--theme-on-accent);
+    --bs-btn-disabled-bg: var(--theme-accent);
+    --bs-btn-disabled-border-color: var(--theme-accent);
 }
 
 .btn-outline-primary {
-    --bs-btn-color: #8720ae;
-    --bs-btn-border-color: #8720ae;
-    --bs-btn-hover-bg: #8720ae;
-    --bs-btn-hover-border-color: #8720ae;
-    --bs-btn-active-bg: #980d7c;
-    --bs-btn-active-border-color: #980d7c;
+    --bs-btn-color: var(--theme-accent);
+    --bs-btn-border-color: var(--theme-accent);
+    --bs-btn-hover-color: var(--theme-on-accent);
+    --bs-btn-hover-bg: var(--theme-accent);
+    --bs-btn-hover-border-color: var(--theme-accent);
+    --bs-btn-active-color: var(--theme-on-accent);
+    --bs-btn-active-bg: var(--theme-accent-hover);
+    --bs-btn-active-border-color: var(--theme-accent-hover);
 }
 
-/* Текст (например, в фильтрах) */
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: var(--bs-secondary-color);
+    --bs-btn-border-color: var(--bs-secondary-color);
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    --bs-btn-color: var(--bs-danger-text-emphasis);
+    --bs-btn-border-color: var(--bs-danger-text-emphasis);
+}
+
 .text-primary {
-    color: #8720ae !important;
+    color: var(--theme-accent) !important;
 }
 
-/* Активная вкладка в Личном кабинете (nav-pills) */
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-    background-color: #8720ae;
+.form-check-input:checked {
+    background-color: var(--theme-accent);
+    border-color: var(--theme-accent);
 }
 
-/* Сообщения в чате (от меня) */
-.bg-primary {
-    background-color: #b12ce5 !important;
+[data-bs-theme="dark"] .form-check-input:checked[type="checkbox"] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23251232' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l5-6'/%3E%3C/svg%3E");
 }
-.bg-primary.bg-opacity-10 {
-    background-color: rgba(177, 44, 229, 0.1) !important;
+
+.form-range::-webkit-slider-thumb {
+    background-color: var(--theme-accent);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--theme-accent);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-color: var(--theme-on-accent);
+    --bs-nav-pills-link-active-bg: var(--theme-accent);
+}
+
+.chat-message-own {
+    background-color: var(--theme-chat-own);
 }
 
 body {
-    background-color: #f5f6f8;
+    background-color: var(--page-bg);
     font-family: 'Segoe UI', Tahoma, sans-serif;
 }
 
 .navbar-brand {
     font-weight: 700;
-    color: #980d7c !important;
+    color: var(--theme-brand) !important;
 }
 
 .hero {
-    background: linear-gradient(135deg, #762290, #862bb4);
+    background: linear-gradient(135deg, var(--theme-hero-start), var(--theme-hero-end));
     color: #fff;
     padding: 60px 0;
     border-radius: 0 0 24px 24px;
@@ -75,7 +145,7 @@ body {
 
 .property-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 24px rgba(0,0,0,.12);
+    box-shadow: 0 10px 24px var(--theme-shadow);
 }
 
 .property-card img {
@@ -84,16 +154,16 @@ body {
 }
 
 .price-tag {
-    color: #8720ae;
+    color: var(--theme-accent);
     font-weight: 700;
     font-size: 1.1rem;
 }
 
 .filter-panel {
-    background: #fff;
+    background: var(--bs-body-bg);
     border-radius: 14px;
     padding: 20px;
-    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    box-shadow: 0 4px 16px var(--theme-shadow);
 }
 
 .auth-card {
@@ -101,15 +171,15 @@ body {
     margin: 60px auto;
     border: none;
     border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    box-shadow: 0 8px 32px var(--theme-shadow);
 }
 
 .avatar-circle {
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background: #b12ce5;
-    color: #fff;
+    background: var(--theme-accent);
+    color: var(--theme-on-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -136,12 +206,12 @@ body {
 
 .thumb:hover, .thumb.active {
     opacity: 1;
-    outline: 2px solid #c32ce5;
+    outline: 2px solid var(--theme-accent);
 }
 
 footer {
-    background: #361e3a;
-    color: #aab4c4;
+    background: var(--theme-footer-bg);
+    color: var(--theme-footer-text);
     padding: 24px 0;
 }
 
@@ -160,8 +230,8 @@ footer {
     inset: 0 auto auto 0;
     z-index: 2100;
     transform: translateY(-120%);
-    background: #fff;
-    color: #4a0d66;
+    background: var(--bs-body-bg);
+    color: var(--theme-accent);
     padding: .75rem 1rem;
 }
 
@@ -170,9 +240,9 @@ footer {
 }
 
 :where(a, button, input, select, [tabindex]):focus-visible {
-    outline: 3px solid #4a0d66 !important;
+    outline: 3px solid var(--theme-focus) !important;
     outline-offset: 3px;
-    box-shadow: 0 0 0 3px #fff !important;
+    box-shadow: 0 0 0 3px var(--bs-body-bg) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,5 +255,6 @@ footer {
     }
 }
 .form-error:not(:empty) {
+    color: var(--bs-danger-text-emphasis) !important;
     padding-block: .5rem;
 }

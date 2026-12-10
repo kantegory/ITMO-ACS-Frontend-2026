@@ -4,15 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Вход — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
 <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
 
-<nav aria-label="Основная навигация" class="navbar navbar-light bg-white shadow-sm">
+<nav aria-label="Основная навигация" class="navbar bg-body shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="index.html">Аренда жилья</a>
+        <div class="d-inline-flex align-items-center gap-1">
+            <label class="small" for="theme-choice">Тема</label>
+            <select class="form-select form-select-sm w-auto" id="theme-choice">
+                <option value="system">Как в системе</option>
+                <option value="light">Светлая</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
     </div>
 </nav>
 

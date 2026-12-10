@@ -16,7 +16,7 @@ app.db = router.db;
 const pendingRegistrations = new Set();
 
 const pages = ['index.html', 'login.html', 'register.html', 'cabinet.html', 'property.html'];
-for (const file of [...pages, 'css/style.css', 'js/main.js']) {
+for (const file of [...pages, 'css/style.css', 'js/main.js', 'js/theme.js']) {
     app.get('/' + file, (req, res) => res.sendFile(path.join(__dirname, file)));
 }
 const assets = {
