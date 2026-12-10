@@ -19,6 +19,16 @@ const pages = ['index.html', 'login.html', 'register.html', 'cabinet.html', 'pro
 for (const file of [...pages, 'css/style.css', 'js/main.js']) {
     app.get('/' + file, (req, res) => res.sendFile(path.join(__dirname, file)));
 }
+const assets = {
+    '/vendor/bootstrap/css/bootstrap.min.css': 'bootstrap/dist/css/bootstrap.min.css',
+    '/vendor/bootstrap/js/bootstrap.bundle.min.js': 'bootstrap/dist/js/bootstrap.bundle.min.js',
+    '/vendor/bootstrap-icons/bootstrap-icons.min.css': 'bootstrap-icons/font/bootstrap-icons.min.css',
+    '/vendor/bootstrap-icons/fonts/bootstrap-icons.woff': 'bootstrap-icons/font/fonts/bootstrap-icons.woff',
+    '/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2': 'bootstrap-icons/font/fonts/bootstrap-icons.woff2'
+};
+for (const [url, file] of Object.entries(assets)) {
+    app.get(url, (req, res) => res.sendFile(require.resolve(file)));
+}
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 app.use(jsonServer.bodyParser);

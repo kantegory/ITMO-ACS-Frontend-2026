@@ -1,11 +1,13 @@
 function showToast(message, type = 'success') {
+    const announcer = document.getElementById('notification-status');
+    if (announcer) announcer.textContent = message;
     const toast = document.createElement('div');
     toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed bottom-0 end-0 m-3`;
     toast.style.zIndex = 2000;
     toast.innerHTML = `
     <div class="d-flex">
       <div class="toast-body"></div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть уведомление"></button>
     </div>`;
     toast.querySelector('.toast-body').textContent = message;
     document.body.appendChild(toast);
@@ -22,12 +24,15 @@ async function initSearchPage() {
     const container = document.getElementById('property-list');
     if (!container) return;
 
+    const status = document.getElementById('search-status');
     container.textContent = 'Загрузка каталога…';
+    status.textContent = container.textContent;
     let properties;
     try {
         properties = await api('/properties');
     } catch (error) {
         container.textContent = error.message;
+        status.textContent = error.message;
         return;
     }
 
@@ -39,9 +44,12 @@ async function initSearchPage() {
         priceValue: document.getElementById('filter-price-value')
     };
 
-    filters.price.addEventListener('input', () => {
-        filters.priceValue.textContent = Number(filters.price.value).toLocaleString('ru-RU') + ' ₽';
-    });
+    function updatePrice() {
+        const price = Number(filters.price.value).toLocaleString('ru-RU');
+        filters.priceValue.textContent = price + ' ₽';
+        filters.price.setAttribute('aria-valuetext', price + ' рублей');
+    }
+    filters.price.addEventListener('input', updatePrice);
 
     function render() {
         const q = (filters.query.value || '').toLowerCase().trim();
@@ -58,9 +66,10 @@ async function initSearchPage() {
             return matchQuery && matchType && matchCity && matchPrice;
         });
 
+        status.textContent = list.length ? 'Количество найденных объектов: ' + list.length : 'Объекты не найдены.';
         if (!list.length) {
             container.innerHTML = `<div class="col-12 text-center text-muted py-5">
-        <h5>Ничего не найдено 😔</h5><p>Попробуйте изменить параметры поиска.</p></div>`;
+        <h3 class="h5">Ничего не найдено</h3><p>Попробуйте изменить параметры поиска.</p></div>`;
             return;
         }
 
@@ -69,13 +78,14 @@ async function initSearchPage() {
         <div class="card property-card h-100">
           <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.title)}">
           <div class="card-body d-flex flex-column">
-            <h6 class="card-title">${escapeHtml(p.title)}</h6>
+            <h3 class="h6 card-title">${escapeHtml(p.title)}</h3>
             <p class="text-muted small mb-2">
-              <i class="bi bi-geo-alt"></i> ${escapeHtml(p.city)} • ${p.rooms} комн. • ${p.area} м²
+              <i aria-hidden="true" class="bi bi-geo-alt"></i> ${escapeHtml(p.city)} • ${p.rooms} комн. • ${p.area} м²
             </p>
             <div class="mt-auto d-flex justify-content-between align-items-center">
               <span class="price-tag">${p.price.toLocaleString('ru-RU')} ₽/мес</span>
-              <a href="property.html?id=${p.id}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+              <a href="property.html?id=${p.id}" class="btn btn-sm btn-outline-primary"
+                 aria-label="Подробнее: ${escapeHtml(p.title)}">Подробнее</a>
             </div>
           </div>
         </div>
@@ -92,7 +102,7 @@ async function initSearchPage() {
         filters.type.value = '';
         filters.city.value = '';
         filters.price.value = 200000;
-        filters.priceValue.textContent = '200 000 ₽';
+        updatePrice();
         render();
     });
 
@@ -173,21 +183,43 @@ function initAuthForm() {
 
     const register = form.id === 'register-form';
     const submit = form.querySelector('[type="submit"]');
+    const errorMessage = form.querySelector('.form-error');
+    const password = form.elements.namedItem('password');
+    const confirmation = form.elements.namedItem('password2');
+    const confirmationFeedback = document.getElementById('reg-password2-error');
+    const fields = Array.from(form.querySelectorAll('input[required]'));
+
+    function updateValidation() {
+        if (confirmation) {
+            const mismatch = confirmation.value !== '' && confirmation.value !== password.value;
+            confirmation.setCustomValidity(mismatch ? 'Пароли не совпадают.' : '');
+            confirmationFeedback.textContent = mismatch ? 'Пароли не совпадают.' : 'Повторите пароль (минимум 6 символов).';
+        }
+        fields.forEach(field => {
+            if (field.validity.valid) field.removeAttribute('aria-invalid');
+            else field.setAttribute('aria-invalid', 'true');
+        });
+    }
+
+    form.addEventListener('input', () => {
+        errorMessage.textContent = '';
+        if (form.classList.contains('was-validated')) updateValidation();
+    });
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (submit.disabled) return;
+        errorMessage.textContent = '';
+        form.classList.add('was-validated');
+        updateValidation();
         if (!form.checkValidity()) {
-            form.classList.add('was-validated');
+            errorMessage.textContent = 'Проверьте отмеченные поля.';
+            fields.find(field => !field.validity.valid)?.focus();
             return;
         }
 
         const values = new FormData(form);
         const body = { email: values.get('email'), password: values.get('password') };
         if (register) {
-            if (body.password !== values.get('password2')) {
-                showToast('Пароли не совпадают', 'danger');
-                return;
-            }
             body.name = values.get('name');
             body.phone = values.get('phone');
         }
@@ -200,7 +232,7 @@ function initAuthForm() {
             storage.setItem(tokenKey, accessToken);
             location.href = 'cabinet.html';
         } catch (error) {
-            showToast(error.message, 'danger');
+            errorMessage.textContent = error.message;
             submit.disabled = false;
         }
     });
@@ -213,14 +245,17 @@ function renderRental(rental, property) {
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
-                        <h6 class="mb-1">${escapeHtml(property.title)}</h6>
+                        <h2 class="h6 mb-1">${escapeHtml(property.title)}</h2>
                         <span class="badge ${rented ? 'bg-success' : 'bg-warning text-dark'}">${rented ? 'Активна' : 'Сдаётся'}</span>
                     </div>
                     <p class="text-muted small mb-2">${escapeHtml(property.city)} • ${escapeHtml(rental.details)}</p>
                     <p class="price-tag mb-2">${property.price.toLocaleString('ru-RU')} ₽/мес</p>
                     <div class="d-flex gap-2">
-                        <a href="property.html?id=${property.id}" class="btn btn-sm btn-outline-primary">Открыть объект</a>
-                        <button class="btn btn-sm btn-primary" data-chat="${property.id}">Чат</button>
+                        <a href="property.html?id=${property.id}" class="btn btn-sm btn-outline-primary"
+                           aria-label="Открыть объект: ${escapeHtml(property.title)}">Открыть объект</a>
+                        <button type="button" class="btn btn-sm btn-primary" data-chat="${property.id}"
+                                aria-haspopup="dialog" aria-controls="chatModal"
+                                aria-label="Чат: ${escapeHtml(property.title)}">Чат</button>
                     </div>
                 </div>
             </div>
@@ -302,19 +337,15 @@ async function initPropertyPage() {
     }
 }
 
-function renderChat() {
-    const container = document.getElementById('chat-messages');
-    container.innerHTML = activeChat.messages.map(message => {
-        const own = message.from === 'me';
-        const time = message.time.includes('T') ? new Date(message.time).toLocaleString('ru-RU') : message.time;
-        return `
+function renderChatMessage(message) {
+    const own = message.from === 'me';
+    const time = message.time.includes('T') ? new Date(message.time).toLocaleString('ru-RU') : message.time;
+    return `
             <div class="mb-3 p-2 rounded ${own ? 'bg-primary bg-opacity-10 text-end' : 'bg-light'}">
                 <strong>${own ? 'Вы' : escapeHtml(message.name)}</strong>
                 <p class="mb-1 small">${escapeHtml(message.text)}</p>
                 <small class="text-muted">${escapeHtml(time)}</small>
             </div>`;
-    }).join('') || '<p class="text-muted text-center py-3">Пока нет сообщений. Напишите первым!</p>';
-    container.scrollTop = container.scrollHeight;
 }
 
 async function openChat(property, button) {
@@ -323,14 +354,16 @@ async function openChat(property, button) {
         return;
     }
     if (activeChat) return;
-    const chat = { propertyId: property.id };
+    const chat = { propertyId: property.id, opener: button };
     activeChat = chat;
     button.disabled = true;
     try {
-        chat.messages = await api('/messages?propertyId=' + property.id, { authorized: true });
+        const messages = await api('/messages?propertyId=' + property.id, { authorized: true });
         document.getElementById('chatModalLabel').textContent = 'Чат — ' + property.title;
         document.getElementById('chat-input').value = '';
-        renderChat();
+        document.getElementById('chat-error').textContent = '';
+        document.getElementById('chat-messages').innerHTML = messages.map(renderChatMessage).join('') ||
+            '<p class="text-muted text-center py-3" id="empty-chat">Пока нет сообщений. Напишите первым!</p>';
         bootstrap.Modal.getOrCreateInstance(document.getElementById('chatModal')).show();
     } catch (error) {
         activeChat = null;
@@ -346,12 +379,14 @@ function initChatHandlers() {
 
     const input = document.getElementById('chat-input');
     const button = document.getElementById('chat-send');
+    const errorMessage = document.getElementById('chat-error');
     input.maxLength = 2000;
     const send = async () => {
         const chat = activeChat;
         const text = input.value.trim();
         if (!chat || !text || button.disabled) return;
 
+        errorMessage.textContent = '';
         button.disabled = true;
         input.disabled = true;
         try {
@@ -359,12 +394,14 @@ function initChatHandlers() {
                 method: 'POST', body: { propertyId: chat.propertyId, text }, authorized: true
             });
             if (activeChat === chat) {
-                chat.messages.push(message);
                 input.value = '';
-                renderChat();
+                document.getElementById('empty-chat')?.remove();
+                const messages = document.getElementById('chat-messages');
+                messages.insertAdjacentHTML('beforeend', renderChatMessage(message));
+                messages.scrollTop = messages.scrollHeight;
             }
         } catch (error) {
-            showToast(error.message, 'danger');
+            if (activeChat === chat) errorMessage.textContent = error.message;
         } finally {
             button.disabled = false;
             input.disabled = false;
@@ -384,7 +421,13 @@ function initChatHandlers() {
         messages.scrollTop = messages.scrollHeight;
         input.focus();
     });
-    modal.addEventListener('hidden.bs.modal', () => { activeChat = null; });
+    modal.addEventListener('hide.bs.modal', () => {
+        if (modal.contains(document.activeElement)) document.activeElement.blur();
+    });
+    modal.addEventListener('hidden.bs.modal', () => {
+        activeChat?.opener.focus();
+        activeChat = null;
+    });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

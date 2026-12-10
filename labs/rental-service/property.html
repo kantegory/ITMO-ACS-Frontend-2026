@@ -4,26 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Объект — Аренда жилья</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+<nav aria-label="Основная навигация" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container">
         <a class="navbar-brand" href="index.html">Аренда жилья</a>
         <div class="ms-auto d-flex align-items-center gap-2">
             <a class="btn btn-outline-primary btn-sm auth-only" href="cabinet.html">Кабинет</a>
             <a class="btn btn-outline-primary btn-sm guest-only" href="login.html">Вход</a>
             <a class="btn btn-primary btn-sm guest-only" href="register.html">Регистрация</a>
-            <button class="btn btn-outline-danger btn-sm auth-only" onclick="logout()">Выйти</button>
+            <button class="btn btn-outline-danger btn-sm auth-only" type="button" onclick="logout()">Выйти</button>
         </div>
     </div>
 </nav>
 
-<main class="container py-4">
-    <a href="index.html" class="text-decoration-none small"><i class="bi bi-arrow-left"></i> Назад к поиску</a>
+<main id="main-content" tabindex="-1" class="container py-4">
+    <a href="index.html" class="text-decoration-none small"><i aria-hidden="true" class="bi bi-arrow-left"></i> Назад к поиску</a>
 
     <p class="mt-3" id="property-status" role="status">Загрузка объекта…</p>
     <div class="row justify-content-center mt-2 d-none" id="property-content">
@@ -31,39 +32,39 @@
 
             <!-- фото -->
             <div class="property-gallery mb-3">
-                <img id="main-photo" src="" alt="Фото объекта">
+                <img id="main-photo" alt="Фото объекта">
             </div>
 
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <h2 class="fw-bold mb-3" id="prop-title"></h2>
+                    <h1 class="h2 fw-bold mb-3" id="prop-title"></h1>
 
                     <div class="d-flex flex-wrap gap-3 mb-3 text-muted">
-                        <span><i class="bi bi-geo-alt-fill text-primary"></i> <span id="prop-city"></span></span>
-                        <span><i class="bi bi-door-open text-primary"></i> <span id="prop-rooms"></span></span>
-                        <span><i class="bi bi-bounding-box text-primary"></i> <span id="prop-area"></span></span>
+                        <span><i aria-hidden="true" class="bi bi-geo-alt-fill text-primary"></i> <span id="prop-city"></span></span>
+                        <span><i aria-hidden="true" class="bi bi-door-open text-primary"></i> <span id="prop-rooms"></span></span>
+                        <span><i aria-hidden="true" class="bi bi-bounding-box text-primary"></i> <span id="prop-area"></span></span>
                     </div>
 
                     <p class="price-tag fs-3 mb-3" id="prop-price"></p>
 
-                    <h5 class="mb-2">Описание</h5>
+                    <h2 class="h5 mb-2">Описание</h2>
                     <p id="prop-desc" class="text-muted"></p>
 
-                    <h5 class="mt-4 mb-2">Условия аренды</h5>
+                    <h2 class="h5 mt-4 mb-2">Условия аренды</h2>
                     <ul class="text-muted" id="prop-conditions"></ul>
 
                     <hr>
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="avatar-circle" style="width:44px;height:44px;font-size:16px;" id="prop-owner-letter"></div>
+                            <div aria-hidden="true" class="avatar-circle" style="width:44px;height:44px;font-size:16px;" id="prop-owner-letter"></div>
                             <div>
                                 <div class="fw-semibold" id="prop-owner"></div>
                                 <small class="text-muted">Арендодатель</small>
                             </div>
                         </div>
-                        <button class="btn btn-primary" id="btn-chat">
-                            <i class="bi bi-chat"></i> Написать арендодателю
+                        <button class="btn btn-primary" id="btn-chat" type="button" aria-haspopup="dialog" aria-controls="chatModal">
+                            <i aria-hidden="true" class="bi bi-chat"></i> Написать арендодателю
                         </button>
                     </div>
                 </div>
@@ -74,23 +75,26 @@
 </main>
 
 <!-- Модалка чата -->
-<div class="modal fade" id="chatModal" tabindex="-1">
+<p id="notification-status" class="visually-hidden" role="status"></p>
+
+<div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="chatModalLabel"><i class="bi bi-chat-dots"></i> Чат</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <h2 class="h5 modal-title" id="chatModalLabel"><i aria-hidden="true" class="bi bi-chat-dots"></i> Чат</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть чат"></button>
             </div>
-            <div class="modal-body" id="chat-messages" style="max-height: 60vh; overflow-y: auto;"></div>
+            <div class="modal-body" id="chat-messages" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto;"></div>
             <div class="modal-footer">
-                <label for="chat-input"></label><input type="text" class="form-control" id="chat-input" placeholder="Написать сообщение...">
-                <button class="btn btn-primary" id="chat-send">Отправить</button>
+                <p id="chat-error" class="form-error text-danger mb-0 w-100" role="alert"></p>
+                <label for="chat-input" class="visually-hidden">Сообщение арендодателю</label><input type="text" class="form-control" id="chat-input" placeholder="Написать сообщение...">
+                <button class="btn btn-primary" id="chat-send" type="button">Отправить</button>
             </div>
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

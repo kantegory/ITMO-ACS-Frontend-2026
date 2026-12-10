@@ -2,8 +2,12 @@
   "name": "rental-service",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node server.cjs" },
+  "scripts": {
+    "start": "node server.cjs"
+  },
   "dependencies": {
+    "bootstrap": "5.3.3",
+    "bootstrap-icons": "1.11.3",
     "json-server": "0.17.4",
     "json-server-auth": "2.1.0"
   }
