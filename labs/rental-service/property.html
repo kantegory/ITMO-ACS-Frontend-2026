@@ -7,7 +7,6 @@
     <meta name="color-scheme" content="light dark">
     <script src="js/theme.js"></script>
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -34,7 +33,7 @@
 </nav>
 
 <main id="main-content" tabindex="-1" class="container py-4">
-    <a href="index.html" class="text-decoration-none small"><i aria-hidden="true" class="bi bi-arrow-left"></i> Назад к поиску</a>
+    <a href="index.html" class="text-decoration-none small"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"></use></svg> Назад к поиску</a>
 
     <p class="mt-3" id="property-status" role="status">Загрузка объекта…</p>
     <div class="row justify-content-center mt-2 d-none" id="property-content">
@@ -50,9 +49,9 @@
                     <h1 class="h2 fw-bold mb-3" id="prop-title"></h1>
 
                     <div class="d-flex flex-wrap gap-3 mb-3 text-muted">
-                        <span><i aria-hidden="true" class="bi bi-geo-alt-fill text-primary"></i> <span id="prop-city"></span></span>
-                        <span><i aria-hidden="true" class="bi bi-door-open text-primary"></i> <span id="prop-rooms"></span></span>
-                        <span><i aria-hidden="true" class="bi bi-bounding-box text-primary"></i> <span id="prop-area"></span></span>
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#geo-alt-fill"></use></svg> <span id="prop-city"></span></span>
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#door-open"></use></svg> <span id="prop-rooms"></span></span>
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bounding-box"></use></svg> <span id="prop-area"></span></span>
                     </div>
 
                     <p class="price-tag fs-3 mb-3" id="prop-price"></p>
@@ -74,7 +73,7 @@
                             </div>
                         </div>
                         <button class="btn btn-primary" id="btn-chat" type="button" aria-haspopup="dialog" aria-controls="chatModal">
-                            <i aria-hidden="true" class="bi bi-chat"></i> Написать арендодателю
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Написать арендодателю
                         </button>
                     </div>
                 </div>
@@ -91,8 +90,8 @@
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="h5 modal-title" id="chatModalLabel"><i aria-hidden="true" class="bi bi-chat-dots"></i> Чат</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть чат"></button>
+                <h2 class="h5 modal-title" id="chatModalLabel"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat-dots"></use></svg> <span id="chat-title">Чат</span></h2>
+                <button type="button" class="btn-close icon-close" data-bs-dismiss="modal" aria-label="Закрыть чат"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-lg"></use></svg></button>
             </div>
             <div class="modal-body" id="chat-messages" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto;"></div>
             <div class="modal-footer">

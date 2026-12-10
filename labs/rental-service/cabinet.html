@@ -7,7 +7,6 @@
     <meta name="color-scheme" content="light dark">
     <script src="js/theme.js"></script>
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -55,17 +54,17 @@
                     <ul class="nav nav-pills flex-column gap-1" role="tablist" aria-label="Разделы личного кабинета" aria-orientation="vertical">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-rented" type="button" role="tab" id="label-rented" aria-controls="tab-rented" aria-selected="true">
-                                <i aria-hidden="true" class="bi bi-house-door"></i> Арендованные
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#house-door"></use></svg> Арендованные
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-renting" type="button" role="tab" id="label-renting" aria-controls="tab-renting" aria-selected="false" tabindex="-1">
-                                <i aria-hidden="true" class="bi bi-key"></i> Арендующиеся (мои объекты)
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#key"></use></svg> Арендующиеся (мои объекты)
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-history" type="button" role="tab" id="label-history" aria-controls="tab-history" aria-selected="false" tabindex="-1">
-                                <i aria-hidden="true" class="bi bi-clock-history"></i> История сделок
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock-history"></use></svg> История сделок
                             </button>
                         </li>
                     </ul>
@@ -114,8 +113,8 @@
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="h5 modal-title" id="chatModalLabel"><i aria-hidden="true" class="bi bi-chat-dots"></i> Чат</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть чат"></button>
+                <h2 class="h5 modal-title" id="chatModalLabel"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat-dots"></use></svg> <span id="chat-title">Чат</span></h2>
+                <button type="button" class="btn-close icon-close" data-bs-dismiss="modal" aria-label="Закрыть чат"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-lg"></use></svg></button>
             </div>
             <div class="modal-body" id="chat-messages" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto;"></div>
             <div class="modal-footer">

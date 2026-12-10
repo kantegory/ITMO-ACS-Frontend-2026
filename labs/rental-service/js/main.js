@@ -7,7 +7,7 @@ function showToast(message, type = 'success') {
     toast.innerHTML = `
     <div class="d-flex">
       <div class="toast-body"></div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть уведомление"></button>
+      <button type="button" class="btn-close icon-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть уведомление"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-lg"></use></svg></button>
     </div>`;
     toast.querySelector('.toast-body').textContent = message;
     document.body.appendChild(toast);
@@ -80,7 +80,7 @@ async function initSearchPage() {
           <div class="card-body d-flex flex-column">
             <h3 class="h6 card-title">${escapeHtml(p.title)}</h3>
             <p class="text-muted small mb-2">
-              <i aria-hidden="true" class="bi bi-geo-alt"></i> ${escapeHtml(p.city)} • ${p.rooms} комн. • ${p.area} м²
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#geo-alt"></use></svg> ${escapeHtml(p.city)} • ${p.rooms} комн. • ${p.area} м²
             </p>
             <div class="mt-auto d-flex justify-content-between align-items-center">
               <span class="price-tag">${p.price.toLocaleString('ru-RU')} ₽/мес</span>
@@ -359,7 +359,7 @@ async function openChat(property, button) {
     button.disabled = true;
     try {
         const messages = await api('/messages?propertyId=' + property.id, { authorized: true });
-        document.getElementById('chatModalLabel').textContent = 'Чат — ' + property.title;
+        document.getElementById('chat-title').textContent = 'Чат — ' + property.title;
         document.getElementById('chat-input').value = '';
         document.getElementById('chat-error').textContent = '';
         document.getElementById('chat-messages').innerHTML = messages.map(renderChatMessage).join('') ||
