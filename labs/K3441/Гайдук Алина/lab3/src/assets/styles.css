@@ -1,0 +1,99 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("./fonts/GolosText.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --surface: #fff;
+  --line: #dde4db;
+  --accent: #286044;
+  --accent-dark: #1d4933;
+  --bs-font-sans-serif: "Golos Text", system-ui, sans-serif;
+  --bs-body-color: #1f2c24;
+  --bs-body-bg: #f7f8f4;
+  --bs-secondary-color: #556259;
+  --bs-link-color-rgb: 40, 96, 68;
+  --bs-link-hover-color-rgb: 29, 73, 51;
+}
+
+.container {
+  max-width: 1144px;
+}
+
+.page {
+  padding-top: clamp(1.75rem, 4vw, 3.5rem);
+  padding-bottom: 3rem;
+}
+
+.page-title {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.recipe-type {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+
+.content-panel {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.divided-list > li {
+  padding: .5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.form-label {
+  margin-bottom: .375rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  --bs-border-color: #adb9af;
+  background-color: var(--surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgb(40 96 68 / 20%);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+}
+
+:is(a, .btn, .form-control, .form-select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
