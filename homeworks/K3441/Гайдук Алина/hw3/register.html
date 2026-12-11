@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация · Рецепты</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/light.css">
+  <link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script type="module" src="assets/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <section class="surface auth-panel mx-auto">
+      <h1 class="h2 mb-4" id="register-title">Регистрация</h1>
+      <form method="post" data-auth-form="register" aria-labelledby="register-title">
+        <div class="mb-3">
+          <label class="form-label" for="display-name">Имя</label>
+          <input class="form-control" id="display-name" type="text" autocomplete="given-name"
+            pattern=".*\S.*" title="Введите имя" maxlength="60" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Электронная почта</label>
+          <input class="form-control" id="email" type="email" autocomplete="username"
+            aria-describedby="register-email-hint" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Пароль</label>
+          <input class="form-control" id="password" type="password" autocomplete="new-password"
+            aria-describedby="password-hint" minlength="6" required>
+          <div class="form-text" id="password-hint">Минимум 6 символов.</div>
+        </div>
+        <button class="btn btn-success w-100" type="submit">Зарегистрироваться</button>
+      </form>
+      <p class="text-danger feedback-message mb-0" data-auth-error role="alert"></p>
+      <p class="text-body-secondary mt-3 mb-4" id="register-email-hint">Для регистрации можно использовать тестовую электронную почту.</p>
+      <p class="mb-0">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </section>
+  </main>
+</body>
+</html>
