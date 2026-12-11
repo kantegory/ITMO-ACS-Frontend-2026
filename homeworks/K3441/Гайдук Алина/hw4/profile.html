@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет · Рецепты</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/light.css">
+  <link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script type="module" src="assets/profile.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <noscript><p class="container mt-4">Включите JavaScript, чтобы открыть личный кабинет.</p></noscript>
+  <p class="container text-danger feedback-message mb-0" data-auth-error role="alert"></p>
+  <main class="container page" id="account-profile" hidden>
+    <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="page-title mb-2">Личный кабинет</h1>
+        <p class="text-body-secondary text-break mb-0" id="profile-name"></p>
+      </div>
+      <button class="btn btn-outline-secondary" id="logout-button" type="button">Выйти</button>
+    </header>
+    <p class="text-body-secondary" id="profile-loading" role="status" hidden>Загрузка кабинета…</p>
+    <p class="text-danger" id="profile-load-error" role="alert" hidden>
+      Не удалось загрузить данные кабинета. Обновите страницу, чтобы повторить.
+    </p>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="saved-title">
+          <h2 class="h4 mb-3" id="saved-title">Сохранённые рецепты</h2>
+          <ul class="profile-recipes list-unstyled mb-0" id="saved-recipes"></ul>
+          <p class="text-body-secondary mb-0" id="saved-empty" hidden>Здесь появятся сохранённые рецепты.</p>
+        </section>
+      </div>
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="published-title">
+          <h2 class="h4 mb-3" id="published-title">Мои публикации</h2>
+          <ul class="profile-recipes list-unstyled mb-0" id="published-recipes"></ul>
+          <ul class="divided-list list-unstyled mt-3 mb-0" id="published-posts" aria-label="Заметки блога" hidden></ul>
+          <p class="text-body-secondary mb-0" id="published-empty" hidden>Здесь появятся ваши публикации.</p>
+        </section>
+      </div>
+      <div class="col-md-6">
+        <section class="surface content-panel" aria-labelledby="following-title">
+          <h2 class="h4 mb-3" id="following-title">Подписки</h2>
+          <ul class="divided-list list-unstyled mb-0" id="followed-authors"></ul>
+          <p class="text-body-secondary mb-0" id="following-empty" hidden>Здесь появятся кулинары, на которых вы подпишетесь.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="surface content-panel mt-4">
+      <h2 class="h4 mb-3" id="publish-title">Опубликовать рецепт</h2>
+      <form id="publish-recipe" method="post" aria-labelledby="publish-title">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="publish-name">Название</label>
+            <input class="form-control" id="publish-name" name="title" maxlength="120" required>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label" for="publish-type">Тип блюда</label>
+            <div class="select-field">
+              <select class="form-select" id="publish-type" name="type" required>
+                <option value="">Выберите тип</option>
+              </select>
+              <svg class="select-field-icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#chevron-down"></use>
+              </svg>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="publish-difficulty">Сложность</label>
+            <div class="select-field">
+              <select class="form-select" id="publish-difficulty" name="difficulty" required>
+                <option value="">Выберите сложность</option>
+              </select>
+              <svg class="select-field-icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#chevron-down"></use>
+              </svg>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="publish-minutes">Время, мин</label>
+            <input class="form-control" id="publish-minutes" name="minutes" type="number" min="1" step="1" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="publish-ingredients">Ингредиенты на 2 порции</label>
+            <textarea class="form-control" id="publish-ingredients" name="ingredients" rows="4" maxlength="3000"
+              aria-describedby="publish-ingredients-hint" required></textarea>
+            <div class="form-text" id="publish-ingredients-hint">По одному в строке, например «Мука — 100 г».</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="publish-steps">Шаги приготовления</label>
+            <textarea class="form-control" id="publish-steps" name="steps" rows="4" maxlength="6000"
+              aria-describedby="publish-steps-hint" required></textarea>
+            <div class="form-text" id="publish-steps-hint">Каждый шаг с новой строки.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="publish-photo">Ссылка на фото (необязательно)</label>
+            <input class="form-control" id="publish-photo" name="photo" type="url">
+            <div class="mt-3">
+              <label class="form-label" for="publish-photo-alt">Описание фото (необязательно)</label>
+              <input class="form-control" id="publish-photo-alt" name="photoAlt" type="text" maxlength="200"
+                aria-describedby="publish-photo-alt-hint">
+              <div class="form-text" id="publish-photo-alt-hint">Если добавили фото, коротко опишите, что на нём видно.</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="publish-video">Ссылка на видео (необязательно)</label>
+            <input class="form-control" id="publish-video" name="video" type="url">
+          </div>
+          <div class="col-12">
+            <button class="btn btn-success" type="submit">Опубликовать рецепт</button>
+            <p class="text-success feedback-message mb-0" id="publish-status" role="status"></p>
+            <p class="text-danger feedback-message mb-0" id="publish-error" role="alert"></p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <template id="profile-recipe">
+      <li class="profile-recipe position-relative">
+        <img class="profile-recipe-image" alt="" width="68" height="56">
+        <div>
+          <a class="profile-recipe-title d-block stretched-link" href="recipe.html"></a>
+          <span class="profile-recipe-meta small d-block">
+            <span data-recipe-type></span> ·
+            <span class="recipe-duration">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#clock"></use>
+              </svg>
+              <span data-recipe-duration></span>
+            </span>
+          </span>
+        </div>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
