@@ -1,0 +1,187 @@
+{
+  "firefox": "firefox/162.0",
+  "types": [
+    "CONTRAST",
+    "KEYBOARD",
+    "TEXT_LABEL"
+  ],
+  "results": [
+    {
+      "slug": "01-catalog",
+      "url": "http://127.0.0.1:3004/",
+      "document": "Каталог рецептов",
+      "findings": []
+    },
+    {
+      "slug": "02-recipe-guest",
+      "url": "http://127.0.0.1:3004/recipe.html?id=1",
+      "document": "Шакшука · Рецепты",
+      "embeddedVideo": "https://rutube.ru/play/embed/0aa951ab58c7f6e7567f771455170b34/",
+      "findings": [
+        {
+          "role": "generic",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": {
+              "score": "FAIL",
+              "issue": "MOUSE_INTERACTIVE_ONLY"
+            },
+            "TEXT_LABEL": null
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "03-login",
+      "url": "http://127.0.0.1:3004/login.html",
+      "document": "Вход · Рецепты",
+      "findings": []
+    },
+    {
+      "slug": "04-register",
+      "url": "http://127.0.0.1:3004/register.html",
+      "document": "Регистрация · Рецепты",
+      "findings": []
+    },
+    {
+      "slug": "05-profile",
+      "url": "http://127.0.0.1:3004/profile.html",
+      "document": "Личный кабинет · Рецепты",
+      "findings": []
+    },
+    {
+      "slug": "06-recipe-member",
+      "url": "http://127.0.0.1:3004/recipe.html?id=1",
+      "document": "Шакшука · Рецепты",
+      "embeddedVideo": "https://rutube.ru/play/embed/0aa951ab58c7f6e7567f771455170b34/",
+      "findings": [
+        {
+          "role": "generic",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": {
+              "score": "FAIL",
+              "issue": "MOUSE_INTERACTIVE_ONLY"
+            },
+            "TEXT_LABEL": null
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        },
+        {
+          "role": "graphics-document",
+          "name": null,
+          "insideFrame": true,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": {
+              "score": "FAIL",
+              "issue": "IMAGE_NO_NAME"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "05-profile-before",
+      "url": "http://127.0.0.1:3000/profile.html",
+      "document": "Личный кабинет · Рецепты",
+      "findings": [
+        {
+          "role": "text leaf",
+          "name": "Выйти",
+          "insideFrame": false,
+          "checks": {
+            "CONTRAST": {
+              "value": 4.3963602380768645,
+              "color": [
+                108,
+                117,
+                125,
+                1
+              ],
+              "backgroundColor": [
+                247,
+                248,
+                244,
+                1
+              ],
+              "isLargeText": false,
+              "score": "FAIL"
+            },
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        }
+      ]
+    }
+  ]
+}

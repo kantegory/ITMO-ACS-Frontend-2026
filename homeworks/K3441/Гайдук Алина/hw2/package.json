@@ -1,0 +1,18 @@
+{
+  "name": "recipehub-frontend-lab2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4",
+    "json-server-auth": "2.1.0"
+  },
+  "overrides": {
+    "json-server-auth": {
+      "jsonwebtoken": "9.0.3"
+    }
+  }
+}

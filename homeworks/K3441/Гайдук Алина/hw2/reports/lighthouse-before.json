@@ -1,0 +1,83 @@
+{
+  "lighthouse": "13.7.0",
+  "chrome": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "slug": "01-catalog",
+      "url": "http://127.0.0.1:3000/",
+      "ready": "Всего 6",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "02-recipe-guest",
+      "url": "http://127.0.0.1:3000/recipe.html?id=1",
+      "ready": "Шакшука",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "03-login",
+      "url": "http://127.0.0.1:3000/login.html",
+      "ready": "Вход",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "04-register",
+      "url": "http://127.0.0.1:3000/register.html",
+      "ready": "Регистрация",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "05-profile",
+      "url": "http://127.0.0.1:3000/profile.html",
+      "ready": "Здесь появятся сохранённые рецепты.",
+      "score": 95,
+      "checks": [
+        {
+          "id": "color-contrast",
+          "title": "Цвета фона и переднего плана недостаточно контрастны",
+          "nodes": [
+            {
+              "selector": "body > main#account-profile > header.d-flex > button#logout-button",
+              "snippet": "<button class=\"btn btn-outline-secondary\" id=\"logout-button\" type=\"button\">",
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #6c757d, background color: #f7f8f4, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "subItems": {
+                "type": "subitems",
+                "items": [
+                  {
+                    "relatedNode": {
+                      "type": "node",
+                      "lhId": "1-1-BODY",
+                      "path": "1,HTML,1,BODY",
+                      "selector": "body",
+                      "boundingRect": {
+                        "top": 0,
+                        "bottom": 1130,
+                        "left": 0,
+                        "right": 1365,
+                        "width": 1365,
+                        "height": 1130
+                      },
+                      "snippet": "<body>",
+                      "nodeLabel": "body"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "06-recipe-member",
+      "url": "http://127.0.0.1:3000/recipe.html?id=1",
+      "ready": "Сохранить",
+      "score": 100,
+      "checks": []
+    }
+  ]
+}

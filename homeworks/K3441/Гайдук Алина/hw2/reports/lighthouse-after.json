@@ -1,0 +1,48 @@
+{
+  "lighthouse": "13.7.0",
+  "chrome": "Chrome/158.0.8127.108",
+  "results": [
+    {
+      "slug": "01-catalog",
+      "url": "http://127.0.0.1:3004/",
+      "ready": "Всего 6",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "02-recipe-guest",
+      "url": "http://127.0.0.1:3004/recipe.html?id=1",
+      "ready": "Шакшука",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "03-login",
+      "url": "http://127.0.0.1:3004/login.html",
+      "ready": "Вход",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "04-register",
+      "url": "http://127.0.0.1:3004/register.html",
+      "ready": "Регистрация",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "05-profile",
+      "url": "http://127.0.0.1:3004/profile.html",
+      "ready": "Здесь появятся сохранённые рецепты.",
+      "score": 100,
+      "checks": []
+    },
+    {
+      "slug": "06-recipe-member",
+      "url": "http://127.0.0.1:3004/recipe.html?id=1",
+      "ready": "Сохранить",
+      "score": 100,
+      "checks": []
+    }
+  ]
+}
