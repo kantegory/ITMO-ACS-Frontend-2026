@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+<nav aria-label="Основная навигация" class="navbar bg-body shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Аренда жилья</a>
+        <div class="d-inline-flex align-items-center gap-1">
+            <label class="small" for="theme-choice">Тема</label>
+            <select class="form-select form-select-sm w-auto" id="theme-choice">
+                <option value="system">Как в системе</option>
+                <option value="light">Светлая</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
+    </div>
+</nav>
+
+<main class="container" id="main-content" tabindex="-1">
+    <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3 mb-1 fw-bold text-center">Создать аккаунт</h1>
+            <p class="text-muted text-center mb-4">Присоединяйтесь к Аренде жилья</p>
+
+            <form id="register-form" novalidate>
+                <p class="form-error text-danger mb-0" role="alert"></p>
+                <div class="mb-3">
+                    <label for="reg-name" class="form-label">Имя</label>
+                    <input type="text" id="reg-name" name="name"
+                           class="form-control form-control-lg"
+                           placeholder="Иван Иванов" required autocomplete="name" aria-describedby="reg-name-error">
+                    <div class="invalid-feedback" id="reg-name-error">Введите имя.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reg-email" class="form-label">Email</label>
+                    <input type="email" id="reg-email" name="email"
+                           class="form-control form-control-lg"
+                           placeholder="you@example.com" required autocomplete="email" aria-describedby="reg-email-error">
+                    <div class="invalid-feedback" id="reg-email-error">Введите корректный email.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reg-phone" class="form-label">Телефон</label>
+                    <input type="tel" id="reg-phone" name="phone"
+                           class="form-control form-control-lg"
+                           placeholder="+7 (999) 000-00-00" required autocomplete="tel" aria-describedby="reg-phone-error">
+                    <div class="invalid-feedback" id="reg-phone-error">Введите телефон.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reg-password" class="form-label">Пароль</label>
+                    <input type="password" id="reg-password" name="password"
+                           class="form-control form-control-lg" minlength="6" required autocomplete="new-password" aria-describedby="reg-password-error">
+                    <div class="invalid-feedback" id="reg-password-error">Минимум 6 символов.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reg-password2" class="form-label">Повторите пароль</label>
+                    <input type="password" id="reg-password2" name="password2"
+                           class="form-control form-control-lg" minlength="6" required autocomplete="new-password" aria-describedby="reg-password2-error">
+                    <div class="invalid-feedback" id="reg-password2-error">Повторите пароль.</div>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="agree" required aria-describedby="agree-error">
+                    <svg class="icon checkbox-mark" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>
+                    <label class="form-check-label small" for="agree">
+                        Я подтверждаю, что использую учебный сервис
+                    </label>
+                    <div class="invalid-feedback" id="agree-error">Подтвердите согласие.</div>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100" type="submit">Зарегистрироваться</button>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center mb-0">Уже есть аккаунт?
+                <a href="login.html" class="fw-semibold text-decoration-none">Войти</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

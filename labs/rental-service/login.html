@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+<nav aria-label="Основная навигация" class="navbar bg-body shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Аренда жилья</a>
+        <div class="d-inline-flex align-items-center gap-1">
+            <label class="small" for="theme-choice">Тема</label>
+            <select class="form-select form-select-sm w-auto" id="theme-choice">
+                <option value="system">Как в системе</option>
+                <option value="light">Светлая</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
+    </div>
+</nav>
+
+<main class="container" id="main-content" tabindex="-1">
+    <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3 mb-1 fw-bold text-center">Вход в аккаунт</h1>
+            <p class="text-muted text-center mb-4">Рады видеть вас снова</p>
+
+            <form id="login-form" novalidate>
+                <p class="form-error text-danger mb-0" role="alert"></p>
+                <div class="mb-3">
+                    <label for="login-email" class="form-label">Email</label>
+                    <input type="email" id="login-email" name="email"
+                           class="form-control form-control-lg"
+                           placeholder="you@example.com" required autocomplete="username" aria-describedby="login-email-error">
+                    <div class="invalid-feedback" id="login-email-error">Введите корректный email.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="login-password" class="form-label">Пароль</label>
+                    <input type="password" id="login-password" name="password"
+                           class="form-control form-control-lg"
+                           placeholder="••••••••" minlength="6" required autocomplete="current-password" aria-describedby="login-password-error">
+                    <div class="invalid-feedback" id="login-password-error">Минимум 6 символов.</div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <svg class="icon checkbox-mark" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>
+                        <label class="form-check-label small" for="remember">Запомнить меня</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg w-100" type="submit">Войти</button>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center mb-0">Нет аккаунта?
+                <a href="register.html" class="fw-semibold text-decoration-none">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

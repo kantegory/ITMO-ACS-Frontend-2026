@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Личный кабинет — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+<nav aria-label="Основная навигация" class="navbar navbar-expand-lg bg-body shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Аренда жилья</a>
+        <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+            <a class="btn btn-outline-primary btn-sm" href="index.html">На главную</a>
+            <a class="btn btn-outline-primary btn-sm guest-only" href="login.html">Вход</a>
+            <a class="btn btn-primary btn-sm guest-only" href="register.html">Регистрация</a>
+            <div class="d-inline-flex align-items-center gap-1">
+                <label class="small" for="theme-choice">Тема</label>
+                <select class="form-select form-select-sm w-auto" id="theme-choice">
+                    <option value="system">Как в системе</option>
+                    <option value="light">Светлая</option>
+                    <option value="dark">Тёмная</option>
+                </select>
+            </div>
+            <button class="btn btn-outline-danger btn-sm auth-only" type="button" onclick="logout()">Выйти</button>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content" class="container py-4" tabindex="-1">
+<p id="cabinet-status" role="status">Загрузка кабинета…</p>
+<div class="d-none" id="cabinet-content">
+    <!-- Шапка профиля -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+            <div aria-hidden="true" class="avatar-circle" id="avatar-letter">U</div>
+            <div class="flex-grow-1">
+                <h1 class="h4 mb-0">Привет, <span id="user-greeting">Гость</span>!</h1>
+                <p class="text-muted mb-0 small">Управляйте арендой и общением в одном месте</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вертикальная навигация + контент -->
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-2">
+                    <ul class="nav nav-pills flex-column gap-1" role="tablist" aria-label="Разделы личного кабинета" aria-orientation="vertical">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-rented" type="button" role="tab" id="label-rented" aria-controls="tab-rented" aria-selected="true">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#house-door"></use></svg> Арендованные
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-renting" type="button" role="tab" id="label-renting" aria-controls="tab-renting" aria-selected="false" tabindex="-1">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#key"></use></svg> Арендующиеся (мои объекты)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-start w-100" data-bs-toggle="pill" data-bs-target="#tab-history" type="button" role="tab" id="label-history" aria-controls="tab-history" aria-selected="false" tabindex="-1">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock-history"></use></svg> История сделок
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="tab-content">
+                <!-- Арендованные -->
+                <div class="tab-pane fade show active" id="tab-rented" role="tabpanel" aria-labelledby="label-rented" tabindex="0">
+                    <div class="row g-3"></div>
+                </div>
+
+
+                <!-- Мои объекты -->
+                <div class="tab-pane fade" id="tab-renting" role="tabpanel" aria-labelledby="label-renting" tabindex="0">
+                    <div class="row g-3"></div>
+                </div>
+
+
+                <!-- История -->
+                <div class="tab-pane fade" id="tab-history" role="tabpanel" aria-labelledby="label-history" tabindex="0">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-0">
+                            <table class="table table-hover mb-0 align-middle">
+                                <caption class="visually-hidden">История сделок пользователя</caption>
+                                <thead class="table-active">
+                                <tr><th scope="col">Дата</th><th scope="col">Объект</th><th scope="col">Сумма</th><th scope="col">Статус</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<!-- Модалка чата -->
+<p id="notification-status" class="visually-hidden" role="status"></p>
+
+<div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h5 modal-title" id="chatModalLabel"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat-dots"></use></svg> <span id="chat-title">Чат</span></h2>
+                <button type="button" class="btn-close icon-close" data-bs-dismiss="modal" aria-label="Закрыть чат"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-lg"></use></svg></button>
+            </div>
+            <div class="modal-body" id="chat-messages" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto;"></div>
+            <div class="modal-footer">
+                <p id="chat-error" class="form-error text-danger mb-0 w-100" role="alert"></p>
+                <label for="chat-input" class="visually-hidden">Сообщение арендодателю</label><input type="text" class="form-control" id="chat-input" placeholder="Написать сообщение...">
+                <button class="btn btn-primary" id="chat-send" type="button">Отправить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

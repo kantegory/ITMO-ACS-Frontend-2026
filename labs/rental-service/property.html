@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Объект — Аренда жилья</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+<nav aria-label="Основная навигация" class="navbar navbar-expand-lg bg-body shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Аренда жилья</a>
+        <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+            <a class="btn btn-outline-primary btn-sm auth-only" href="cabinet.html">Кабинет</a>
+            <a class="btn btn-outline-primary btn-sm guest-only" href="login.html">Вход</a>
+            <a class="btn btn-primary btn-sm guest-only" href="register.html">Регистрация</a>
+            <div class="d-inline-flex align-items-center gap-1">
+                <label class="small" for="theme-choice">Тема</label>
+                <select class="form-select form-select-sm w-auto" id="theme-choice">
+                    <option value="system">Как в системе</option>
+                    <option value="light">Светлая</option>
+                    <option value="dark">Тёмная</option>
+                </select>
+            </div>
+            <button class="btn btn-outline-danger btn-sm auth-only" type="button" onclick="logout()">Выйти</button>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content" tabindex="-1" class="container py-4">
+    <a href="index.html" class="text-decoration-none small"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"></use></svg> Назад к поиску</a>
+
+    <p class="mt-3" id="property-status" role="status">Загрузка объекта…</p>
+    <div class="row justify-content-center mt-2 d-none" id="property-content">
+        <div class="col-lg-9">
+
+            <!-- фото -->
+            <div class="property-gallery mb-3">
+                <img id="main-photo" alt="Фото объекта">
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h1 class="h2 fw-bold mb-3" id="prop-title"></h1>
+
+                    <div class="d-flex flex-wrap gap-3 mb-3 text-muted">
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#geo-alt-fill"></use></svg> <span id="prop-city"></span></span>
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#door-open"></use></svg> <span id="prop-rooms"></span></span>
+                        <span><svg class="icon text-primary" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bounding-box"></use></svg> <span id="prop-area"></span></span>
+                    </div>
+
+                    <p class="price-tag fs-3 mb-3" id="prop-price"></p>
+
+                    <h2 class="h5 mb-2">Описание</h2>
+                    <p id="prop-desc" class="text-muted"></p>
+
+                    <h2 class="h5 mt-4 mb-2">Условия аренды</h2>
+                    <ul class="text-muted" id="prop-conditions"></ul>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div aria-hidden="true" class="avatar-circle" style="width:44px;height:44px;font-size:16px;" id="prop-owner-letter"></div>
+                            <div>
+                                <div class="fw-semibold" id="prop-owner"></div>
+                                <small class="text-muted">Арендодатель</small>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="btn-chat" type="button" aria-haspopup="dialog" aria-controls="chatModal">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat"></use></svg> Написать арендодателю
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Модалка чата -->
+<p id="notification-status" class="visually-hidden" role="status"></p>
+
+<div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h5 modal-title" id="chatModalLabel"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chat-dots"></use></svg> <span id="chat-title">Чат</span></h2>
+                <button type="button" class="btn-close icon-close" data-bs-dismiss="modal" aria-label="Закрыть чат"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-lg"></use></svg></button>
+            </div>
+            <div class="modal-body" id="chat-messages" role="log" aria-label="Переписка" tabindex="0" style="max-height: 60vh; overflow-y: auto;"></div>
+            <div class="modal-footer">
+                <p id="chat-error" class="form-error text-danger mb-0 w-100" role="alert"></p>
+                <label for="chat-input" class="visually-hidden">Сообщение арендодателю</label><input type="text" class="form-control" id="chat-input" placeholder="Написать сообщение...">
+                <button class="btn btn-primary" id="chat-send" type="button">Отправить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
