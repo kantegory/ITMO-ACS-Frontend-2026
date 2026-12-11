@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --page-background: #1c1e1d;
+  --surface: #292c2a;
+  --line: #454b47;
+  --text-color: #e9ede9;
+  --muted-text: #b7c0b9;
+  --accent-rgb: 125, 180, 145;
+  --accent-hover-rgb: 152, 200, 168;
+  --on-accent: #132019;
+  --error-rgb: 244, 154, 157;
+  --field-border: #728075;
+  --image-background: #353b37;
+  --video-background: #141715;
+}

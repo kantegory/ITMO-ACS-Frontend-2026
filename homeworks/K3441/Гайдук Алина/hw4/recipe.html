@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рецепт</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/light.css">
+  <link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)">
+  <script type="module" src="assets/auth.js"></script>
+  <script type="module" src="assets/recipe-page.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-brand" href="index.html">Рецепты</a>
+      <a class="btn btn-outline-success" href="login.html" data-account-link>Войти</a>
+    </nav>
+  </header>
+
+  <main class="container page recipe-page">
+    <a class="back-link d-inline-block mb-3" href="index.html"><span aria-hidden="true">←</span> Все рецепты</a>
+    <noscript>
+      <h1 class="page-title">Рецепт</h1>
+      <p>Включите JavaScript, чтобы открыть рецепт.</p>
+    </noscript>
+    <p class="text-body-secondary" id="recipe-loading" role="status" hidden>Загрузка…</p>
+    <div class="surface content-panel" id="recipe-load-error" hidden>
+      <h1 class="h4">Не удалось загрузить рецепт</h1>
+      <p class="mb-0" role="alert">Обновите страницу, чтобы повторить.</p>
+    </div>
+    <div id="recipe-not-found" hidden>
+      <h1 class="page-title">Рецепт не найден</h1>
+    </div>
+
+    <article id="recipe-details" hidden>
+      <header class="mb-4">
+        <p class="recipe-type mb-2" id="recipe-type"></p>
+        <h1 class="page-title mb-2" id="recipe-title"></h1>
+        <p class="text-body-secondary mb-3" id="recipe-meta">
+          <span data-recipe-author></span> ·
+          <span data-recipe-difficulty></span> ·
+          <span class="recipe-duration">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="assets/icons.svg#clock"></use>
+            </svg>
+            <span data-recipe-duration></span>
+          </span>
+        </p>
+        <div data-guest-only>
+          <span id="recipe-guest-hint" hidden>Откроется страница входа.</span>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
+            <a class="btn btn-success" href="login.html" aria-describedby="recipe-guest-hint">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#bookmark"></use>
+              </svg>
+              Сохранить
+            </a>
+            <a class="btn btn-outline-success" href="login.html" aria-describedby="recipe-guest-hint">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#heart"></use>
+              </svg>
+              Нравится · <span data-like-count>0</span>
+            </a>
+            <a class="btn btn-outline-success" href="login.html" aria-describedby="recipe-guest-hint">Подписаться</a>
+          </div>
+        </div>
+        <div id="member-actions" hidden>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Действия с рецептом">
+            <button class="btn btn-success" id="save-recipe" type="button">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#bookmark"></use>
+              </svg>
+              <span data-save-label>Сохранить</span>
+            </button>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-outline-success" id="like-recipe" type="button" aria-pressed="false"
+                aria-describedby="recipe-like-count">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="assets/icons.svg#heart"></use>
+                </svg>
+                Нравится
+              </button>
+              <span class="text-body-secondary small" id="recipe-like-count">
+                <span class="visually-hidden">Отметок «Нравится»: </span><span data-like-count>0</span>
+              </span>
+            </div>
+            <button class="btn btn-outline-success" id="follow-recipe-author" type="button">Подписаться</button>
+          </div>
+        </div>
+        <p class="visually-hidden" id="recipe-action-status" role="status"></p>
+        <p class="text-danger feedback-message mb-0" id="recipe-action-error" role="alert"></p>
+      </header>
+
+      <div class="row align-items-start g-4">
+        <figure class="col-md-7 mb-0" id="recipe-figure">
+          <img class="recipe-photo" id="recipe-photo" alt="">
+          <figcaption class="small text-body-secondary mt-2" id="photo-attribution">
+            <a id="photo-credit" href="#"></a> · <a id="photo-license" href="#"></a> · уменьшено для сайта
+          </figcaption>
+        </figure>
+
+        <div class="col-md-5" id="recipe-ingredients-column">
+          <section class="surface content-panel" aria-labelledby="ingredients-title">
+            <h2 class="h4 mb-1" id="ingredients-title">Ингредиенты</h2>
+            <p class="text-body-secondary mb-3">На 2 порции</p>
+            <ul class="divided-list list-unstyled mb-0" id="recipe-ingredients"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="surface content-panel mt-4" aria-labelledby="steps-title">
+        <h2 class="h4 mb-3" id="steps-title">Как приготовить</h2>
+        <ol class="step-list mb-0" id="recipe-steps"></ol>
+      </section>
+
+      <section class="surface content-panel mt-4" id="recipe-video-section" aria-labelledby="video-title">
+        <h2 class="h4 mb-3" id="video-title">Видео</h2>
+        <div class="ratio ratio-16x9 video-frame" id="recipe-video-frame">
+          <iframe id="recipe-video" title="Видеорецепт" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <a class="small d-inline-block mt-2" id="video-source" href="#">Открыть видео на сайте автора</a>
+      </section>
+
+      <section class="surface content-panel mt-4" aria-labelledby="comments-title">
+        <h2 class="h4 mb-3" id="comments-title">Комментарии</h2>
+        <p class="text-body-secondary" id="comments-empty" role="status">Загрузка комментариев…</p>
+        <p class="text-danger" id="comments-load-error" role="alert" hidden>Не удалось загрузить комментарии.</p>
+        <ul class="recipe-comments list-unstyled mb-3" id="recipe-comments" hidden></ul>
+        <a href="login.html" data-guest-only>Войти, чтобы оставить комментарий</a>
+        <form id="comment-form" hidden>
+          <label class="form-label" for="comment-text">Ваш комментарий</label>
+          <textarea class="form-control" id="comment-text" rows="3" maxlength="500"
+            aria-describedby="comment-hint" required></textarea>
+          <p class="form-text mb-3" id="comment-hint">До 500 символов.</p>
+          <button class="btn btn-success" type="submit">Отправить комментарий</button>
+          <p class="text-success feedback-message mb-0" id="comment-status" role="status"></p>
+          <p class="text-danger feedback-message mb-0" id="comment-error" role="alert"></p>
+        </form>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
