@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/light.css" media="(prefers-color-scheme: light)" id="themeLightLink">
     <link rel="stylesheet" href="../css/dark.css" media="(prefers-color-scheme: dark)" id="themeDarkLink">
     <link rel="stylesheet" href="../css/style.css">
@@ -32,7 +31,9 @@
         <nav class="navbar navbar-expand-lg navbar-dark gl-navbar py-0" aria-label="Основная навигация">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                    <i class="bi bi-fire fs-4 me-2 text-warning" aria-hidden="true"></i>GustoLab
+                    <svg class="gl-icon fs-4 me-2 text-warning" aria-hidden="true">
+                        <use href="../img/sprite.svg#icon-fire"></use>
+                    </svg>GustoLab
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
                     aria-controls="navContent" aria-expanded="false" aria-label="Переключить навигацию">
@@ -46,7 +47,9 @@
                     <div class="d-flex align-items-center gap-3">
                         <button type="button" class="gl-theme-btn" id="themeToggleBtn"
                             aria-label="Переключить на тёмную тему" aria-pressed="false" title="Тёмная тема">
-                            <i class="bi bi-moon-stars-fill" id="themeToggleIcon" aria-hidden="true"></i>
+                            <svg class="gl-icon" id="themeToggleIcon" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-moon-stars-fill"></use>
+                            </svg>
                             <span class="d-lg-none small" id="themeToggleLabel">Тёмная тема</span>
                         </button>
                         <div class="d-flex align-items-center gap-3" id="headerAuthContainer"></div>
@@ -73,10 +76,12 @@
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-2">
                         <span class="gl-badge" id="recipeCategoryBadge">Категория</span>
-                        <span class="small text-secondary"><i class="bi bi-clock me-1 text-danger"
-                                aria-hidden="true"></i><span id="recipeTime">-- мин</span></span>
-                        <span class="small text-secondary"><i class="bi bi-speedometer2 me-1 text-danger"
-                                aria-hidden="true"></i><span id="recipeDifficultyBadge">Сложность</span></span>
+                        <span class="small text-secondary"><svg class="gl-icon me-1 text-danger" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-clock"></use>
+                            </svg><span id="recipeTime">-- мин</span></span>
+                        <span class="small text-secondary"><svg class="gl-icon me-1 text-danger" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-speedometer2"></use>
+                            </svg><span id="recipeDifficultyBadge">Сложность</span></span>
                     </div>
                     <h1 class="display-6 fw-bold mb-2" id="recipeTitle">Загрузка рецепта...</h1>
                     <p class="text-secondary small mb-3" id="recipeDescription"></p>
@@ -89,17 +94,23 @@
                             <span class="fw-semibold small" id="recipeAuthorName">Шеф-повар</span>
                         </a>
                         <button type="button" class="gl-toggle-btn" id="recipeAuthorSubBtn" aria-pressed="false">
-                            <i class="bi bi-person-plus" aria-hidden="true"></i><span>Подписаться</span>
+                            <svg class="gl-icon" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-person-plus"></use>
+                            </svg><span>Подписаться</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <button type="button" class="gl-toggle-btn" id="likeRecipeBtn" aria-pressed="false">
-                        <i class="bi bi-heart-fill" aria-hidden="true"></i><span id="likeCount">0</span>
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-heart-fill"></use>
+                        </svg><span id="likeCount">0</span>
                     </button>
                     <button type="button" class="gl-toggle-btn" id="saveRecipeBtn" aria-pressed="false">
-                        <i class="bi bi-bookmark-fill" aria-hidden="true"></i><span class="save-text">В закладки</span>
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-bookmark-fill"></use>
+                        </svg><span class="save-text">В закладки</span>
                     </button>
                 </div>
             </div>
@@ -108,15 +119,21 @@
             <div class="gl-author-bar d-flex flex-wrap justify-content-between align-items-center gap-2 d-none"
                 id="authorControlBar">
                 <div class="small fw-semibold text-dark">
-                    <i class="bi bi-check-circle-fill text-danger me-1" aria-hidden="true"></i>Вы автор этого рецепта
+                    <svg class="gl-icon text-danger me-1" aria-hidden="true">
+                        <use href="../img/sprite.svg#icon-check-circle-fill"></use>
+                    </svg>Вы автор этого рецепта
                 </div>
                 <div class="d-flex gap-2">
                     <a href="#" class="gl-btn gl-btn-outline gl-btn-sm bg-white" id="editRecipeLink">
-                        <i class="bi bi-pencil" aria-hidden="true"></i>Редактировать
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-pencil"></use>
+                        </svg>Редактировать
                     </a>
                     <button type="button" class="gl-btn gl-btn-danger-outline gl-btn-sm bg-white" data-bs-toggle="modal"
                         data-bs-target="#deleteRecipeModal">
-                        <i class="bi bi-trash" aria-hidden="true"></i>Удалить
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-trash"></use>
+                        </svg>Удалить
                     </button>
                 </div>
             </div>
@@ -133,8 +150,9 @@
 
                 <!-- Видеоинструкция -->
                 <div class="card shadow-sm border-0 bg-white p-3 rounded-4 mb-5 d-none" id="recipeVideoCol">
-                    <h2 class="h6 fw-bold mb-2"><i class="bi bi-play-circle me-1 text-danger"
-                            aria-hidden="true"></i>Видео процесса приготовления</h2>
+                    <h2 class="h6 fw-bold mb-2"><svg class="gl-icon text-danger me-1" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-play-circle"></use>
+                        </svg>Видео процесса приготовления</h2>
                     <div class="ratio ratio-16x9 rounded-3 overflow-hidden border">
                         <iframe id="recipeVideoIframe" title="Видеорецепт" allowfullscreen></iframe>
                     </div>
@@ -148,8 +166,9 @@
                 <!-- Секция отзывов -->
                 <hr class="my-5">
                 <section id="commentsSection">
-                    <h2 class="h5 fw-bold mb-3" id="commentsCountHeader"><i class="bi bi-chat-left-text me-2"
-                            aria-hidden="true"></i>Отзывы кулинаров</h2>
+                    <h2 class="h5 fw-bold mb-3" id="commentsCountHeader"><svg class="gl-icon me-2" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-chat-left-text"></use>
+                        </svg>Отзывы кулинаров</h2>
 
                     <form id="addCommentForm" class="mb-4">
                         <label for="commentInput" class="visually-hidden">Текст отзыва к рецепту</label>
@@ -194,8 +213,9 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header bg-danger text-white py-3">
-                    <h2 class="modal-title h5 fw-bold text-white"><i class="bi bi-exclamation-triangle-fill me-2"
-                            aria-hidden="true"></i>Удаление рецепта</h2>
+                    <h2 class="modal-title h5 fw-bold text-white"><svg class="gl-icon me-2" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-exclamation-triangle-fill"></use>
+                        </svg>Удаление рецепта</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Закрыть"></button>
                 </div>
@@ -217,8 +237,9 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header bg-danger text-white py-3">
-                    <h2 class="modal-title h5 fw-bold text-white"><i class="bi bi-trash-fill me-2"
-                            aria-hidden="true"></i>Удаление отзыва</h2>
+                    <h2 class="modal-title h5 fw-bold text-white"><svg class="gl-icon me-2" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-trash-fill"></use>
+                        </svg>Удаление отзыва</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                         aria-label="Закрыть"></button>
                 </div>

@@ -3,7 +3,7 @@
  */
 import { API } from "../core/api.js";
 import { Auth } from "../core/auth.js";
-import { escapeHtml, formatDateRu, showToast, DEFAULT_AVATAR } from "../core/utils.js";
+import { escapeHtml, formatDateRu, showToast, DEFAULT_AVATAR, renderIcon } from "../core/utils.js";
 
 export function initCommentsSection({
     targetField,
@@ -40,7 +40,7 @@ export function initCommentsSection({
         try {
             const comments = await API.get(`/comments?${targetField}=${targetId}`);
             if (headerEl) {
-                headerEl.innerHTML = `<i class="bi bi-chat-left-text me-2" aria-hidden="true"></i>${headerTitlePrefix} (${comments.length})`;
+                headerEl.innerHTML = `${renderIcon("icon-chat-left-text", "me-2")}${headerTitlePrefix} (${comments.length})`;
             }
 
             if (comments.length === 0) {
@@ -55,25 +55,25 @@ export function initCommentsSection({
                 const isOwner = currentUser && Number(currentUser.id) === Number(c.userId);
 
                 return `
-          <div class="card mb-3 border-0 bg-white shadow-sm rounded-3 comment-item" data-comment-id="${c.id}">
-            <div class="card-body py-3 px-3">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <a href="author.html?id=${c.userId}" class="d-flex align-items-center text-decoration-none text-dark">
-                  <img src="${authorAvatar}" class="rounded-circle me-2" style="width: 26px; height: 26px; object-fit: cover;" alt="">
-                  <span class="fw-bold small">${escapeHtml(authorName)}</span>
-                </a>
-                <div class="d-flex align-items-center gap-2">
-                  <span class="text-muted smaller">${formatDateRu(c.created_at)}</span>
-                  ${isOwner ? `
-                    <button type="button" class="btn btn-sm p-1 text-secondary btn-edit-comment" aria-label="Редактировать комментарий" title="Редактировать"><i class="bi bi-pencil" aria-hidden="true"></i></button>
-                    <button type="button" class="btn btn-sm p-1 text-danger btn-delete-comment" aria-label="Удалить комментарий" title="Удалить"><i class="bi bi-trash" aria-hidden="true"></i></button>
-                  ` : ""}
-                </div>
-              </div>
-              <p class="mb-0 small text-secondary comment-text">${escapeHtml(c.text)}</p>
-            </div>
-          </div>
-        `;
+                    <div class="card mb-3 border-0 bg-white shadow-sm rounded-3 comment-item" data-comment-id="${c.id}">
+                        <div class="card-body py-3 px-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <a href="author.html?id=${c.userId}" class="d-flex align-items-center text-decoration-none text-dark">
+                                    <img src="${authorAvatar}" class="rounded-circle me-2" style="width: 26px; height: 26px; object-fit: cover;" alt="">
+                                    <span class="fw-bold small">${escapeHtml(authorName)}</span>
+                                </a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-muted smaller">${formatDateRu(c.created_at)}</span>
+                                    ${isOwner ? `
+                                        <button type="button" class="btn btn-sm p-1 text-secondary btn-edit-comment" aria-label="Редактировать комментарий" title="Редактировать">${renderIcon("icon-pencil")}</button>
+                                        <button type="button" class="btn btn-sm p-1 text-danger btn-delete-comment" aria-label="Удалить комментарий" title="Удалить">${renderIcon("icon-trash")}</button>
+                                    ` : ""}
+                                </div>
+                            </div>
+                            <p class="mb-0 small text-secondary comment-text">${escapeHtml(c.text)}</p>
+                        </div>
+                    </div>
+                `;
             }).join("");
         } catch {
             listEl.innerHTML = `<p class="small text-danger">Не удалось загрузить комментарии.</p>`;

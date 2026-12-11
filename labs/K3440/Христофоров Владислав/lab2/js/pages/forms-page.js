@@ -3,7 +3,7 @@
  */
 import { API } from "../core/api.js";
 import { Auth } from "../core/auth.js";
-import { escapeHtml, normalizeVideoUrl, readImageFile, showToast } from "../core/utils.js";
+import { escapeHtml, normalizeVideoUrl, readImageFile, showToast, renderIcon } from "../core/utils.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     Auth.syncHeaderUI();
@@ -68,14 +68,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             <div class="col-2">
                 <label for="${rowUid}_unit" class="visually-hidden">Единица измерения</label>
                 <select id="${rowUid}_unit" class="form-select form-select-sm ing-unit" required>
-                <option value="г" ${item.unit === "г" ? "selected" : ""}>г</option>
-                <option value="мл" ${item.unit === "мл" ? "selected" : ""}>мл</option>
-                <option value="шт" ${item.unit === "шт" ? "selected" : ""}>шт</option>
-                <option value="ст. л." ${item.unit === "ст. л." ? "selected" : ""}>ст. л.</option>
-                <option value="ч. л." ${item.unit === "ч. л." ? "selected" : ""}>ч. л.</option>
+                    <option value="г" ${item.unit === "г" ? "selected" : ""}>г</option>
+                    <option value="мл" ${item.unit === "мл" ? "selected" : ""}>мл</option>
+                    <option value="шт" ${item.unit === "шт" ? "selected" : ""}>шт</option>
+                    <option value="ст. л." ${item.unit === "ст. л." ? "selected" : ""}>ст. л.</option>
+                    <option value="ч. л." ${item.unit === "ч. л." ? "selected" : ""}>ч. л.</option>
                 </select>
             </div>
-            <div class="col-1 text-center"><button type="button" class="btn btn-sm text-danger remove-row-btn" aria-label="Удалить ингредиент" title="Удалить"><i class="bi bi-trash" aria-hidden="true"></i></button></div>
+            <div class="col-1 text-center"><button type="button" class="btn btn-sm text-danger remove-row-btn" aria-label="Удалить ингредиент" title="Удалить">${renderIcon("icon-trash")}</button></div>
             `;
         ingrContainer.appendChild(row);
     }
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         card.innerHTML = `
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="fw-bold small step-index">Шаг ${idx}</span>
-                <button type="button" class="btn btn-sm text-danger remove-step-btn" aria-label="Удалить шаг" title="Удалить шаг"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-sm text-danger remove-step-btn" aria-label="Удалить шаг" title="Удалить шаг">${renderIcon("icon-trash")}</button>
             </div>
             <label for="${stepUid}_desc" class="visually-hidden">Описание шага приготовления</label>
             <textarea id="${stepUid}_desc" class="form-control form-control-sm mb-2 step-desc" rows="2" placeholder="Опишите процесс приготовления..." required>${escapeHtml(stepData.description)}</textarea>

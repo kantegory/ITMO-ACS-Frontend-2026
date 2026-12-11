@@ -594,3 +594,20 @@ body,
     outline: 3px solid #fad3b2;
     outline-offset: 2px;
 }
+
+/* --- 13. Векторные иконки (SVG-спрайт) --- */
+.gl-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.gl-icon-lg,
+.gl-icon.display-5,
+.gl-icon.display-6 {
+    width: 2.5rem;
+    height: 2.5rem;
+}

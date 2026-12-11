@@ -1,6 +1,8 @@
 /**
  * Модуль управления цветовой темой
  */
+import { getSpritePath } from "./utils.js";
+
 export const Theme = {
     STORAGE_KEY: "gustolab_theme",
 
@@ -58,7 +60,12 @@ export const Theme = {
         btn.setAttribute("title", isDark ? "Светлая тема" : "Тёмная тема");
 
         if (icon) {
-            icon.className = isDark ? "bi bi-sun-fill text-warning" : "bi bi-moon-stars-fill";
+            const iconId = isDark ? "icon-sun-fill" : "icon-moon-stars-fill";
+            icon.setAttribute("class", isDark ? "gl-icon text-warning" : "gl-icon");
+            const useEl = icon.querySelector("use");
+            if (useEl) {
+                useEl.setAttribute("href", `${getSpritePath()}#${iconId}`);
+            }
         }
         if (label) {
             label.textContent = isDark ? "Светлая тема" : "Тёмная тема";

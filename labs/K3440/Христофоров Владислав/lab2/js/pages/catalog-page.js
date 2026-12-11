@@ -5,7 +5,7 @@ import { API } from "../core/api.js";
 import { Auth } from "../core/auth.js";
 import { ExternalAPI } from "../services/external-api.js";
 import { renderPagination } from "../components/pagination.js";
-import { LABELS, escapeHtml, buildUsersMap, showToast, DEFAULT_AVATAR } from "../core/utils.js";
+import { LABELS, escapeHtml, buildUsersMap, showToast, DEFAULT_AVATAR, renderIcon } from "../core/utils.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     Auth.syncHeaderUI();
@@ -106,34 +106,34 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             featuredContainer.innerHTML = `
                 <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <span class="badge bg-danger px-3 py-2"><i class="bi bi-fire me-1" aria-hidden="true"></i>Популярный рецепт</span>
-                    <span class="gl-badge">${LABELS.category[recipe.category] || recipe.category}</span>
+                    <div class="col-lg-7">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <span class="badge bg-danger px-3 py-2">${renderIcon("icon-fire", "me-1")}Популярный рецепт</span>
+                            <span class="gl-badge">${LABELS.category[recipe.category] || recipe.category}</span>
+                        </div>
+                        <h1 class="display-6 fw-bold mb-3">${escapeHtml(recipe.title)}</h1>
+                        <p class="text-secondary mb-4">${escapeHtml(recipe.description)}</p>
+                        <div class="d-flex flex-wrap align-items-center gap-4 small text-secondary mb-4">
+                            <span>${renderIcon("icon-clock", "me-1 text-danger")}${recipe.cooking_time_minutes} минут</span>
+                            <span>${renderIcon("icon-speedometer2", "me-1 text-danger")}Сложность: ${LABELS.difficulty[recipe.difficulty] || recipe.difficulty}</span>
+                            <span>${renderIcon("icon-heart-fill", "me-1 text-danger")}${likesCount} отметок</span>
+                            ${author ? `
+                                <a href="pages/author.html?id=${author.id}" class="d-inline-flex align-items-center text-decoration-none text-dark fw-semibold">
+                                <img src="${author.avatar_url || DEFAULT_AVATAR}" class="rounded-circle me-1" style="width: 24px; height: 24px; object-fit: cover;" alt="">
+                                ${escapeHtml(author.name)}
+                                </a>
+                            ` : ""}
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="pages/recipe.html?id=${recipe.id}" class="gl-btn gl-btn-primary px-4">Смотреть рецепт</a>
+                            <button type="button" class="gl-btn gl-btn-outline btn-quick-view px-3" data-recipe-id="${recipe.id}">
+                                ${renderIcon("icon-card-text")}Быстрый просмотр
+                            </button>
+                        </div>
                     </div>
-                    <h1 class="display-6 fw-bold mb-3">${escapeHtml(recipe.title)}</h1>
-                    <p class="text-secondary mb-4">${escapeHtml(recipe.description)}</p>
-                    <div class="d-flex flex-wrap align-items-center gap-4 small text-secondary mb-4">
-                    <span><i class="bi bi-clock me-1 text-danger" aria-hidden="true"></i>${recipe.cooking_time_minutes} минут</span>
-                    <span><i class="bi bi-speedometer2 me-1 text-danger" aria-hidden="true"></i>Сложность: ${LABELS.difficulty[recipe.difficulty] || recipe.difficulty}</span>
-                    <span><i class="bi bi-heart-fill me-1 text-danger" aria-hidden="true"></i>${likesCount} отметок</span>
-                    ${author ? `
-                        <a href="pages/author.html?id=${author.id}" class="d-inline-flex align-items-center text-decoration-none text-dark fw-semibold">
-                        <img src="${author.avatar_url || DEFAULT_AVATAR}" class="rounded-circle me-1" style="width: 24px; height: 24px; object-fit: cover;" alt="">
-                        ${escapeHtml(author.name)}
-                        </a>
-                    ` : ""}
+                    <div class="col-lg-5">
+                        <img src="${recipe.image_url}" class="img-fluid rounded-4 shadow-sm w-100" alt="${escapeHtml(recipe.title)}" style="height: 290px; object-fit: cover;">
                     </div>
-                    <div class="d-flex flex-wrap gap-2">
-                    <a href="pages/recipe.html?id=${recipe.id}" class="gl-btn gl-btn-primary px-4">Смотреть рецепт</a>
-                    <button type="button" class="gl-btn gl-btn-outline btn-quick-view px-3" data-recipe-id="${recipe.id}">
-                        <i class="bi bi-card-text" aria-hidden="true"></i>Быстрый просмотр
-                    </button>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <img src="${recipe.image_url}" class="img-fluid rounded-4 shadow-sm w-100" alt="${escapeHtml(recipe.title)}" style="height: 290px; object-fit: cover;">
-                </div>
                 </div>
             `;
         } catch {
@@ -196,11 +196,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch {
             recipesGrid.innerHTML = `
                 <div class="col-12">
-                <div class="alert alert-light border text-center py-4">
-                    <p class="mb-2 text-danger fw-semibold">Не удалось загрузить каталог рецептов.</p>
-                    <p class="small text-secondary mb-3">Проверьте соединение с сервером и повторите попытку.</p>
-                    <button type="button" class="gl-btn gl-btn-outline gl-btn-sm" id="btnRetryCatalog">Повторить попытку</button>
-                </div>
+                    <div class="alert alert-light border text-center py-4">
+                        <p class="mb-2 text-danger fw-semibold">Не удалось загрузить каталог рецептов.</p>
+                        <p class="small text-secondary mb-3">Проверьте соединение с сервером и повторите попытку.</p>
+                        <button type="button" class="gl-btn gl-btn-outline gl-btn-sm" id="btnRetryCatalog">Повторить попытку</button>
+                    </div>
                 </div>
             `;
             document.getElementById("btnRetryCatalog")?.addEventListener("click", loadChefsRecipes);
@@ -223,35 +223,35 @@ document.addEventListener("DOMContentLoaded", async () => {
             const likesCount = recipeLikesCountMap.get(Number(recipe.id)) || 0;
             return `
                 <div class="col">
-                <article class="card h-100 gl-card">
-                    <img src="${recipe.image_url}" class="gl-card-img" alt="${escapeHtml(recipe.title)}">
-                    <div class="card-body d-flex flex-column p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="gl-badge">${LABELS.category[recipe.category] || recipe.category}</span>
-                        <span class="small text-secondary"><i class="bi bi-clock me-1" aria-hidden="true"></i>${recipe.cooking_time_minutes} мин</span>
-                    </div>
-                    <h2 class="card-title h6 fw-bold fs-6 mb-2">${escapeHtml(recipe.title)}</h2>
-                    <p class="card-text text-secondary small flex-grow-1 mb-3">${escapeHtml(recipe.description)}</p>
-                    ${author ? `
-                        <div class="mb-2">
-                        <a href="pages/author.html?id=${author.id}" class="d-inline-flex align-items-center text-decoration-none text-secondary smaller">
-                            <img src="${author.avatar_url || DEFAULT_AVATAR}" class="rounded-circle me-1" style="width: 20px; height: 20px; object-fit: cover;" alt="">
-                            <span>${escapeHtml(author.name)}</span>
-                        </a>
+                    <article class="card h-100 gl-card">
+                        <img src="${recipe.image_url}" class="gl-card-img" alt="${escapeHtml(recipe.title)}">
+                        <div class="card-body d-flex flex-column p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="gl-badge">${LABELS.category[recipe.category] || recipe.category}</span>
+                                <span class="small text-secondary">${renderIcon("icon-clock", "me-1")}${recipe.cooking_time_minutes} мин</span>
+                            </div>
+                            <h2 class="card-title h6 fw-bold fs-6 mb-2">${escapeHtml(recipe.title)}</h2>
+                            <p class="card-text text-secondary small flex-grow-1 mb-3">${escapeHtml(recipe.description)}</p>
+                            ${author ? `
+                                <div class="mb-2">
+                                    <a href="pages/author.html?id=${author.id}" class="d-inline-flex align-items-center text-decoration-none text-secondary smaller">
+                                        <img src="${author.avatar_url || DEFAULT_AVATAR}" class="rounded-circle me-1" style="width: 20px; height: 20px; object-fit: cover;" alt="">
+                                        <span>${escapeHtml(author.name)}</span>
+                                    </a>
+                                </div>
+                            ` : ""}
+                            <div class="d-flex justify-content-between align-items-center small text-secondary pt-2 border-top">
+                                <span>Сложность: <strong>${LABELS.difficulty[recipe.difficulty] || recipe.difficulty}</strong></span>
+                                <span>${renderIcon("icon-heart-fill", "text-danger me-1")}${likesCount}</span>
+                            </div>
                         </div>
-                    ` : ""}
-                    <div class="d-flex justify-content-between align-items-center small text-secondary pt-2 border-top">
-                        <span>Сложность: <strong>${LABELS.difficulty[recipe.difficulty] || recipe.difficulty}</strong></span>
-                        <span><i class="bi bi-heart-fill text-danger me-1" aria-hidden="true"></i>${likesCount}</span>
-                    </div>
-                    </div>
-                    <div class="card-footer bg-white border-0 pt-0 pb-3 d-flex gap-2">
-                    <a href="pages/recipe.html?id=${recipe.id}" class="gl-btn gl-btn-secondary gl-btn-sm w-100" aria-label="Открыть рецепт: ${escapeHtml(recipe.title)}">Открыть</a>
-                    <button type="button" class="gl-btn gl-btn-outline gl-btn-sm btn-quick-view px-3" data-recipe-id="${recipe.id}" aria-label="Быстрый просмотр: ${escapeHtml(recipe.title)}" title="Быстрый просмотр">
-                        <i class="bi bi-card-text" aria-hidden="true"></i>
-                    </button>
-                    </div>
-                </article>
+                        <div class="card-footer bg-white border-0 pt-0 pb-3 d-flex gap-2">
+                            <a href="pages/recipe.html?id=${recipe.id}" class="gl-btn gl-btn-secondary gl-btn-sm w-100" aria-label="Открыть рецепт: ${escapeHtml(recipe.title)}">Открыть</a>
+                            <button type="button" class="gl-btn gl-btn-outline gl-btn-sm btn-quick-view px-3" data-recipe-id="${recipe.id}" aria-label="Быстрый просмотр: ${escapeHtml(recipe.title)}" title="Быстрый просмотр">
+                                ${renderIcon("icon-card-text")}
+                            </button>
+                        </div>
+                    </article>
                 </div>
             `;
         }).join("");
@@ -269,29 +269,29 @@ document.addEventListener("DOMContentLoaded", async () => {
             const isSub = Boolean(subRecord);
             return `
                 <div class="col">
-                <div class="card h-100 border rounded-3 p-3 bg-light">
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                    <img src="${chef.avatar_url || DEFAULT_AVATAR}" class="rounded-circle flex-shrink-0" style="width: 46px; height: 46px; object-fit: cover;" alt="">
-                    <div class="overflow-hidden">
-                        <h3 class="h6 fw-bold mb-0 text-truncate">
-                        <a href="pages/author.html?id=${chef.id}" class="text-dark">${escapeHtml(chef.name)}</a>
-                        </h3>
-                        <span class="text-muted smaller d-block">@${escapeHtml(chef.username)}</span>
+                    <div class="card h-100 border rounded-3 p-3 bg-light">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <img src="${chef.avatar_url || DEFAULT_AVATAR}" class="rounded-circle flex-shrink-0" style="width: 46px; height: 46px; object-fit: cover;" alt="">
+                            <div class="overflow-hidden">
+                                <h3 class="h6 fw-bold mb-0 text-truncate">
+                                <a href="pages/author.html?id=${chef.id}" class="text-dark">${escapeHtml(chef.name)}</a>
+                                </h3>
+                                <span class="text-muted smaller d-block">@${escapeHtml(chef.username)}</span>
+                            </div>
+                        </div>
+                        <p class="smaller text-secondary mb-3 flex-grow-1">${escapeHtml(chef.specialty || "Кулинар сообщества GustoLab")}</p>
+                        <div class="d-flex gap-2">
+                            <a href="pages/author.html?id=${chef.id}" class="gl-btn gl-btn-outline gl-btn-sm flex-grow-1">Профиль</a>
+                            ${currentUser ? `
+                                <button type="button" class="gl-toggle-btn ${isSub ? "active-sub" : ""} btn-toggle-chef-sub"
+                                    data-chef-id="${chef.id}" data-sub-id="${subRecord ? subRecord.id : ""}" aria-pressed="${isSub}">
+                                    <span>${isSub ? "Вы подписаны" : "Подписаться"}</span>
+                                </button>
+                            ` : `
+                                <a href="pages/login.html" class="gl-btn gl-btn-primary gl-btn-sm">Подписаться</a>
+                            `}
+                        </div>
                     </div>
-                    </div>
-                    <p class="smaller text-secondary mb-3 flex-grow-1">${escapeHtml(chef.specialty || "Кулинар сообщества GustoLab")}</p>
-                    <div class="d-flex gap-2">
-                    <a href="pages/author.html?id=${chef.id}" class="gl-btn gl-btn-outline gl-btn-sm flex-grow-1">Профиль</a>
-                    ${currentUser ? `
-                        <button type="button" class="gl-toggle-btn ${isSub ? "active-sub" : ""} btn-toggle-chef-sub"
-                                data-chef-id="${chef.id}" data-sub-id="${subRecord ? subRecord.id : ""}" aria-pressed="${isSub}">
-                        <span>${isSub ? "Вы подписаны" : "Подписаться"}</span>
-                        </button>
-                    ` : `
-                        <a href="pages/login.html" class="gl-btn gl-btn-primary gl-btn-sm">Подписаться</a>
-                    `}
-                    </div>
-                </div>
                 </div>
             `;
         }).join("");
@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (followedChefsStrip) {
                 followedChefsStrip.innerHTML = `
                     <div class="d-flex flex-wrap justify-content-between align-items-center w-100 gap-2">
-                        <span class="small text-secondary"><i class="bi bi-info-circle me-1 text-danger" aria-hidden="true"></i>Войдите в аккаунт, чтобы подписаться на шефов и следить за их новыми рецептами.</span>
+                        <span class="small text-secondary">${renderIcon("icon-info-circle", "me-1 text-danger")}Войдите в аккаунт, чтобы подписаться на шефов и следить за их новыми рецептами.</span>
                         <a href="pages/login.html" class="gl-btn gl-btn-primary gl-btn-sm">Войти в аккаунт</a>
                     </div>
                     `;
@@ -378,7 +378,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             recipesGrid.innerHTML = `
                 <div class="col-12 text-center py-4">
-                <div class="spinner-border text-danger" role="status"></div>
+                    <div class="spinner-border text-danger" role="status"></div>
                 </div>
             `;
 
@@ -474,14 +474,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         recipesGrid.innerHTML = meals.map((meal) => `
             <div class="col">
                 <article class="card h-100 gl-card">
-                <img src="${meal.strMealThumb}" class="gl-card-img" alt="${escapeHtml(meal.strMeal)}">
-                <div class="card-body d-flex flex-column p-3">
-                    <span class="gl-badge align-self-start mb-2">${escapeHtml(catRu)}</span>
-                    <h2 class="card-title h6 fw-bold fs-6 mb-3 flex-grow-1">${escapeHtml(meal.strMeal)}</h2>
-                    <button type="button" class="gl-btn gl-btn-outline gl-btn-sm w-100 btn-world-view" data-meal-id="${meal.idMeal}">
-                    <i class="bi bi-journal-text me-1" aria-hidden="true"></i>Смотреть рецепт
-                    </button>
-                </div>
+                    <img src="${meal.strMealThumb}" class="gl-card-img" alt="${escapeHtml(meal.strMeal)}">
+                    <div class="card-body d-flex flex-column p-3">
+                        <span class="gl-badge align-self-start mb-2">${escapeHtml(catRu)}</span>
+                        <h2 class="card-title h6 fw-bold fs-6 mb-3 flex-grow-1">${escapeHtml(meal.strMeal)}</h2>
+                        <button type="button" class="gl-btn gl-btn-outline gl-btn-sm w-100 btn-world-view" data-meal-id="${meal.idMeal}">
+                            ${renderIcon("icon-journal-text", "me-1")}Смотреть рецепт
+                        </button>
+                    </div>
                 </article>
             </div>
             `).join("");
@@ -528,33 +528,33 @@ document.addEventListener("DOMContentLoaded", async () => {
             modalTitle.textContent = meal.title;
             modalBody.innerHTML = `
                 <div class="row g-4">
-                <div class="col-md-5">
-                    <img src="${meal.image_url}" class="img-fluid rounded-3 mb-3 shadow-sm w-100" alt="${escapeHtml(meal.title)}">
-                    <div class="d-flex gap-2 flex-wrap mb-3">
-                    <span class="badge bg-secondary">${escapeHtml(meal.area)}</span>
-                    <span class="badge bg-light text-dark border">${escapeHtml(meal.category)}</span>
+                    <div class="col-md-5">
+                        <img src="${meal.image_url}" class="img-fluid rounded-3 mb-3 shadow-sm w-100" alt="${escapeHtml(meal.title)}">
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <span class="badge bg-secondary">${escapeHtml(meal.area)}</span>
+                            <span class="badge bg-light text-dark border">${escapeHtml(meal.category)}</span>
+                        </div>
+                        ${meal.video_url ? `
+                            <a href="${meal.video_url}" target="_blank" rel="noopener noreferrer" class="gl-btn gl-btn-outline gl-btn-sm w-100">
+                                ${renderIcon("icon-play-circle", "text-danger")}Смотреть видеорецепт
+                            </a>
+                        ` : ""}
                     </div>
-                    ${meal.video_url ? `
-                    <a href="${meal.video_url}" target="_blank" rel="noopener noreferrer" class="gl-btn gl-btn-outline gl-btn-sm w-100">
-                        <i class="bi bi-play-circle text-danger" aria-hidden="true"></i>Смотреть видеорецепт
-                    </a>
-                    ` : ""}
-                </div>
-                <div class="col-md-7">
-                    <h3 class="h6 fw-bold mb-2 small text-uppercase text-secondary">Состав продуктов:</h3>
-                    <ul class="list-group list-group-flush small mb-3">
-                    ${meal.ingredients.map((ing) => `
-                        <li class="list-group-item d-flex justify-content-between px-0 py-1">
-                        <span>${escapeHtml(ing.name)}</span>
-                        <span class="text-secondary">${escapeHtml(ing.amount)}</span>
-                        </li>
-                    `).join("")}
-                    </ul>
-                    <h3 class="h6 fw-bold mb-2 small text-uppercase text-secondary">Инструкция приготовления:</h3>
-                    <ol class="small text-secondary ps-3 mb-0">
-                    ${meal.steps.map((step) => `<li class="mb-2">${escapeHtml(step)}</li>`).join("")}
-                    </ol>
-                </div>
+                    <div class="col-md-7">
+                        <h3 class="h6 fw-bold mb-2 small text-uppercase text-secondary">Состав продуктов:</h3>
+                        <ul class="list-group list-group-flush small mb-3">
+                            ${meal.ingredients.map((ing) => `
+                                <li class="list-group-item d-flex justify-content-between px-0 py-1">
+                                <span>${escapeHtml(ing.name)}</span>
+                                <span class="text-secondary">${escapeHtml(ing.amount)}</span>
+                                </li>
+                            `).join("")}
+                        </ul>
+                        <h3 class="h6 fw-bold mb-2 small text-uppercase text-secondary">Инструкция приготовления:</h3>
+                        <ol class="small text-secondary ps-3 mb-0">
+                            ${meal.steps.map((step) => `<li class="mb-2">${escapeHtml(step)}</li>`).join("")}
+                        </ol>
+                    </div>
                 </div>
             `;
         }

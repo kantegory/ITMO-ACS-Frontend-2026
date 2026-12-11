@@ -3,7 +3,7 @@
  */
 import { API } from "../core/api.js";
 import { Auth } from "../core/auth.js";
-import { escapeHtml, LABELS, formatDateRu, readImageFile, buildUsersMap, showToast, DEFAULT_AVATAR } from "../core/utils.js";
+import { escapeHtml, LABELS, formatDateRu, readImageFile, buildUsersMap, showToast, DEFAULT_AVATAR, renderIcon } from "../core/utils.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     Auth.syncHeaderUI();
@@ -17,8 +17,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             return `<img src="${imageUrl}" class="rounded-3 flex-shrink-0" style="width: 88px; height: 88px; object-fit: cover;" alt="${escapeHtml(title)}">`;
         }
         return `<div class="rounded-3 bg-light border d-flex align-items-center justify-content-center text-secondary flex-shrink-0" style="width: 88px; height: 88px;">
-                <i class="bi bi-journal-richtext fs-3 opacity-50" aria-hidden="true"></i>
-            </div>`;
+                    ${renderIcon("icon-journal-richtext", "fs-3 opacity-50")}
+                </div>`;
     }
 
     // Публичный профиль автора
@@ -180,17 +180,17 @@ document.addEventListener("DOMContentLoaded", async () => {
                     ? `<div class="col-12"><p class="text-secondary small">Вы ещё не опубликовали ни одного рецепта.</p></div>`
                     : myRecipes.map((r) => `
                         <div class="col">
-                        <div class="card h-100 shadow-sm border-0 rounded-4 d-flex flex-row p-3 align-items-center gap-3 bg-white">
-                            <img src="${r.image_url}" class="rounded-3 flex-shrink-0" style="width: 88px; height: 88px; object-fit: cover;" alt="${escapeHtml(r.title)}">
-                            <div class="flex-grow-1">
-                            <h2 class="h6 fw-bold mb-1">${escapeHtml(r.title)}</h2>
-                            <p class="text-secondary small mb-2">${r.cooking_time_minutes} мин &bull; ${LABELS.difficulty[r.difficulty] || r.difficulty}</p>
-                            <div class="d-flex gap-2">
-                                <a href="recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm">Просмотр</a>
-                                <a href="edit-recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm"><i class="bi bi-pencil" aria-hidden="true"></i>Изменить</a>
+                            <div class="card h-100 shadow-sm border-0 rounded-4 d-flex flex-row p-3 align-items-center gap-3 bg-white">
+                                <img src="${r.image_url}" class="rounded-3 flex-shrink-0" style="width: 88px; height: 88px; object-fit: cover;" alt="${escapeHtml(r.title)}">
+                                <div class="flex-grow-1">
+                                    <h2 class="h6 fw-bold mb-1">${escapeHtml(r.title)}</h2>
+                                    <p class="text-secondary small mb-2">${r.cooking_time_minutes} мин &bull; ${LABELS.difficulty[r.difficulty] || r.difficulty}</p>
+                                    <div class="d-flex gap-2">
+                                        <a href="recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm">Просмотр</a>
+                                        <a href="edit-recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm">${renderIcon("icon-pencil")}Изменить</a>
+                                    </div>
+                                </div>
                             </div>
-                            </div>
-                        </div>
                         </div>
                     `).join("");
             }
@@ -213,19 +213,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                             const author = usersMap.get(Number(r.userId));
                             return `
                                 <div class="col saved-bookmark-col" data-recipe-id="${r.id}">
-                                <div class="card h-100 shadow-sm border-0 rounded-4 d-flex flex-row p-3 align-items-center gap-3 bg-white">
-                                    <img src="${r.image_url}" class="rounded-3 flex-shrink-0" style="width: 88px; height: 88px; object-fit: cover;" alt="${escapeHtml(r.title)}">
-                                    <div class="flex-grow-1">
-                                    <h2 class="h6 fw-bold mb-1">${escapeHtml(r.title)}</h2>
-                                    <p class="text-secondary small mb-2">Автор: ${escapeHtml(author ? author.name : "Шеф GustoLab")}</p>
-                                    <div class="d-flex gap-2">
-                                        <a href="recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm">Открыть</a>
-                                        <button type="button" class="gl-btn gl-btn-danger-outline gl-btn-sm btn-remove-bookmark" data-recipe-id="${r.id}" aria-pressed="true">
-                                        <i class="bi bi-bookmark-x" aria-hidden="true"></i>Убрать
-                                        </button>
+                                    <div class="card h-100 shadow-sm border-0 rounded-4 d-flex flex-row p-3 align-items-center gap-3 bg-white">
+                                        <img src="${r.image_url}" class="rounded-3 flex-shrink-0" style="width: 88px; height: 88px; object-fit: cover;" alt="${escapeHtml(r.title)}">
+                                        <div class="flex-grow-1">
+                                            <h2 class="h6 fw-bold mb-1">${escapeHtml(r.title)}</h2>
+                                            <p class="text-secondary small mb-2">Автор: ${escapeHtml(author ? author.name : "Шеф GustoLab")}</p>
+                                            <div class="d-flex gap-2">
+                                                <a href="recipe.html?id=${r.id}" class="gl-btn gl-btn-outline gl-btn-sm">Открыть</a>
+                                                <button type="button" class="gl-btn gl-btn-danger-outline gl-btn-sm btn-remove-bookmark" data-recipe-id="${r.id}" aria-pressed="true">
+                                                    ${renderIcon("icon-bookmark-x")}Убрать
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
-                                    </div>
-                                </div>
                                 </div>
                             `;
                         }).join("");
@@ -261,15 +261,15 @@ document.addEventListener("DOMContentLoaded", async () => {
                         return `
                             <div class="col">
                                 <div class="card h-100 shadow-sm border-0 rounded-4 d-flex flex-row p-3 align-items-center gap-3 bg-white">
-                                ${renderBlogThumb(b.image_url, b.title)}
-                                <div class="flex-grow-1">
-                                    <h2 class="h6 fw-bold mb-1">${escapeHtml(b.title)}</h2>
-                                    <p class="text-secondary small mb-2">${formatDateRu(b.created_at)} &bull; ${likesCount} отметок</p>
-                                    <div class="d-flex gap-2">
-                                    <a href="blog-post.html?id=${b.id}" class="gl-btn gl-btn-outline gl-btn-sm">Читать</a>
-                                    <a href="edit-blog-post.html?id=${b.id}" class="gl-btn gl-btn-outline gl-btn-sm"><i class="bi bi-pencil" aria-hidden="true"></i>Изменить</a>
+                                    ${renderBlogThumb(b.image_url, b.title)}
+                                    <div class="flex-grow-1">
+                                        <h2 class="h6 fw-bold mb-1">${escapeHtml(b.title)}</h2>
+                                        <p class="text-secondary small mb-2">${formatDateRu(b.created_at)} &bull; ${likesCount} отметок</p>
+                                        <div class="d-flex gap-2">
+                                            <a href="blog-post.html?id=${b.id}" class="gl-btn gl-btn-outline gl-btn-sm">Читать</a>
+                                            <a href="edit-blog-post.html?id=${b.id}" class="gl-btn gl-btn-outline gl-btn-sm">${renderIcon("icon-pencil")}Изменить</a>
+                                        </div>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                             `;

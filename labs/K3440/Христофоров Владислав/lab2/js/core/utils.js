@@ -132,3 +132,14 @@ export function buildUsersMap(usersList) {
     (usersList || []).forEach((u) => map.set(Number(u.id), u));
     return map;
 }
+
+export function getSpritePath() {
+    const isInPages = window.location.pathname.includes("/pages/");
+    return isInPages ? "../img/sprite.svg" : "img/sprite.svg";
+}
+
+export function renderIcon(iconId, extraClasses = "") {
+    const spritePath = getSpritePath();
+    const cls = extraClasses ? `gl-icon ${extraClasses}` : "gl-icon";
+    return `<svg class="${cls}" aria-hidden="true"><use href="${spritePath}#${iconId}"></use></svg>`;
+}

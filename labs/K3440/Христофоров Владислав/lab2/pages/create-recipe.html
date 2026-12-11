@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/light.css" media="(prefers-color-scheme: light)" id="themeLightLink">
     <link rel="stylesheet" href="../css/dark.css" media="(prefers-color-scheme: dark)" id="themeDarkLink">
     <link rel="stylesheet" href="../css/style.css">
@@ -32,7 +31,9 @@
         <nav class="navbar navbar-expand-lg navbar-dark gl-navbar py-0" aria-label="Основная навигация">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                    <i class="bi bi-fire fs-4 me-2 text-warning" aria-hidden="true"></i>GustoLab
+                    <svg class="gl-icon fs-4 me-2 text-warning" aria-hidden="true">
+                        <use href="../img/sprite.svg#icon-fire"></use>
+                    </svg>GustoLab
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
                     aria-controls="navContent" aria-expanded="false" aria-label="Переключить навигацию">
@@ -46,7 +47,9 @@
                     <div class="d-flex align-items-center gap-3">
                         <button type="button" class="gl-theme-btn" id="themeToggleBtn"
                             aria-label="Переключить на тёмную тему" aria-pressed="false" title="Тёмная тема">
-                            <i class="bi bi-moon-stars-fill" id="themeToggleIcon" aria-hidden="true"></i>
+                            <svg class="gl-icon" id="themeToggleIcon" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-moon-stars-fill"></use>
+                            </svg>
                             <span class="d-lg-none small" id="themeToggleLabel">Тёмная тема</span>
                         </button>
                         <div class="d-flex align-items-center gap-3" id="headerAuthContainer"></div>
@@ -57,7 +60,9 @@
     </header>
 
     <main id="mainContent" tabindex="-1" class="container my-5" style="max-width: 860px;">
-        <a href="../index.html" class="gl-back-link"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Назад в
+        <a href="../index.html" class="gl-back-link"><svg class="gl-icon me-1" aria-hidden="true">
+                <use href="../img/sprite.svg#icon-arrow-left"></use>
+            </svg>Назад в
             каталог</a>
 
         <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
@@ -113,13 +118,17 @@
                 <div class="mb-4">
                     <label class="form-label small fw-semibold">Главная фотография блюда *</label>
                     <div class="gl-upload-zone" id="recipeDropZone">
-                        <i class="bi bi-cloud-arrow-up display-6 text-secondary d-block mb-1" aria-hidden="true"></i>
+                        <svg class="gl-icon display-6 text-secondary d-block mb-1" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-cloud-arrow-up"></use>
+                        </svg>
                         <span class="fw-semibold small d-block mb-1">Выберите изображение блюда с устройства</span>
                         <span class="text-muted smaller d-block mb-3">Поддерживаются JPG, PNG, WEBP</span>
                         <input type="file" id="coverFileInput" class="d-none" accept="image/*">
                         <button type="button" class="gl-btn gl-btn-outline gl-btn-sm"
                             onclick="document.getElementById('coverFileInput').click()">
-                            <i class="bi bi-folder2-open" aria-hidden="true"></i>Выбрать файл
+                            <svg class="gl-icon" aria-hidden="true">
+                                <use href="../img/sprite.svg#icon-folder2-open"></use>
+                            </svg>Выбрать файл
                         </button>
                     </div>
                     <div id="coverPreviewContainer" class="mt-3 d-none text-center">
@@ -129,7 +138,9 @@
                                 class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1 rounded-circle"
                                 id="removeCoverBtn" aria-label="Удалить фотографию блюда"
                                 style="width: 28px; height: 28px; padding: 0;">
-                                <i class="bi bi-x" aria-hidden="true"></i>
+                                <svg class="gl-icon" aria-hidden="true">
+                                    <use href="../img/sprite.svg#icon-x"></use>
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -150,7 +161,9 @@
                         <small class="text-secondary">Укажите продукты и точные единицы измерения</small>
                     </div>
                     <button type="button" class="gl-btn gl-btn-outline gl-btn-sm" id="addIngredientRowBtn">
-                        <i class="bi bi-plus-lg" aria-hidden="true"></i>Добавить продукт
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-plus-lg"></use>
+                        </svg>Добавить продукт
                     </button>
                 </div>
                 <div id="ingredientsContainer" class="mb-4">
@@ -177,7 +190,9 @@
                         </div>
                         <div class="col-1 text-center"><button type="button"
                                 class="btn btn-sm text-danger remove-row-btn" aria-label="Удалить ингредиент"
-                                title="Удалить"><i class="bi bi-trash" aria-hidden="true"></i></button></div>
+                                title="Удалить"><svg class="gl-icon" aria-hidden="true">
+                                    <use href="../img/sprite.svg#icon-trash"></use>
+                                </svg></button></div>
                     </div>
                 </div>
 
@@ -190,7 +205,9 @@
                             необходимости</small>
                     </div>
                     <button type="button" class="gl-btn gl-btn-outline gl-btn-sm" id="addStepRowBtn">
-                        <i class="bi bi-plus-lg" aria-hidden="true"></i>Добавить шаг
+                        <svg class="gl-icon" aria-hidden="true">
+                            <use href="../img/sprite.svg#icon-plus-lg"></use>
+                        </svg>Добавить шаг
                     </button>
                 </div>
                 <div id="stepsContainer" class="mb-4">
@@ -198,8 +215,9 @@
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="fw-bold small step-index">Шаг 1</span>
                             <button type="button" class="btn btn-sm text-danger remove-step-btn"
-                                aria-label="Удалить шаг" title="Удалить шаг"><i class="bi bi-trash"
-                                    aria-hidden="true"></i></button>
+                                aria-label="Удалить шаг" title="Удалить шаг"><svg class="gl-icon" aria-hidden="true">
+                                    <use href="../img/sprite.svg#icon-trash"></use>
+                                </svg></button>
                         </div>
                         <label for="initStepDesc" class="visually-hidden">Описание шага приготовления</label>
                         <textarea id="initStepDesc" class="form-control form-control-sm mb-2 step-desc" rows="2"
