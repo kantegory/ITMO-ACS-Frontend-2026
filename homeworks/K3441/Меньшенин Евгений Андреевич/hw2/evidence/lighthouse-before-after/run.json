@@ -1,0 +1,469 @@
+{
+  "startedAt": "2026-12-12T09:05:08.029Z",
+  "finishedAt": "2026-12-12T09:05:42.667Z",
+  "inputs": {
+    "capturedDate": "2026-12-12",
+    "before": {
+      "source": "artifacts/frontend/2026-11-08/student/labs/K3441/Меньшенин Евгений Андреевич/lab1",
+      "originCommit": "d28c3b4282786aef83173ad56e3c6e2e8dd7b97e",
+      "description": "Original lab1 recipe site before HW2 accessibility changes"
+    },
+    "after": {
+      "source": "frontend/homeworks/K3441/Меньшенин Евгений Андреевич/hw2",
+      "originCommit": "67b6724745097cb4386c7379b68af592c73c5d57",
+      "description": "Current completed HW2 site"
+    },
+    "request": "Create screenshots of Lighthouse before/after for HW2"
+  },
+  "commands": {
+    "server": "python3 -m http.server 18743 --bind 127.0.0.1 --directory /Users/mezhendosina/yeba/artifacts/frontend/2026-12-12/hw2-lighthouse-before-after",
+    "capture": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/frontend-lighthouse-20261212/browsers node /private/tmp/lh-capture.mjs",
+    "lighthouse": "lighthouse(url, {port, output: [json, html], onlyCategories: [accessibility], formFactor: desktop, emulatedUserAgent: desktop Chrome 151, screenEmulation: {mobile: false, width: 1440, height: 1000, deviceScaleFactor: 1, disabled: false}, throttlingMethod: provided})"
+  },
+  "versions": {
+    "lighthouse": "13.6.0",
+    "chromeLauncher": "1.2.3",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "chromiumExecutable": "/private/tmp/frontend-lighthouse-20261212/browsers/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+  },
+  "baselineResourceCheck": {
+    "checkedAt": "2026-12-12T09:05:08.029Z",
+    "method": "Live original CDN URLs, no replacements; Playwright networkidle, response and font/style checks before audits",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:18743/before/index.html",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:18743/before/assets/css/styles.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:18743/before/assets/js/app.js",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:18743/before/assets/img/hero-food.webp",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMw77I_FMl_GW8g.woff2",
+        "status": 200
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2",
+        "status": 200
+      }
+    ],
+    "failures": [],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "styles": {
+      "bodyFont": "Manrope, system-ui, -apple-system, sans-serif",
+      "headingFont": "Lora, Georgia, serif",
+      "bootstrapDisplay": "flex",
+      "iconFont": "bootstrap-icons",
+      "iconContent": "\"\"",
+      "loadedFaces": [
+        {
+          "family": "Lora",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Lora",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Manrope",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "bootstrap-icons",
+          "weight": "normal",
+          "status": "loaded"
+        }
+      ],
+      "fontChecks": {
+        "manrope": true,
+        "lora": true,
+        "icons": true
+      }
+    }
+  },
+  "results": {
+    "before": {
+      "network": [
+        {
+          "url": "http://127.0.0.1:18743/before/index.html",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/before/assets/css/styles.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/before/assets/js/app.js",
+          "status": 200
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+          "status": 200
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+          "status": 200
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+          "status": 200
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/before/assets/img/hero-food.webp",
+          "status": 200
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2",
+          "status": 200
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMw77I_FMl_GW8g.woff2",
+          "status": 200
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2",
+          "status": 200
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2",
+          "status": 200
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/favicon.ico",
+          "status": 404
+        }
+      ],
+      "url": "http://127.0.0.1:18743/before/index.html",
+      "runStartedAt": "2026-12-12T09:05:10.959Z",
+      "runFinishedAt": "2026-12-12T09:05:26.742Z",
+      "fetchTime": "2026-12-12T09:05:13.286Z",
+      "score": 0.95,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 5250,
+        "pauseAfterLoadMs": 5250,
+        "networkQuietThresholdMs": 5250,
+        "cpuQuietThresholdMs": 5250,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "provided",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "accessibility"
+        ],
+        "skipAudits": null
+      },
+      "userAgent": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2501.5,
+        "credits": {
+          "axe-core": "4.14.0"
+        }
+      },
+      "runWarnings": []
+    },
+    "after": {
+      "network": [
+        {
+          "url": "http://127.0.0.1:18743/after/index.html",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/vendor/bootstrap.min.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/vendor/bootstrap-icons.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/css/styles.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/js/app.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/vendor/bootstrap.bundle.min.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/img/hero-food.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:18743/after/assets/vendor/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6",
+          "status": 200
+        }
+      ],
+      "url": "http://127.0.0.1:18743/after/index.html",
+      "runStartedAt": "2026-12-12T09:05:26.742Z",
+      "runFinishedAt": "2026-12-12T09:05:41.456Z",
+      "fetchTime": "2026-12-12T09:05:28.481Z",
+      "score": 1,
+      "settings": {
+        "output": [
+          "json",
+          "html"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 5250,
+        "pauseAfterLoadMs": 5250,
+        "networkQuietThresholdMs": 5250,
+        "cpuQuietThresholdMs": 5250,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "provided",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "node",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "accessibility"
+        ],
+        "skipAudits": null
+      },
+      "userAgent": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2544.5,
+        "credits": {
+          "axe-core": "4.14.0"
+        }
+      },
+      "runWarnings": []
+    }
+  },
+  "preserved": {
+    "algorithm": "sha256",
+    "oldEvidence": {
+      "evidence/axe.json": "74a813e7a61f459f7d4a46e332009d3cf86d560b55297d49f1b78e5f8cfaf12d",
+      "evidence/baseline-red.json": "e3727ba3bdd5debc7b62c53bb7da635c872bcfb90e1fde9c25fb9bf67563ca49",
+      "evidence/comment-favorite-light.png": "af25221d355200f6eaba9e084b6a2ae569377740ae02ebc18d4b80a187baed77",
+      "evidence/community-desktop.png": "eee72e84187384d3e3eea430ea3136a5ae632920a4a6172f8615e86afe149e9a",
+      "evidence/empty-search-light.png": "8a46b8151b2a0f93b0c246826846ed5c60b9b469d6c8a3f77b9e078842bb3989",
+      "evidence/firefox-community.png": "38887537b4c119456bab3d08c21ad8af9f30259e772f141139e92b93a3aebaa3",
+      "evidence/firefox-devtools-community.json": "b0cf340154f89312808df1d58b6068db43ef095dbf5bb27dcf7b408cf57e540d",
+      "evidence/firefox-devtools-index.json": "ed29c9606cd86794b2f2923e21091336620ebf4ccb2fa850fbd7bd0ec3cc16b7",
+      "evidence/firefox-devtools-login.json": "8faa6fba9dd3756d2f9bbb02ca2fcec5df016f4a8a32e82fcc40f553b9d9ff16",
+      "evidence/firefox-devtools-profile.json": "32c57fa618f9824296ab72d29acba677da3ccd440161b94dfae3032fda8c0cd2",
+      "evidence/firefox-devtools-recipe.json": "4dd4a608db44e544561347b05b07d980cfba4950e9da99a39381b0e61b82b168",
+      "evidence/firefox-devtools-register.json": "1ecd805b8b74ef8a93437a82ba038f3ddb3758246515dc0c156517bc93de7182",
+      "evidence/firefox-devtools-search.json": "da8b2f6a60b2bd1f91eaba655eb526a0dda96c991caa6bb56c0f4bb58fadb1c0",
+      "evidence/firefox-devtools-summary.json": "74f735a02c4e561a6d79ae1bbdbd1276443185fabf74214da1a440048f148903",
+      "evidence/firefox-index.png": "8087c6c5701e2d80f649e150da4d1d560b572dae7c62aefcfce46b69dc61214c",
+      "evidence/firefox-login.png": "4d5623ca05cc85dac098e170310f9d4443fc61ad88da43e3931be5d655f30635",
+      "evidence/firefox-profile.png": "9123edf57a994c8788aa9f8d17bd7d31b00c2de189fb3397f0b23c6dabdb5436",
+      "evidence/firefox-recipe.png": "d17c74b534f79d21076e531ae5967b824c6cb208dd82b7d90069864eb46011de",
+      "evidence/firefox-register.png": "8f4c689ae63935b0bc0b523cb87c76d697ac13dbb39798165c6e5e0655e78498",
+      "evidence/firefox-search.png": "5cbcf1ebe18fd80dcd03f9fb4f8762a52286a4f719c261eff55d0668c8752d8b",
+      "evidence/index-desktop.png": "4a240e2c065eef96906c454110b63bfd31bf8b29a79612338923325a1791127b",
+      "evidence/integration-chromium.json": "014aa17b8585222fb78c2084f47b32a67418aeddecafb2364c78797eceee36df",
+      "evidence/integration-firefox.json": "04f0bf9fb07728fe95018d5d8c87dad4e926eeeb6b23fff824e764084874054e",
+      "evidence/invalid-login-light.png": "ddabef132ccd80bbae26bf3e14840a8402ea31852999ae5cdd1b1b74facc6628",
+      "evidence/invalid-register-light.png": "692cb0241ab2591c26821122bcc2ca74ebbbc9226a1f2b72061d9b5e2456650c",
+      "evidence/keyboard-outline-light.png": "dc9d9a6a72f62a27075feb2f96c8a13c60368c7f880b7e9484def4ec48cdc3b3",
+      "evidence/lighthouse-community.json": "f88e224ba33c7e7dbced1d3bedb339636724014263dc167d4eb46e10d4dcdd01",
+      "evidence/lighthouse-index.html": "ab53dd0ccb8aa7391fc84f6a3d27ae19cf4401c15d94dd9756e5e90b65350225",
+      "evidence/lighthouse-index.json": "bcf8f72947075aa06304e48d91d1c994683dbef13eddb8976ae8f0330f30779c",
+      "evidence/lighthouse-login.json": "cfcda295a3bc412541768e90d7a1005503090a6b736a177f21b2a7d26950b71a",
+      "evidence/lighthouse-profile.json": "a667f9341d62191bbecd657eea442df3d034a8845277cb3688d9f16452c77f57",
+      "evidence/lighthouse-recipe.json": "1544a409a50d9e2e3e770982cad3096e3b848d7bb6544c77cc9a7c3209c0dbed",
+      "evidence/lighthouse-register.json": "372b9e2952f63bc0908748d91c107485b1cfd7a23f168ee36a50a0fdbb2f50f1",
+      "evidence/lighthouse-report.png": "5e33b2b98a46827227740141e20d227c512d6ed8a61f4694651b7cff9d160898",
+      "evidence/lighthouse-search.json": "9a888d6ca037a9c9cf99beee58337467b1aa97c941d6a51d3279c0cfab047015",
+      "evidence/lighthouse-summary.json": "4a4ef49ff13e63a8a7b75845fe57e6a43dd184084e71b1664ffc07e6fabe63ee",
+      "evidence/login-desktop.png": "2030993b2ed0f3ec5f54c8ec964df6aaba7d915f259c83a6a2702f413bbbe33a",
+      "evidence/mobile.png": "93d7da9e69fc9e9df6c80454b5151ec8d008461fee70d4b0b6c6ea0fd8a3c215",
+      "evidence/profile-desktop.png": "10f2c9280278674f7adb70131e3187222fbaa6b3f5ac8ef807b28026c0d14cc8",
+      "evidence/profile-dialog-light.png": "c0c233c3b99908118f937ed34392b51460fa5fcf36af79594528640141d3d5bc",
+      "evidence/recipe-desktop.png": "41c3a005c9a8d762b6cf99322af14a6478555bfceaeb753213d1e3792f6a56c6",
+      "evidence/register-desktop.png": "6c870f966d703bc30da7127154074bfc8d555f81cc726237f6255304d26d18b2",
+      "evidence/search-desktop.png": "a6e576ee90266607c425d63ffb3202939f9e4f712e7609d8699393f90838cda1",
+      "evidence/share-dialog-light.png": "7c1df2a6c0bdd590e12d25bbf3a918a057a1c33d94c91ce42cc0bdd0e999b94f",
+      "evidence/social-pressed-light.png": "6df18e3fd67eacaa9690eb0c0765d3d06d52df6c8dc6ff901e0c744c4599ac4d",
+      "evidence/states-axe.json": "552aad4d12eec78fb5607811408f5065bed8da2da74443ac55526e7784ec19a9"
+    },
+    "site": {
+      ".gitignore": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
+      "README.md": "587c7b04f72b96dae928f1a4442d75722f5ed9067e25a1402fd6e7652387d12c",
+      "assets/css/styles.css": "35fd3b82d4f49780e221919705e9508c763ce22e553203cdc34be019e916cf15",
+      "assets/img/hero-food.webp": "7afacd71883b66ba2680bf14dfd05631ee064ed9970fbe5604e859691ce04220",
+      "assets/js/app.js": "ced32e1ac5fe43bf9ec567e5b6720f9790f94c07df0163a3ee59724b079ac1ff",
+      "assets/vendor/BOOTSTRAP-ICONS-LICENSE.txt": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969",
+      "assets/vendor/BOOTSTRAP-LICENSE.txt": "8c14611ae41ac6fd543c13349f22188eb12c69b3e59105c5eca3925a8e4eca3e",
+      "assets/vendor/README.md": "ebfeba4169bf87cc3f639739afb769ad9b0df63818771e2c171ca6ed80b44916",
+      "assets/vendor/bootstrap-icons.css": "f643d6fe7e679f9de3e16311600c5ef5cd6b098f7a3a8828fcc29255d2b33e62",
+      "assets/vendor/bootstrap.bundle.min.js": "0833b2e9c3a26c258476c46266e6877fc75218625162e0460be9a3a098a61c6c",
+      "assets/vendor/bootstrap.min.css": "3c8f27e6009ccfd710a905e6dcf12d0ee3c6f2ac7da05b0572d3e0d12e736fc8",
+      "assets/vendor/fonts/bootstrap-icons.woff2": "476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e",
+      "community.html": "06572a7382d8e2939c99e0b657a28d651dbd8592ceb19de7c1b6d50ed301387e",
+      "index.html": "de3052f8fa089fa50706568062b3df846f6079bf5279789fcdf5c993d0636c8d",
+      "login.html": "49b63564cc909d9ab2cad5531e64a4d54ae0e585f455f245cda25765740c8542",
+      "package-lock.json": "1718d6a86f15acb83eccd9015ca0d7d5bb21b7a498c68b7593402571872b830f",
+      "package.json": "d1648f71ab4d87ece3626d0db124431a01cf6f26b6d8848d7220030f79909965",
+      "profile.html": "da762bbbfb65bbc83a54c54acb7e69078dabd5903a11e2a33673d049510de36a",
+      "recipe.html": "63605b3f3b06ddce9d517cefc1e52fddec86c5c416f2e8bc44d86cd2b810e134",
+      "register.html": "42373c9cb0b6e6efd063d471182aa852a0a78a91ae485306174a659b7cdad2e2",
+      "search.html": "1af56a82c52f51c5ae7c7fa844e4be966831961e5a434cc18f7dee94cc8180d7",
+      "tests/audit.cjs": "d3a0d3c96e2dd0757ab1469096fad752b496c741813aee620740e66b15a9c6bd",
+      "tests/firefox-devtools.cjs": "421835a4d3e1d7a6ae10c20e59c82b5ae480adbd2dca06407054aefac6397bca",
+      "tests/integration.cjs": "3d83bfb8e9f080506911557e768a2f730968bd0d85b0d22b3c70c937c45b29bc",
+      "tests/lighthouse.cjs": "eec0b281378d21b711322440be54668cb1b37cefea3e7208f745a2e4546061ba",
+      "tests/states.cjs": "fb5f4549958b21b5ec9c67d9ba467f440df3d03f4db6a2376ec7373ddd723cb6"
+    },
+    "verifiedUnchanged": true
+  }
+}

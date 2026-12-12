@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск рецептов — Ложка</title>
+<script src="assets/js/theme.js"></script>
+
+
+
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+
+    <link href="assets/css/styles.css" rel="stylesheet">
+  </head>
+
+  <body><a href="#main-content" class="skip-link">Перейти к содержимому</a>
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Главная навигация">
+      <div class="container py-2">
+        <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true">Л</span>Ложка</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">
+          <svg class="icon icon-menu " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#menu"></use></svg>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li><a class="nav-link active" href="search.html" aria-current="page">Рецепты</a></li>
+            <li><a class="nav-link" href="community.html">Сообщество</a></li>
+            <li><a class="nav-link" href="profile.html">Моя кухня</a></li>
+          </ul>
+          <a class="btn btn-primary" href="profile.html"><svg class="icon icon-person-circle me-1" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#person-circle"></use></svg> Профиль</a>
+        </div>
+      </div>
+    <div class="theme-control"><label for="color-theme">Цветовая тема</label><span class="select-wrap"><select id="color-theme" class="form-select form-select-sm" aria-label="Цветовая тема"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select><svg class="icon icon-chevron-down select-chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></span></div></nav>
+    <header class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Каталог</span>
+        <h1 class="section-title mt-2">Найдите свой рецепт</h1>
+        <p class="lead mb-0">По названию, ингредиентам, сложности и времени.</p>
+      </div>
+    </header>
+    <main class="section-pad" id="main-content" tabindex="-1">
+      <div class="container">
+        <div class="row g-4">
+          <aside class="col-lg-3">
+            <div class="paper-card filter-panel">
+              <h2 class="h4 mb-4">Фильтры</h2>
+              <div class="mb-3">
+                <label class="form-label" for="type">Тип блюда</label><span class="select-wrap"><select class="form-select" id="type" name="type" data-filter>
+                  <option value="">Все блюда</option>
+                  <option value="breakfast">Завтраки</option>
+                  <option value="main">Основные</option>
+                  <option value="dessert">Десерты</option>
+                </select><svg class="icon icon-chevron-down select-chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="difficulty">Сложность</label><span class="select-wrap"><select class="form-select" id="difficulty" name="difficulty" data-filter>
+                  <option value="">Любая</option>
+                  <option value="easy">Легко</option>
+                  <option value="medium">Средне</option>
+                </select><svg class="icon icon-chevron-down select-chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></span>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="time">Время</label><span class="select-wrap"><select class="form-select" id="time" name="time" data-filter>
+                  <option value="">Любое</option>
+                  <option value="20">До 20 минут</option>
+                  <option value="40">До 40 минут</option>
+                  <option value="60">До часа</option>
+                </select><svg class="icon icon-chevron-down select-chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron-down"></use></svg></span>
+              </div>
+              <button class="btn btn-outline-primary w-100" data-reset type="button">
+                Сбросить
+              </button>
+            </div>
+          </aside>
+          <section class="col-lg-9" aria-label="Результаты поиска рецептов"><h2 class="visually-hidden">Найденные рецепты</h2>
+            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+              <div class="search-shell d-flex flex-grow-1">
+                <svg class="icon icon-search ms-2 align-self-center" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#search"></use></svg><label class="visually-hidden" for="catalog-search">Поиск</label><input id="catalog-search" class="form-control" data-search placeholder="Например, паста или томаты">
+              </div>
+              <strong data-result-count role="status" aria-live="polite" aria-atomic="true">6 рецептов</strong>
+            </div>
+            <div class="row g-4" data-catalog>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="паста с томатами и базиликом" data-ingredients="паста томаты базилик сыр" data-type="main" data-difficulty="easy" data-time="25">
+                  <div class="recipe-visual visual-1">
+                    <span class="food-emoji" aria-hidden="true">🍝</span><span class="time-pill">25 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Легко</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 4,9</span>
+                    </div>
+                    <h2 class="h4 mt-3">Паста с томатами</h2>
+                    <p class="text-muted">
+                      Итальянская классика на каждый день.
+                    </p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Паста с томатами">Открыть</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="зелёный боул с авокадо" data-ingredients="авокадо киноа огурец зелень" data-type="main" data-difficulty="easy" data-time="15">
+                  <div class="recipe-visual visual-2">
+                    <span class="food-emoji" aria-hidden="true">🥗</span><span class="time-pill">15 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Легко</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 4,8</span>
+                    </div>
+                    <h2 class="h4 mt-3">Зелёный боул</h2>
+                    <p class="text-muted">Свежий и насыщенный полезный обед.</p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Зелёный боул">Открыть</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="панкейки с ягодами" data-ingredients="мука молоко яйца ягоды" data-type="breakfast" data-difficulty="easy" data-time="20">
+                  <div class="recipe-visual visual-3">
+                    <span class="food-emoji" aria-hidden="true">🥞</span><span class="time-pill">20 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Легко</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 5,0</span>
+                    </div>
+                    <h2 class="h4 mt-3">Панкейки с ягодами</h2>
+                    <p class="text-muted">
+                      Воздушный завтрак для выходного дня.
+                    </p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Панкейки с ягодами">Открыть</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="грибной крем суп" data-ingredients="грибы сливки лук картофель" data-type="main" data-difficulty="medium" data-time="40">
+                  <div class="recipe-visual visual-4">
+                    <span class="food-emoji" aria-hidden="true">🥣</span><span class="time-pill">40 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Средне</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 4,7</span>
+                    </div>
+                    <h2 class="h4 mt-3">Грибной крем-суп</h2>
+                    <p class="text-muted">Нежная текстура и аромат тимьяна.</p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Грибной крем-суп">Открыть</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="шакшука с зеленью" data-ingredients="яйца томаты перец зелень" data-type="breakfast" data-difficulty="medium" data-time="35">
+                  <div class="recipe-visual visual-5">
+                    <span class="food-emoji" aria-hidden="true">🍳</span><span class="time-pill">35 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Средне</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 4,9</span>
+                    </div>
+                    <h2 class="h4 mt-3">Шакшука с зеленью</h2>
+                    <p class="text-muted">
+                      Пряный завтрак для большой компании.
+                    </p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Шакшука с зеленью">Открыть</a>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-6 recipe-col">
+                <article class="paper-card hoverable" data-recipe-card data-title="ягодный чизкейк" data-ingredients="сыр печенье сливки ягоды" data-type="dessert" data-difficulty="medium" data-time="60">
+                  <div class="recipe-visual visual-6">
+                    <span class="food-emoji" aria-hidden="true">🍰</span><span class="time-pill">60 мин</span>
+                  </div>
+                  <div class="p-4">
+                    <div class="d-flex justify-content-between">
+                      <span class="tag-pill">Средне</span><span class="rating"><svg class="icon icon-star-fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star-fill"></use></svg> 4,8</span>
+                    </div>
+                    <h2 class="h4 mt-3">Ягодный чизкейк</h2>
+                    <p class="text-muted">Нежный десерт без лишней сладости.</p>
+                    <a href="recipe.html" class="btn btn-dark" aria-label="Открыть рецепт: Ягодный чизкейк">Открыть</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div class="empty-state">
+              <div class="display-5">🥄</div>
+              <h3>Ничего не нашли</h3>
+              <p class="text-muted">Попробуйте изменить фильтры или запрос.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="py-4">
+      <div class="container d-flex justify-content-between">
+        <span>© 2026 Ложка</span><a href="index.html">На главную</a>
+      </div>
+    </footer>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="liveToast" class="toast">
+        <div class="toast-body"></div>
+      </div>
+    </div>
+    <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  <div id="announcements" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div></body>
+</html>

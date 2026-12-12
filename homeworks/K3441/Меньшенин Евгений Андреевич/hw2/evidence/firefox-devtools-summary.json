@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-08T13:25:16.944Z",
+  "browser": "153.0",
+  "method": "Firefox DevTools AccessibilityActor / AccessibleWalkerActor over RDP, not a manual UI inspection",
+  "results": [
+    {
+      "page": "index",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 141
+    },
+    {
+      "page": "search",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 157
+    },
+    {
+      "page": "login",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 40
+    },
+    {
+      "page": "register",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 46
+    },
+    {
+      "page": "recipe",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 161
+    },
+    {
+      "page": "profile",
+      "completed": true,
+      "issueAncestries": 1,
+      "audited": 71
+    },
+    {
+      "page": "community",
+      "completed": true,
+      "issueAncestries": 0,
+      "audited": 108
+    }
+  ]
+}

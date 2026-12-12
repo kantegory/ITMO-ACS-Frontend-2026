@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-08T13:15:09.072Z",
+  "browser": "chromium",
+  "checks": [
+    {
+      "name": "Favorite exposes state and announces both transitions",
+      "passed": true
+    },
+    {
+      "name": "Skip link reaches main with keyboard",
+      "passed": true
+    },
+    {
+      "name": "Filtering announces empty state and reset restores six recipes",
+      "passed": true
+    },
+    {
+      "name": "Invalid form focuses email and describes error; valid submission clears state",
+      "passed": true
+    },
+    {
+      "name": "Comment submission preserves literal user text and announces addition",
+      "passed": true
+    },
+    {
+      "name": "Follow keeps author context and visible label; like count name stays current",
+      "passed": false,
+      "error": "The input did not match the regular expression /249/. Input:\n\n'Нравится публикация, 248 отметок'\n"
+    },
+    {
+      "name": "Tabs work with keyboard and modal returns focus",
+      "passed": true
+    },
+    {
+      "name": "System theme, explicit preference across pages, reset and changing OS preference",
+      "passed": true
+    },
+    {
+      "name": "Shared SVG icons have rendered geometry",
+      "passed": false,
+      "error": "Expected shared sprite icons in the page"
+    }
+  ]
+}
