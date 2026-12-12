@@ -23,15 +23,15 @@
 
 Сравнивались исходная ЛР2 (`8da3538`) и версия с ДЗ 2 (`0565107`). Для обеих версий использовались Lighthouse 13.8.0, Google Chrome, режим Desktop (1280 × 900), светлая тема и категория Accessibility. Кабинет в обеих версиях проверялся с тестовым аккаунтом.
 
-На всех пяти страницах Lighthouse показал **100/100 до и 100/100 после**. Изменения в переводе фокуса и поведении диалога зафиксированы отдельной проверкой ниже. Время замеров указано по Москве.
+На всех пяти страницах Lighthouse показал **100/100 до и 100/100 после**. Изменения в переводе фокуса и поведении диалога зафиксированы отдельной проверкой ниже.
 
 | Страница | До ДЗ 2 | После ДЗ 2 |
 | --- | --- | --- |
-| Каталог | 12:53:00<br>[![Каталог, Lighthouse до ДЗ 2, 100 из 100](screenshots/catalog-before.png)](screenshots/catalog-before.png) | 12:53:18<br>[![Каталог, Lighthouse после ДЗ 2, 100 из 100](screenshots/catalog-after.png)](screenshots/catalog-after.png) |
-| Страница ресторана | 12:53:04<br>[![Страница ресторана, Lighthouse до ДЗ 2, 100 из 100](screenshots/restaurant-before.png)](screenshots/restaurant-before.png) | 12:53:21<br>[![Страница ресторана, Lighthouse после ДЗ 2, 100 из 100](screenshots/restaurant-after.png)](screenshots/restaurant-after.png) |
-| Вход | 12:53:08<br>[![Вход, Lighthouse до ДЗ 2, 100 из 100](screenshots/login-before.png)](screenshots/login-before.png) | 12:53:25<br>[![Вход, Lighthouse после ДЗ 2, 100 из 100](screenshots/login-after.png)](screenshots/login-after.png) |
-| Регистрация | 12:53:10<br>[![Регистрация, Lighthouse до ДЗ 2, 100 из 100](screenshots/register-before.png)](screenshots/register-before.png) | 12:53:28<br>[![Регистрация, Lighthouse после ДЗ 2, 100 из 100](screenshots/register-after.png)](screenshots/register-after.png) |
-| Личный кабинет | 12:53:14<br>[![Личный кабинет, Lighthouse до ДЗ 2, 100 из 100](screenshots/account-before.png)](screenshots/account-before.png) | 12:53:32<br>[![Личный кабинет, Lighthouse после ДЗ 2, 100 из 100](screenshots/account-after.png)](screenshots/account-after.png) |
+| Каталог | [![Каталог, Lighthouse до ДЗ 2, 100 из 100](screenshots/catalog-before.png)](screenshots/catalog-before.png) | [![Каталог, Lighthouse после ДЗ 2, 100 из 100](screenshots/catalog-after.png)](screenshots/catalog-after.png) |
+| Страница ресторана | [![Страница ресторана, Lighthouse до ДЗ 2, 100 из 100](screenshots/restaurant-before.png)](screenshots/restaurant-before.png) | [![Страница ресторана, Lighthouse после ДЗ 2, 100 из 100](screenshots/restaurant-after.png)](screenshots/restaurant-after.png) |
+| Вход | [![Вход, Lighthouse до ДЗ 2, 100 из 100](screenshots/login-before.png)](screenshots/login-before.png) | [![Вход, Lighthouse после ДЗ 2, 100 из 100](screenshots/login-after.png)](screenshots/login-after.png) |
+| Регистрация | [![Регистрация, Lighthouse до ДЗ 2, 100 из 100](screenshots/register-before.png)](screenshots/register-before.png) | [![Регистрация, Lighthouse после ДЗ 2, 100 из 100](screenshots/register-after.png)](screenshots/register-after.png) |
+| Личный кабинет | [![Личный кабинет, Lighthouse до ДЗ 2, 100 из 100](screenshots/account-before.png)](screenshots/account-before.png) | [![Личный кабинет, Lighthouse после ДЗ 2, 100 из 100](screenshots/account-after.png)](screenshots/account-after.png) |
 
 ## Проверка поведения до и после
 
