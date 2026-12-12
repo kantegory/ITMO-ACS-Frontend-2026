@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск услуг — Sangel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand container flex-wrap" aria-label="Основное меню">
+            <a class="navbar-brand" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-wrap">
+                <a class="nav-link active" aria-current="page" href="index.html">Услуги</a>
+                <a class="nav-link" href="profile.html">Личный кабинет</a>
+                <a class="nav-link" href="login.html">Вход</a>
+                <a class="nav-link" href="register.html">Регистрация</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4">
+        <h1 class="h2 mb-3">Поиск охранных услуг</h1>
+        <form id="search-form" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label for="query" class="form-label">Услуга или компания</label>
+                <input id="query" class="form-control" type="search">
+            </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label">Категория</label>
+                <select id="category" class="form-select">
+                    <option value="">Все категории</option>
+                    <option value="object">Охрана объектов</option>
+                    <option value="monitoring">Пультовое наблюдение</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="max-price" class="form-label">Цена до, ₽</label>
+                <input id="max-price" class="form-control" type="number" min="0">
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Найти</button>
+                <button class="btn btn-outline-secondary" type="reset">Сбросить</button>
+            </div>
+        </form>
+
+        <p id="search-result" class="d-none" role="status">Услуги не найдены.</p>
+        <div class="row g-3">
+            <div class="col-sm-6" data-category="object" data-price="1800">
+                <article class="card card-body h-100">
+                    <h2 class="h5">Охрана объектов</h2>
+                    <p class="mb-2">Компания «Рубеж»</p>
+                    <p>1 800 ₽</p>
+                    <div><button class="btn btn-outline-primary" type="button" data-service="Охрана объектов — Рубеж">Оставить заявку</button></div>
+                </article>
+            </div>
+            <div class="col-sm-6" data-category="monitoring" data-price="2800">
+                <article class="card card-body h-100">
+                    <h2 class="h5">Пультовое наблюдение</h2>
+                    <p class="mb-2">Компания «Рубеж»</p>
+                    <p>2 800 ₽</p>
+                    <div><button class="btn btn-outline-primary" type="button" data-service="Пультовое наблюдение — Рубеж">Оставить заявку</button></div>
+                </article>
+            </div>
+            <div class="col-sm-6" data-category="object" data-price="1800">
+                <article class="card card-body h-100">
+                    <h2 class="h5">Охрана объектов</h2>
+                    <p class="mb-2">Компания «Дозор»</p>
+                    <p>1 800 ₽</p>
+                    <div><button class="btn btn-outline-primary" type="button" data-service="Охрана объектов — Дозор">Оставить заявку</button></div>
+                </article>
+            </div>
+            <div class="col-sm-6" data-category="monitoring" data-price="2800">
+                <article class="card card-body h-100">
+                    <h2 class="h5">Пультовое наблюдение</h2>
+                    <p class="mb-2">Компания «Дозор»</p>
+                    <p>2 800 ₽</p>
+                    <div><button class="btn btn-outline-primary" type="button" data-service="Пультовое наблюдение — Дозор">Оставить заявку</button></div>
+                </article>
+            </div>
+        </div>
+
+        <p id="order-result" class="alert alert-success mt-3 d-none" role="status"></p>
+
+        <dialog id="order-dialog" class="border rounded p-3" aria-labelledby="order-title">
+            <h2 class="h5" id="order-title">Заявка на услугу</h2>
+            <p id="order-service"></p>
+            <form id="order-form">
+                <label for="comment" class="form-label">Комментарий</label>
+                <textarea id="comment" class="form-control mb-3" rows="3" maxlength="500"></textarea>
+                <button class="btn btn-primary" type="submit">Подтвердить</button>
+            </form>
+            <form method="dialog" class="mt-2">
+                <button class="btn btn-outline-secondary" type="submit">Закрыть</button>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
