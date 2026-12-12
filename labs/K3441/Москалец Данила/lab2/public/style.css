@@ -1,3 +1,9 @@
+:root {
+    color-scheme: light;
+    --focus-ring: #164194;
+    --field-border: #737981;
+}
+
 .account {
     max-width: 420px;
 }
@@ -5,20 +11,79 @@
 dialog {
     width: 90%;
     max-width: 420px;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
 }
 
 body :focus-visible {
-    outline: 3px solid #164194;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
 .form-control,
 .form-select,
 .form-check-input {
-    border-color: #737981;
+    border-color: var(--field-border);
 }
 
 #profile-email,
 #requests li {
     overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --bs-body-bg: #1d232c;
+        --bs-body-color: #f0f3f6;
+        --bs-emphasis-color: #fff;
+        --bs-emphasis-color-rgb: 255, 255, 255;
+        --bs-secondary-color: #bec8d4;
+        --bs-border-color: #566273;
+        --bs-border-color-translucent: rgb(255 255 255 / 24%);
+        --bs-link-color-rgb: 156, 200, 255;
+        --bs-link-hover-color-rgb: 204, 227, 255;
+        --bs-danger-bg-subtle: #44252c;
+        --bs-danger-border-subtle: #a4616c;
+        --bs-danger-text-emphasis: #ffd2d8;
+        --focus-ring: #a9ccff;
+        --field-border: #8391a3;
+        --button-accent: #9cc8ff;
+        --button-active: #cce3ff;
+        --button-text: #162538;
+    }
+
+    .btn-primary {
+        --bs-btn-color: var(--button-text);
+        --bs-btn-bg: var(--button-accent);
+        --bs-btn-border-color: var(--button-accent);
+        --bs-btn-hover-color: var(--button-text);
+        --bs-btn-hover-bg: var(--button-active);
+        --bs-btn-hover-border-color: var(--button-active);
+        --bs-btn-active-color: var(--button-text);
+        --bs-btn-active-bg: var(--button-active);
+        --bs-btn-active-border-color: var(--button-active);
+    }
+
+    .btn-outline-primary {
+        --bs-btn-color: var(--button-accent);
+        --bs-btn-border-color: var(--button-accent);
+        --bs-btn-hover-color: var(--button-text);
+        --bs-btn-hover-bg: var(--button-active);
+        --bs-btn-hover-border-color: var(--button-active);
+        --bs-btn-active-color: var(--button-text);
+        --bs-btn-active-bg: var(--button-active);
+        --bs-btn-active-border-color: var(--button-active);
+    }
+
+    .btn-outline-secondary {
+        --bs-btn-color: var(--bs-secondary-color);
+        --bs-btn-border-color: var(--field-border);
+    }
+
+    .form-select {
+        appearance: auto;
+        background-image: none;
+        padding-right: .75rem;
+    }
 }
