@@ -72,10 +72,10 @@ function render() {
 async function loadBookings() {
   list.innerHTML = loaderHtml('Загружаем брони…');
   try {
-    // Список сам json-server-auth не фильтрует, поэтому userId передаём явно. Сортировку по нескольким
-    // полям (_sort=date,time) его проверка доступа не переваривает, поэтому время досортировываем здесь
-    const data = await api.getOwnList(`/bookings?userId=${getUser().id}&_expand=restaurant&_sort=date&_order=desc`);
-    bookings = data.sort((a, b) => `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`));
+    // Список сам json-server-auth не фильтрует, поэтому userId передаём явно. Сортирует сервер — по дате,
+    // а внутри дня по времени. Запятая записана как %2C: с обычной запятой проверка доступа
+    // json-server-auth не узнаёт адрес и отвечает 401 (подробности в README)
+    bookings = await api.getOwnList(`/bookings?userId=${getUser().id}&_expand=restaurant&_sort=date%2Ctime&_order=desc%2Cdesc`);
     render();
   } catch (error) {
     list.innerHTML = errorHtml(error.message);
