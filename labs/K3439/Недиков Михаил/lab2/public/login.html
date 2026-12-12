@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог ресторанов Санкт-Петербурга и бронирование столиков.">
+  <title>Вход · За столом</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/api.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="login">
+  <a class="visually-hidden-focusable skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container site-shell header-inner">
+      <a class="wordmark" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cutlery"/></svg></span><span>За столом</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-catalog" href="index.html#catalog">Рестораны</a>
+        <div class="nav-guest" data-nav-guest>
+          <a class="nav-login" href="login.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"/></svg><span>Войти</span></a>
+          <a class="btn btn-olive nav-register" href="register.html">Регистрация</a>
+        </div>
+        <a class="btn btn-olive" href="account.html" data-nav-account hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"/></svg><span>Кабинет</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="container site-shell auth-page" id="main" tabindex="-1">
+    <div class="auth-layout">
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <a class="text-link back-link" href="index.html#catalog"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#left"/></svg> К ресторанам</a>
+        <h1 id="auth-title">С возвращением</h1>
+        <p class="auth-intro">Войдите, чтобы бронировать столики и управлять своими визитами.</p>
+        <form class="auth-form" id="auth-form" method="post">
+          <div>
+            <label class="form-label" for="email">Электронная почта</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+          <div>
+            <label class="form-label" for="password">Пароль</label>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          </div>
+          <p class="form-message" id="auth-error" role="alert"></p>
+          <button class="btn btn-olive w-100" type="submit">Войти</button>
+        </form>
+        <p class="auth-switch">Впервые у нас? <a class="text-link" data-auth-switch href="register.html">Зарегистрироваться</a></p>
+      </section>
+      <div class="auth-photo" aria-hidden="true"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-shell footer-inner">
+      <a class="wordmark" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cutlery"/></svg></span><span>За столом</span></a>
+      <span class="footer-city"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg> Санкт-Петербург</span>
+      <a href="index.html#catalog">Все рестораны <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

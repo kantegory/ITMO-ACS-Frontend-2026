@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог ресторанов Санкт-Петербурга и бронирование столиков.">
+  <title>Ресторан · За столом</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/api.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="detail">
+  <a class="visually-hidden-focusable skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container site-shell header-inner">
+      <a class="wordmark" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cutlery"/></svg></span><span>За столом</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-catalog" href="index.html#catalog">Рестораны</a>
+        <div class="nav-guest" data-nav-guest>
+          <a class="nav-login" href="login.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"/></svg><span>Войти</span></a>
+          <a class="btn btn-olive nav-register" href="register.html">Регистрация</a>
+        </div>
+        <a class="btn btn-olive" href="account.html" data-nav-account hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"/></svg><span>Кабинет</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="container site-shell detail-page" id="main" tabindex="-1">
+    <a class="text-link back-link" href="index.html#catalog"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#left"/></svg> К ресторанам</a>
+    <div class="empty-state" id="detail-empty" hidden>
+      <h1>Ресторан не найден</h1>
+      <p>Выберите ресторан из каталога, чтобы посмотреть меню и забронировать столик.</p>
+      <a class="btn btn-olive" href="index.html#catalog">Открыть каталог</a>
+    </div>
+    <p class="form-message" id="page-error" role="alert"></p>
+    <p id="detail-status" role="status"></p>
+    <article id="restaurant-detail" aria-labelledby="detail-name" hidden>
+      <div class="detail-heading">
+        <div>
+          <p class="eyebrow" id="detail-cuisine"></p>
+          <h1 id="detail-name"></h1>
+          <p class="address-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg> <span id="detail-address"></span></p>
+        </div>
+        <button class="btn btn-olive" id="book-table" aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#booking-modal" type="button">Забронировать столик <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"/></svg></button>
+      </div>
+      <section id="photos" aria-label="Фотографии ресторана">
+        <div class="photo-grid" id="detail-photos"></div>
+      </section>
+      <nav class="subnav" aria-label="Разделы ресторана">
+        <a href="#about">О ресторане</a>
+        <a href="#photos">Фото</a>
+        <a href="#menu">Меню</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <section class="detail-section" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">О ресторане</h2>
+            <p id="detail-description"></p>
+          </section>
+          <section class="detail-section" id="menu" aria-labelledby="menu-title">
+            <h2 id="menu-title">Меню</h2>
+            <ul class="list-unstyled menu-list" id="detail-menu" role="list"></ul>
+          </section>
+          <section class="detail-section" id="reviews" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">Отзывы</h2>
+            <div id="detail-reviews" class="review-list"></div>
+          </section>
+        </div>
+        <aside class="col-lg-4" aria-label="Информация о ресторане">
+          <div class="info-panel">
+            <h2>Ваш визит</h2>
+            <dl class="venue-facts">
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg><dt>Адрес</dt><dd id="venue-address"></dd></div>
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#time"/></svg><dt>Часы работы</dt><dd id="venue-hours"></dd></div>
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#card"/></svg><dt>Средний чек</dt><dd id="venue-price"></dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </article>
+    <noscript><p class="empty-state">Включите JavaScript, чтобы открыть страницу ресторана.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-shell footer-inner">
+      <a class="wordmark" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cutlery"/></svg></span><span>За столом</span></a>
+      <span class="footer-city"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg> Санкт-Петербург</span>
+      <a href="index.html#catalog">Все рестораны <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"/></svg></a>
+    </div>
+  </footer>
+  <div class="modal" id="booking-modal" tabindex="-1" aria-labelledby="booking-title" aria-describedby="booking-restaurant" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="booking-title">Забронировать столик</h2>
+          <button type="button" class="btn modal-close" data-bs-dismiss="modal" aria-label="Закрыть"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#close"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-restaurant" id="booking-restaurant"></p>
+          <div id="booking-guest" hidden>
+            <p>Войдите, чтобы сохранить бронирование в личном кабинете.</p>
+            <a class="btn btn-olive w-100" id="booking-login" href="login.html">Войти</a>
+          </div>
+          <form id="booking-form" hidden>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="booking-date" class="form-label">Дата</label>
+                <input class="form-control" id="booking-date" name="date" type="date" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="booking-time" class="form-label">Время</label>
+                <select class="form-select" id="booking-time" name="time" aria-describedby="booking-time-hint" required></select>
+              </div>
+              <p class="col-12 booking-time-hint" id="booking-time-hint" role="status"></p>
+              <div class="col-12">
+                <label for="booking-guests" class="form-label">Количество гостей</label>
+                <select class="form-select" id="booking-guests" name="guests" required>
+                  <option value="1">1 гость</option>
+                  <option value="2" selected>2 гостя</option>
+                  <option value="3">3 гостя</option>
+                  <option value="4">4 гостя</option>
+                  <option value="5">5 гостей</option>
+                  <option value="6">6 гостей</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-message mt-3" id="booking-error" role="alert"></p>
+            <button type="submit" class="btn btn-olive w-100 mt-4">Подтвердить бронирование</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
