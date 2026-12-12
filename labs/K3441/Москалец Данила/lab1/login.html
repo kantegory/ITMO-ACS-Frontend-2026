@@ -9,38 +9,33 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="navbar bg-dark" data-bs-theme="dark">
-        <nav class="container flex-wrap gap-2" aria-label="Основная навигация">
-            <a class="navbar-brand fw-semibold" href="index.html">Sangel</a>
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link" href="index.html">Поиск услуг</a>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand container flex-wrap" aria-label="Основное меню">
+            <a class="navbar-brand" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-wrap">
+                <a class="nav-link" href="index.html">Услуги</a>
                 <a class="nav-link" href="profile.html">Личный кабинет</a>
-                <a class="nav-link active" href="login.html" aria-current="page">Вход</a>
+                <a class="nav-link active" aria-current="page" href="login.html">Вход</a>
                 <a class="nav-link" href="register.html">Регистрация</a>
             </div>
         </nav>
     </header>
 
-    <main class="container py-4">
-        <div class="card form-card mx-auto">
-            <div class="card-body p-4">
-                <h1 class="h2 mb-3">Вход</h1>
-                <form id="login-form" method="post">
-                    <p id="form-error" class="alert alert-danger" role="alert" hidden></p>
-                    <div class="mb-3">
-                        <label class="form-label" for="email">Электронная почта</label>
-                        <input class="form-control" id="email" name="email" type="email" autocomplete="username" maxlength="255" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="password">Пароль</label>
-                        <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
-                    </div>
-                    <button class="btn btn-primary w-100" type="submit">Войти</button>
-                </form>
-                <p class="mt-3 mb-2">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
-                <p class="text-body-secondary small mb-0">Для примера: vera@example.test, пароль 1234.</p>
+    <main class="container account py-4">
+        <h1 class="h2 mb-3">Вход</h1>
+        <p>Учебная форма. После заполнения откроется пример личного кабинета.</p>
+        <form id="account-form">
+            <div class="mb-3">
+                <label for="email" class="form-label">Почта</label>
+                <input id="email" class="form-control" type="email" autocomplete="username" required>
             </div>
-        </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Пароль</label>
+                <input id="password" class="form-control" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+        <p class="mt-3">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
     </main>
 </body>
 </html>
