@@ -27,22 +27,23 @@
       </nav>
     </div>
   </header>
-  <main class="container site-shell detail-page" id="main">
+  <main class="container site-shell detail-page" id="main" tabindex="-1">
     <a class="text-link back-link" href="index.html#catalog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg> К ресторанам</a>
     <div class="empty-state" id="detail-empty" hidden>
       <h1>Ресторан не найден</h1>
       <p>Выберите ресторан из каталога, чтобы посмотреть меню и забронировать столик.</p>
       <a class="btn btn-olive" href="index.html#catalog">Открыть каталог</a>
     </div>
-    <p class="form-message" id="page-error" role="alert" hidden></p>
-    <article id="restaurant-detail" hidden>
+    <p class="form-message" id="page-error" role="alert"></p>
+    <p id="detail-status" role="status"></p>
+    <article id="restaurant-detail" aria-labelledby="detail-name" hidden>
       <div class="detail-heading">
         <div>
           <p class="eyebrow" id="detail-cuisine"></p>
           <h1 id="detail-name"></h1>
           <p class="address-line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> <span id="detail-address"></span></p>
         </div>
-        <button class="btn btn-olive" id="book-table" data-bs-toggle="modal" data-bs-target="#booking-modal" type="button">Забронировать столик <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        <button class="btn btn-olive" id="book-table" aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#booking-modal" type="button">Забронировать столик <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
       </div>
       <section id="photos" aria-label="Фотографии ресторана">
         <div class="photo-grid" id="detail-photos"></div>
@@ -55,16 +56,16 @@
       </nav>
       <div class="row g-4">
         <div class="col-lg-8">
-          <section class="detail-section" id="about">
-            <h2>О ресторане</h2>
+          <section class="detail-section" id="about" aria-labelledby="about-title">
+            <h2 id="about-title">О ресторане</h2>
             <p id="detail-description"></p>
           </section>
-          <section class="detail-section" id="menu">
-            <h2>Меню</h2>
-            <ul class="list-unstyled menu-list" id="detail-menu"></ul>
+          <section class="detail-section" id="menu" aria-labelledby="menu-title">
+            <h2 id="menu-title">Меню</h2>
+            <ul class="list-unstyled menu-list" id="detail-menu" role="list"></ul>
           </section>
-          <section class="detail-section" id="reviews">
-            <h2>Отзывы</h2>
+          <section class="detail-section" id="reviews" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">Отзывы</h2>
             <div id="detail-reviews" class="review-list"></div>
           </section>
         </div>
@@ -89,7 +90,7 @@
       <a href="index.html#catalog">Все рестораны <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
   </footer>
-  <div class="modal" id="booking-modal" tabindex="-1" aria-labelledby="booking-title" aria-hidden="true">
+  <div class="modal" id="booking-modal" tabindex="-1" aria-labelledby="booking-title" aria-describedby="booking-restaurant" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -110,8 +111,9 @@
               </div>
               <div class="col-sm-6">
                 <label for="booking-time" class="form-label">Время</label>
-                <select class="form-select" id="booking-time" name="time" required></select>
+                <select class="form-select" id="booking-time" name="time" aria-describedby="booking-time-hint" required></select>
               </div>
+              <p class="col-12 booking-time-hint" id="booking-time-hint" role="status"></p>
               <div class="col-12">
                 <label for="booking-guests" class="form-label">Количество гостей</label>
                 <select class="form-select" id="booking-guests" name="guests" required>
@@ -124,7 +126,7 @@
                 </select>
               </div>
             </div>
-            <p class="form-message mt-3" id="booking-error" role="alert" hidden></p>
+            <p class="form-message mt-3" id="booking-error" role="alert"></p>
             <button type="submit" class="btn btn-olive w-100 mt-4">Подтвердить бронирование</button>
           </form>
         </div>

@@ -25,7 +25,6 @@ function escapeHtml(value) {
 
 function showError(element, message) {
   element.textContent = message;
-  element.hidden = false;
 }
 
 async function renderCatalog() {
@@ -68,7 +67,7 @@ async function renderCatalog() {
             <div class="card-body">
               <div class="card-heading">
                 <h3><a class="stretched-link" href="${restaurantLink(restaurant.id)}">${escapeHtml(restaurant.name)}</a></h3>
-                <span class="rating" aria-label="Оценка ${rating.format(restaurant.rating)} из 5"><span aria-hidden="true">★</span> ${rating.format(restaurant.rating)}</span>
+                <span class="rating"><span class="visually-hidden">Оценка </span><span aria-hidden="true">★</span> ${rating.format(restaurant.rating)}<span class="visually-hidden"> из 5</span></span>
               </div>
               <p class="card-meta">${escapeHtml(restaurant.cuisineName)} · ${escapeHtml(restaurant.districtName)}</p>
               <strong class="price-tag">${money.format(restaurant.price)}</strong>
@@ -104,6 +103,8 @@ async function renderRestaurant(session) {
     return;
   }
 
+  const status = document.querySelector('#detail-status');
+  status.textContent = 'Загружаем ресторан…';
   let restaurant;
   try {
     restaurant = await bookingApi.restaurant(id);
@@ -114,6 +115,8 @@ async function renderRestaurant(session) {
       showError(document.querySelector('#page-error'), error.message);
     }
     return;
+  } finally {
+    status.textContent = '';
   }
 
   document.title = restaurant.name + ' · За столом';
@@ -157,6 +160,8 @@ function initBooking(restaurant, user) {
   const login = document.querySelector('#booking-login');
   const submit = form.querySelector('button[type="submit"]');
   const trigger = document.querySelector('#book-table');
+  const timeHint = document.querySelector('#booking-time-hint');
+  const background = document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link');
   const slots = [];
   let submitting = false;
 
@@ -174,6 +179,8 @@ function initBooking(restaurant, user) {
     time.replaceChildren(...available.map(slot => new Option(slot, slot)));
     if (available.includes(selected)) time.value = selected;
     if (!available.length) time.add(new Option('Нет доступного времени', ''));
+    time.disabled = !available.length;
+    timeHint.textContent = available.length ? '' : 'На эту дату нет свободного времени. Выберите другую дату.';
     submit.disabled = submitting || !available.length;
   }
 
@@ -183,23 +190,30 @@ function initBooking(restaurant, user) {
   modal.addEventListener('show.bs.modal', () => {
     guestPanel.hidden = Boolean(user);
     form.hidden = !user;
-    error.hidden = true;
+    error.textContent = '';
     date.min = localDateFormat.format(new Date());
     if (!date.value || date.value < date.min) date.value = date.min;
     updateSlots();
   });
-  modal.addEventListener('shown.bs.modal', () => (form.hidden ? login : date).focus());
+  modal.addEventListener('shown.bs.modal', () => {
+    background.forEach(element => { element.inert = true; });
+    (form.hidden ? login : date).focus();
+  });
+  modal.addEventListener('hide.bs.modal', () => {
+    background.forEach(element => { element.inert = false; });
+    if (modal.contains(document.activeElement)) document.activeElement.blur();
+  });
   modal.addEventListener('hidden.bs.modal', () => trigger.focus());
   date.addEventListener('input', () => {
-    error.hidden = true;
+    error.textContent = '';
     updateSlots();
   });
-  time.addEventListener('input', () => { error.hidden = true; });
+  time.addEventListener('input', () => { error.textContent = ''; });
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting) return;
-    error.hidden = true;
+    error.textContent = '';
     if (!user) {
       location.assign(login.href);
       return;
@@ -245,12 +259,12 @@ async function initAuth(register, session) {
 
   if (restaurant) switchLink.search = new URLSearchParams({ restaurant });
 
-  form.addEventListener('input', () => { error.hidden = true; });
+  form.addEventListener('input', () => { error.textContent = ''; });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
     submit.disabled = true;
-    error.hidden = true;
+    error.textContent = '';
     const { name, email, password } = Object.fromEntries(new FormData(form));
 
     try {
@@ -291,7 +305,7 @@ async function renderAccount(session) {
   const logout = document.querySelector('#logout');
   logout.addEventListener('click', async () => {
     logout.disabled = true;
-    error.hidden = true;
+    error.textContent = '';
     try {
       await bookingApi.logout();
       location.assign('index.html');

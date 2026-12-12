@@ -577,3 +577,15 @@ p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .restaurant-card { transition: none; }
 }
+
+/* Сохраняем пустые live region в дереве доступности. */
+.form-message:empty { padding: 0; }
+.booking-time-hint { color: var(--muted); font-size: .86rem; }
+.booking-time-hint:empty { margin-block: 0; }
+
+.restaurant-card:focus-within {
+  outline: 3px solid #6f845f;
+  outline-offset: 3px;
+}
+
+.form-control, .form-select { border-color: #908b7e; }
