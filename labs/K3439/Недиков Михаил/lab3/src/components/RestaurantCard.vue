@@ -1,5 +1,6 @@
 <script setup>
 import AppIcon from './AppIcon.vue';
+import { restaurantLink } from '../navigation.js';
 import { formatMoney, formatRating, photoSource } from '../format.js';
 
 defineProps({ restaurant: { type: Object, required: true } });
@@ -11,9 +12,11 @@ defineProps({ restaurant: { type: Object, required: true } });
          :alt="restaurant.photos[0].alt" width="840" height="560">
     <div class="card-body">
       <div class="card-heading">
-        <h3>{{ restaurant.name }}</h3>
-        <span class="rating" :aria-label="'Оценка ' + formatRating(restaurant.rating) + ' из 5'">
-          <span aria-hidden="true">★</span> {{ formatRating(restaurant.rating) }}
+        <h3>
+          <RouterLink class="stretched-link" :to="restaurantLink(restaurant.id)">{{ restaurant.name }}</RouterLink>
+        </h3>
+        <span class="rating">
+          <span class="visually-hidden">Оценка </span><AppIcon name="star" /> {{ formatRating(restaurant.rating) }}<span class="visually-hidden"> из 5</span>
         </span>
       </div>
       <p class="card-meta">{{ restaurant.cuisineName }} · {{ restaurant.districtName }}</p>

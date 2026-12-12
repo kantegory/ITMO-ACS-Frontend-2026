@@ -1,7 +1,7 @@
 <script setup>
 import AppIcon from './AppIcon.vue';
 import SiteBrand from './SiteBrand.vue';
-import { catalogLink } from '../router.js';
+import { catalogLink } from '../navigation.js';
 </script>
 
 <template>

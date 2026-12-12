@@ -1,5 +1,5 @@
 <script setup>
-import { catalogLink } from '../router.js';
+import { catalogLink } from '../navigation.js';
 </script>
 
 <template>

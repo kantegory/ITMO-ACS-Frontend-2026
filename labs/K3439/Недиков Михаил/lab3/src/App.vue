@@ -1,16 +1,19 @@
 <script setup>
-import { useTemplateRef, watch } from 'vue';
+import { onMounted, useTemplateRef, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import SiteHeader from './components/SiteHeader.vue';
 import SiteFooter from './components/SiteFooter.vue';
+import { useSession } from './composables/useSession.js';
 
 const route = useRoute();
+const { ensureSession } = useSession();
 const content = useTemplateRef('content');
 
 function focusContent() {
   content.value?.focus({ preventScroll: true });
 }
 
+onMounted(() => ensureSession().catch(() => {}));
 watch(() => route.path, focusContent, { flush: 'post' });
 </script>
 

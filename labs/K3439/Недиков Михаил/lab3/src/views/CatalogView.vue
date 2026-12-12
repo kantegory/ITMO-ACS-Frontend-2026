@@ -6,7 +6,7 @@ import RestaurantCard from '../components/RestaurantCard.vue';
 import RestaurantFilters from '../components/RestaurantFilters.vue';
 import { bookingApi } from '../api/booking.js';
 import { useRequest } from '../composables/useRequest.js';
-import { catalogLink } from '../router.js';
+import { catalogLink } from '../navigation.js';
 
 const { data, pending, error, load } = useRequest(bookingApi.restaurants);
 const filterForm = useTemplateRef('filterForm');

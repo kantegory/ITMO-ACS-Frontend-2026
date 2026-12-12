@@ -17,4 +17,11 @@ async function request(config) {
 
 export const bookingApi = {
   restaurants: signal => request({ url: '/restaurants', signal }),
+  restaurant: (id, signal) => request({ url: '/restaurants/' + encodeURIComponent(id), signal }),
+  currentUser: () => request({ url: '/auth/me' }),
+  register: data => request({ method: 'post', url: '/auth/register', data }),
+  login: data => request({ method: 'post', url: '/auth/login', data }),
+  logout: () => request({ method: 'post', url: '/auth/logout' }),
+  bookings: signal => request({ url: '/bookings', signal }),
+  book: data => request({ method: 'post', url: '/bookings', data }),
 };
