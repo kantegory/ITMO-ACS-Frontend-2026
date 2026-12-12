@@ -86,8 +86,6 @@
   .form-select {
     --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23e4e6dc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
   }
-
-  .btn-close { filter: invert(1); }
 }
 
 body {
@@ -555,6 +553,8 @@ p:last-child { margin-bottom: 0; }
 
 .modal-content { background: var(--surface); border-radius: 16px; }
 .modal-header, .modal-body { padding: 1.25rem; }
+.btn.modal-close { --bs-btn-color: var(--ink); --bs-btn-hover-color: var(--olive-dark); padding: .5rem; }
+.modal-close .icon { margin: 0; width: 1.35rem; height: 1.35rem; }
 .modal-title { font-size: 1.6rem; }
 .modal-restaurant { color: var(--muted); font-weight: 800; }
 

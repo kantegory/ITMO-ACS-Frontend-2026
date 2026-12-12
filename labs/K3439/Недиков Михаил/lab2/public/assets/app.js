@@ -67,13 +67,13 @@ async function renderCatalog() {
             <div class="card-body">
               <div class="card-heading">
                 <h3><a class="stretched-link" href="${restaurantLink(restaurant.id)}">${escapeHtml(restaurant.name)}</a></h3>
-                <span class="rating"><span class="visually-hidden">Оценка </span><span aria-hidden="true">★</span> ${rating.format(restaurant.rating)}<span class="visually-hidden"> из 5</span></span>
+                <span class="rating"><span class="visually-hidden">Оценка </span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#star"/></svg> ${rating.format(restaurant.rating)}<span class="visually-hidden"> из 5</span></span>
               </div>
               <p class="card-meta">${escapeHtml(restaurant.cuisineName)} · ${escapeHtml(restaurant.districtName)}</p>
               <strong class="price-tag">${money.format(restaurant.price)}</strong>
               <span class="card-meta"> / средний чек</span>
               <span class="card-action" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"/></svg>
               </span>
             </div>
           </article>
