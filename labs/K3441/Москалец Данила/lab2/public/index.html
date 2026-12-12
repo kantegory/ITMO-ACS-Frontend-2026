@@ -24,7 +24,7 @@
 
     <main id="main-content" tabindex="-1" class="container py-4">
         <h1 class="h2 mb-3">Поиск охранных услуг</h1>
-        <form id="filters" class="row g-3 mb-4">
+        <form id="filters" class="row g-3 mb-4" role="search" aria-label="Поиск услуг">
             <div class="col-md-4">
                 <label for="query" class="form-label">Услуга или компания</label>
                 <input id="query" name="search" class="form-control" type="search">
@@ -48,20 +48,22 @@
                 </div>
             </div>
             <div class="col-12">
-                <button class="btn btn-primary" type="submit">Найти</button>
-                <button class="btn btn-outline-secondary" type="reset">Сбросить</button>
+                <button class="btn btn-primary" type="submit" aria-controls="services">Найти</button>
+                <button class="btn btn-outline-secondary" type="reset" aria-controls="services">Сбросить</button>
             </div>
         </form>
 
-        <p id="results-count" role="status"></p>
-        <p id="no-results" class="d-none">Услуги не найдены.</p>
-        <div id="catalog-error" role="alert"></div>
-        <div id="services" class="row g-3"></div>
+        <section aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Результаты поиска</h2>
+            <p id="results-count" role="status"></p>
+            <div id="catalog-error" role="alert"></div>
+            <div id="services" class="row g-3"></div>
+        </section>
 
         <template id="service-card">
             <div class="col-sm-6">
                 <article class="card card-body h-100">
-                    <h2 class="service-name h5"></h2>
+                    <h3 class="service-name h5"></h3>
                     <p class="service-company mb-2"></p>
                     <p>
                         <span class="service-price-label visually-hidden">Цена:</span>
@@ -76,14 +78,14 @@
             </div>
         </template>
 
-        <dialog id="request-dialog" class="border rounded p-3" aria-labelledby="order-title">
+        <dialog id="request-dialog" class="border rounded p-3" aria-labelledby="order-title" aria-describedby="request-service">
             <h2 class="h5" id="order-title">Заявка на услугу</h2>
             <p id="request-service"></p>
             <p id="request-login" class="d-none"><a href="login.html">Войдите</a>, чтобы отправить заявку.</p>
             <div id="request-error" role="alert"></div>
             <form id="request-form" class="d-none">
                 <label for="description" class="form-label">Комментарий</label>
-                <textarea id="description" class="form-control mb-3" rows="3" maxlength="2048"></textarea>
+                <textarea id="description" class="form-control mb-3" rows="3" maxlength="2048" autofocus></textarea>
                 <button class="btn btn-primary" type="submit">Отправить</button>
             </form>
             <form method="dialog" class="mt-2">

@@ -48,9 +48,17 @@ function showError(container, message) {
 
 const formError = document.getElementById("form-error");
 let invalidField;
+let fieldDescription;
 
 function clearFormError() {
-    invalidField?.removeAttribute("aria-invalid");
+    if (invalidField) {
+        invalidField.removeAttribute("aria-invalid");
+        if (fieldDescription) {
+            invalidField.setAttribute("aria-describedby", fieldDescription);
+        } else {
+            invalidField.removeAttribute("aria-describedby");
+        }
+    }
     invalidField = null;
     formError.replaceChildren();
 }
@@ -60,7 +68,9 @@ function showFormError(message, field) {
     showError(formError, message);
     if (!field) return;
     invalidField = field;
+    fieldDescription = field.getAttribute("aria-describedby");
     field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", fieldDescription ? fieldDescription + " form-error" : "form-error");
     field.focus();
 }
 
@@ -121,7 +131,6 @@ function setupCatalog(filters) {
     const cards = document.getElementById("services");
     const template = document.getElementById("service-card");
     const counter = document.getElementById("results-count");
-    const noResults = document.getElementById("no-results");
     const catalogError = document.getElementById("catalog-error");
     const dialog = document.getElementById("request-dialog");
     const requestForm = document.getElementById("request-form");
@@ -165,8 +174,7 @@ function setupCatalog(filters) {
             cards.append(card);
         }
 
-        counter.textContent = "Найдено: " + services.length;
-        noResults.classList.toggle("d-none", services.length !== 0);
+        counter.textContent = services.length ? "Найдено: " + services.length : "Услуги не найдены.";
     }
 
     async function loadServices(query = new URLSearchParams()) {
@@ -175,7 +183,7 @@ function setupCatalog(filters) {
         pendingSearch = search;
         cards.replaceChildren();
         catalogError.replaceChildren();
-        noResults.classList.add("d-none");
+        cards.setAttribute("aria-busy", "true");
         counter.textContent = "Загружаем услуги…";
 
         try {
@@ -185,6 +193,8 @@ function setupCatalog(filters) {
             if (pendingSearch !== search) return;
             counter.textContent = "";
             showError(catalogError, "Не удалось загрузить услуги. Нажмите «Найти», чтобы повторить.");
+        } finally {
+            if (pendingSearch === search) cards.removeAttribute("aria-busy");
         }
     }
 

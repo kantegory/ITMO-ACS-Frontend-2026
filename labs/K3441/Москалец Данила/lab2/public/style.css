@@ -6,3 +6,19 @@ dialog {
     width: 90%;
     max-width: 420px;
 }
+
+body :focus-visible {
+    outline: 3px solid #164194;
+    outline-offset: 2px;
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+    border-color: #737981;
+}
+
+#profile-email,
+#requests li {
+    overflow-wrap: anywhere;
+}

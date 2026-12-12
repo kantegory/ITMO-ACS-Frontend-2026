@@ -32,16 +32,18 @@
                 <p id="profile-email"></p>
                 <button id="logout" class="btn btn-outline-secondary" type="button">Выйти</button>
             </div>
-            <h2 class="h4">Мои заявки</h2>
-            <p id="no-requests" class="d-none">Заявок пока нет. <a href="index.html">Посмотреть услуги</a>.</p>
-            <ul id="requests" class="list-group"></ul>
+            <section aria-labelledby="requests-title">
+                <h2 id="requests-title" class="h4">Мои заявки</h2>
+                <p id="no-requests" class="d-none">Заявок пока нет. <a href="index.html">Посмотреть услуги</a>.</p>
+                <ul id="requests" class="list-group"></ul>
+            </section>
         </div>
 
         <template id="request-item">
             <li class="list-group-item">
                 <h3 class="request-name h6 mb-1"></h3>
                 <p class="request-company mb-1"></p>
-                <p class="request-status mb-0"></p>
+                <p class="mb-0">Статус: <span class="request-status"></span></p>
                 <p class="request-description mb-0 mt-1 d-none"></p>
             </li>
         </template>
