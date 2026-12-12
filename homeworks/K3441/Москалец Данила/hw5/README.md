@@ -1,6 +1,6 @@
-# Домашняя работа 5. Заметки по услугам Sangel
+# Домашняя работа 5. Приложение заметок
 
-Учебное приложение по [методичке курса](https://docs.google.com/document/d/187UkgGNrcWqkb2aCGpkHTLgeozoElMqdVgVGMBOC9gk/edit). Страницу заметок связывают Vue Router, Pinia и Axios. Форму и карточку заметки можно найти в `src/components`.
+Учебное приложение по [методичке курса](https://docs.google.com/document/d/187UkgGNrcWqkb2aCGpkHTLgeozoElMqdVgVGMBOC9gk/edit?tab=t.0#heading=h.nwwskuvdwee). Vue Router открывает страницу заметок, Pinia хранит список, а Axios отправляет запросы к JSON Server. Форма и карточка заметки лежат в `src/components`.
 
 ## Запуск
 

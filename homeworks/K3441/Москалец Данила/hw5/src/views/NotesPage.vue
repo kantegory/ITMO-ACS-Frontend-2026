@@ -49,7 +49,7 @@ onMounted(loadNotes);
 </script>
 
 <template>
-    <h1 class="h2 mb-4">Заметки по услугам</h1>
+    <h1 class="h2 mb-4">Заметки</h1>
     <div class="row g-4">
         <div class="col-md-5">
             <NoteForm
