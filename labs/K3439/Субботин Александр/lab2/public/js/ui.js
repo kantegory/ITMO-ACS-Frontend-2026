@@ -44,13 +44,6 @@ function formatDate(iso, { year = false } = {}) {
   return new Date(`${iso}T00:00`).toLocaleDateString('ru-RU', options).replace(' г.', '');
 }
 
-// Рейтинг ресторана считаем по его отзывам — так он сразу меняется после нового отзыва
-function ratingOf(reviews = []) {
-  if (!reviews.length) return { value: 0, count: 0 };
-  const sum = reviews.reduce((acc, review) => acc + review.rating, 0);
-  return { value: Math.round((sum / reviews.length) * 10) / 10, count: reviews.length };
-}
-
 function formatRating(value) {
   return value ? value.toFixed(1) : '—';
 }
@@ -65,9 +58,9 @@ function starsHtml(value) {
   return `<span class="stars" title="${value} из 5">${[1, 2, 3, 4, 5].map((i) => star(i <= Math.round(value))).join('')}</span>`;
 }
 
-// Карточка ресторана для главной и поиска. r — ресторан с _expand=cuisine&_expand=district&_embed=reviews
+// Карточка ресторана для главной и поиска. r — ресторан с _expand=cuisine&_expand=district;
+// рейтинг (rating) и число отзывов (reviewsCount) считает сервер
 function restaurantCardHtml(r, heading = 'h2') {
-  const rating = ratingOf(r.reviews);
   return `
     <article class="card restaurant-card">
       <div class="card-cover">
@@ -77,7 +70,7 @@ function restaurantCardHtml(r, heading = 'h2') {
       <div class="card-body d-flex flex-column">
         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
           <${heading} class="card-title h5 mb-0"><a href="restaurant.html?id=${r.id}">${escapeHtml(r.name)}</a></${heading}>
-          <span class="rating-pill" title="${pluralReviews(rating.count)}">${ICONS.star}${formatRating(rating.value)}</span>
+          <span class="rating-pill" title="${pluralReviews(r.reviewsCount)}">${ICONS.star}${formatRating(r.rating)}</span>
         </div>
         <ul class="meta-list mb-3">
           <li>${ICONS.pin}${escapeHtml(r.district?.name)}</li>

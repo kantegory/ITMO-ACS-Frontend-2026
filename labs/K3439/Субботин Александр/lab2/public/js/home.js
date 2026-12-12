@@ -24,16 +24,13 @@ async function renderDistricts() {
   }
 }
 
-// Популярные = три ресторана с лучшим рейтингом по отзывам
+// Популярные = три ресторана с лучшим рейтингом: сортирует и отбирает их сервер (_sort + _limit)
 async function renderPopular() {
   const list = document.querySelector('#popularList');
   list.querySelector('[data-loader]').innerHTML = loaderHtml('Загружаем рестораны…');
 
   try {
-    const restaurants = await api.get('/restaurants?_expand=cuisine&_expand=district&_embed=reviews');
-    const top = restaurants
-      .sort((a, b) => ratingOf(b.reviews).value - ratingOf(a.reviews).value)
-      .slice(0, 3);
+    const top = await api.get('/restaurants?_expand=cuisine&_expand=district&_sort=rating&_order=desc&_limit=3');
     list.innerHTML = top.map((r) => `<div class="col">${restaurantCardHtml(r, 'h3')}</div>`).join('');
   } catch (error) {
     list.innerHTML = `<div class="col-12">${errorHtml(error.message)}</div>`;

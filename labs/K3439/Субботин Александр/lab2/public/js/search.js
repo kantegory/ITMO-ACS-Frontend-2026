@@ -1,6 +1,6 @@
 // Поиск ресторанов через API.
-// Кухню, район, ценовой уровень, текстовый поиск и сортировку по цене делает json-server (query-параметры).
-// Рейтинг считается по отзывам, поэтому фильтр/сортировка по рейтингу и особенности — на клиенте.
+// Все фильтры и сортировку выполняет сервер (server.js + json-server): клиент только переводит
+// состояние формы в параметры запроса и рисует то, что пришло.
 
 const filtersForm = document.querySelector('#filtersForm');
 const list = document.querySelector('#restaurantsList');
@@ -10,6 +10,15 @@ const activeBadge = document.querySelector('#activeFiltersBadge');
 
 let lastRequest = 0;
 let debounceTimer;
+
+// Сортировка из выпадающего списка → поле и направление для json-server (_sort, _order).
+// rating и reviewsCount хранятся в ресторане, их пересчитывает сервер после каждого отзыва
+const SORTS = {
+  rating: ['rating', 'desc'],
+  reviews: ['reviewsCount', 'desc'],
+  'price-asc': ['avgCheck', 'asc'],
+  'price-desc': ['avgCheck', 'desc'],
+};
 
 function checkboxesHtml(items, name, switches = false) {
   return items.map((item) => `
@@ -47,30 +56,25 @@ function readFilters() {
   };
 }
 
+// Каждый фильтр — параметр запроса к GET /restaurants:
+//   q — полнотекстовый поиск, cuisineId / districtId / priceLevel — точное совпадение
+//   (несколько значений одного параметра — «ИЛИ»), rating_gte — рейтинг не ниже,
+//   feature — особенности (все выбранные сразу, обрабатывает server.js), _sort/_order — сортировка
 function buildQuery(filters) {
-  const params = new URLSearchParams({ _expand: 'cuisine', _embed: 'reviews' });
+  const params = new URLSearchParams({ _expand: 'cuisine' });
   params.append('_expand', 'district');
 
   if (filters.q) params.set('q', filters.q);
   filters.cuisines.forEach((id) => params.append('cuisineId', id));
   if (filters.district) params.set('districtId', filters.district);
   filters.prices.forEach((level) => params.append('priceLevel', level));
-  if (filters.sort === 'price-asc' || filters.sort === 'price-desc') {
-    params.set('_sort', 'avgCheck');
-    params.set('_order', filters.sort === 'price-asc' ? 'asc' : 'desc');
-  }
+  if (filters.rating) params.set('rating_gte', filters.rating);
+  filters.features.forEach((id) => params.append('feature', id));
+
+  const [field, order] = SORTS[filters.sort] ?? SORTS.rating;
+  params.set('_sort', field);
+  params.set('_order', order);
   return params;
-}
-
-function applyClientFilters(restaurants, filters) {
-  const result = restaurants
-    .map((r) => ({ ...r, rating: ratingOf(r.reviews) }))
-    .filter((r) => r.rating.value >= filters.rating)
-    .filter((r) => filters.features.every((feature) => r.features.includes(feature)));
-
-  if (filters.sort === 'rating') result.sort((a, b) => b.rating.value - a.rating.value);
-  if (filters.sort === 'reviews') result.sort((a, b) => b.rating.count - a.rating.count);
-  return result;
 }
 
 // Текущие фильтры попадают в адресную строку — ссылкой на поиск можно поделиться
@@ -108,10 +112,9 @@ async function loadRestaurants() {
     // Пока шёл запрос, пользователь мог поменять фильтры — старый ответ не рисуем
     if (requestId !== lastRequest) return;
 
-    const visible = applyClientFilters(restaurants, filters);
-    list.innerHTML = visible.map((r) => `<div class="col">${restaurantCardHtml(r)}</div>`).join('');
-    resultsCount.textContent = visible.length;
-    emptyState.classList.toggle('d-none', visible.length > 0);
+    list.innerHTML = restaurants.map((r) => `<div class="col">${restaurantCardHtml(r)}</div>`).join('');
+    resultsCount.textContent = restaurants.length;
+    emptyState.classList.toggle('d-none', restaurants.length > 0);
   } catch (error) {
     if (requestId !== lastRequest) return;
     list.innerHTML = `<div class="col-12">${errorHtml(error.message)}</div>`;

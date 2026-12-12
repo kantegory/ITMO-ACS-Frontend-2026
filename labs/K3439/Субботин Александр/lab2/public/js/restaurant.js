@@ -95,10 +95,11 @@ function reviewHtml(review, isNew = false) {
     </article>`;
 }
 
-// Рейтинг, распределение оценок и список отзывов пересчитываются из массива отзывов
+// Средняя оценка и число отзывов приходят с сервера (rating, reviewsCount), распределение оценок
+// и список рисуются из отзывов ресторана (_embed=reviews)
 function renderReviews(newReviewId) {
   const reviews = [...restaurant.reviews].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-  const rating = ratingOf(reviews);
+  const rating = { value: restaurant.rating, count: restaurant.reviewsCount };
 
   document.querySelectorAll('[data-rating-value]').forEach((el) => { el.textContent = formatRating(rating.value); });
   document.querySelectorAll('[data-reviews-count-label]').forEach((el) => { el.textContent = pluralReviews(rating.count); });
@@ -239,6 +240,9 @@ function initReviewForm() {
         date: todayISO(),
       });
 
+      // Рейтинг пересчитал сервер, когда сохранял отзыв, — забираем новые значения
+      const { rating, reviewsCount } = await api.get(`/restaurants/${restaurantId}`);
+      Object.assign(restaurant, { rating, reviewsCount });
       restaurant.reviews.push(review);
       renderReviews(review.id);
       form.reset();
