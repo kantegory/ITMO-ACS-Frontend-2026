@@ -1,0 +1,141 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "Пастерони",
+      "cuisine": "Итальянская",
+      "district": "Центральный",
+      "price": 1900,
+      "page": "restaurant.html?id=1",
+      "image": "images/pasteroni.jpg",
+      "menu": [
+        {
+          "name": "Паста Карбонара",
+          "price": 350
+        },
+        {
+          "name": "Пицца Пепперони",
+          "price": 400
+        },
+        {
+          "name": "Мороженое",
+          "price": 250
+        }
+      ],
+      "reviews": [
+        {
+          "author": "Иван",
+          "rating": 5,
+          "text": "Паста понравилась, в зале достаточно светло, музыка не отвлекает"
+        },
+        {
+          "author": "Мария",
+          "rating": 4,
+          "text": "Очень вкусная пицца, но обслуживание могло быть лучше"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Миядзаки",
+      "cuisine": "Японская",
+      "district": "Московский",
+      "price": 1200,
+      "page": "restaurant.html?id=2",
+      "image": "images/miyazaki.jpg",
+      "menu": [
+        {
+          "name": "Рамен",
+          "price": 490
+        },
+        {
+          "name": "Ролл с лососем",
+          "price": 400
+        },
+        {
+          "name": "Моти",
+          "price": 250
+        }
+      ],
+      "reviews": [
+        {
+          "author": "Иван",
+          "rating": 5,
+          "text": "Рамен понравился, в зале достаточно светло, музыка не отвлекает"
+        },
+        {
+          "author": "Мария",
+          "rating": 4,
+          "text": "Очень вкусный Ролл с лососем, но обслуживание могло быть лучше"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Бургер Хаус",
+      "cuisine": "Американская",
+      "district": "Василеостровский",
+      "price": 900,
+      "page": "restaurant.html?id=3",
+      "image": "images/burger-house.jpg",
+      "menu": [
+        {
+          "name": "Бургер",
+          "price": 350
+        },
+        {
+          "name": "Чизбургер",
+          "price": 420
+        },
+        {
+          "name": "Мороженое",
+          "price": 250
+        }
+      ],
+      "reviews": [
+        {
+          "author": "Иван",
+          "rating": 5,
+          "text": "Бургер понравился, в зале достаточно светло, музыка не отвлекает"
+        },
+        {
+          "author": "Мария",
+          "rating": 4,
+          "text": "Очень вкусный чизбургер, но обслуживание могло быть лучше"
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "email": "test.lr2@example.com",
+      "password": "$2a$10$HDFJ27/xrDucZAbn0103DeJ9CiSgDP8dliBAxIAmCFDyEwJPqXxj.",
+      "name": "Даниил",
+      "id": 1
+    },
+    {
+      "email": "6442856@gmail.com",
+      "password": "$2a$10$yce54M8.JZVNQBjiT7VVc.ekV8Kpg1fZBrZWhSC09QUI2os9ZxCSu",
+      "name": "Даниил",
+      "id": 2
+    }
+  ],
+  "bookings": [
+    {
+      "userId": 2,
+      "restaurant": "Пастерони",
+      "date": "2026-12-24",
+      "time": "12:30",
+      "guests": 3,
+      "id": 1
+    },
+    {
+      "userId": 2,
+      "restaurant": "Миядзаки",
+      "date": "2026-12-21",
+      "time": "13:55",
+      "guests": 5,
+      "id": 2
+    }
+  ]
+}

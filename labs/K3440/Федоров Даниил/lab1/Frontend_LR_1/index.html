@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Рестораны СПБ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Рестораны СПБ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link active" aria-current="page" href="index.html">Рестораны</a>
+                <a class="nav-link" href="bookings.html">Мои Бронирования</a>
+                <a id="auth-link" class="nav-link" href="login.html">Вход</a>
+            </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        <h1>Рестораны Санкт-Петербурга</h1>
+        <form id="filters-form" class="mb-4 filters-panel">
+            <div class="mb-3">
+                <label for="filter-search" class="form-label">Название ресторана</label>
+                <input id="filter-search" type="search" class="form-control" placeholder="Например, Миядзаки">
+            </div>
+            <div class="mb-3">
+                <label for="filter-cuisine" class="form-label">Кухня</label>
+                <select id="filter-cuisine" class="form-select">
+                <option value="">Любая кухня</option>
+                <option value="italian">Итальянская</option>
+                <option value="japanese">Японская</option>
+                <option value="american">Американская</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="filter-district" class="form-label">Район</label>
+                <select id="filter-district" class="form-select">
+                <option value="">Любой район</option>
+                <option value="center">Центральный район</option>
+                <option value="moscow">Московский район</option>
+                <option value="vasileostrovsky">Василеостровский район</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="filter-price" class="form-label">Средний чек</label>
+                <select id="filter-price" class="form-select">
+                <option value="">Любая цена</option>
+                <option value="1000">До 1000 ₽</option>
+                <option value="1500">До 1500 ₽</option>
+                <option value="2000">До 2000 ₽</option>
+                </select>
+            </div>
+        </form>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col" data-cuisine="italian" data-district="center" data-price="1800">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Пастерони</h5>
+                        <p class="card-text">Итальянская кухня | Центральный район | Средний чек 1800 ₽</p>
+                        <a href="restaurant.html" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col" data-cuisine="japanese" data-district="moscow" data-price="1200">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Миядзаки</h5>
+                        <p class="card-text">Японская кухня | Московский район | Средний чек 1200 ₽</p>
+                        <a href="restaurant-miyazaki.html" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col" data-cuisine="american" data-district="vasileostrovsky" data-price="900">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Бургер Хаус</h5>
+                        <p class="card-text">Американская кухня | Василеостровский район | Средний чек 900 ₽</p>
+                        <a href="restaurant-burger.html" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="filters.js"></script>
+    <script src="auth-nav.js"></script>
+  </body>
+
+</html>

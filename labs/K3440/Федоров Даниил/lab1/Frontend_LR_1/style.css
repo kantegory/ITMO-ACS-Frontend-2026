@@ -1,0 +1,12 @@
+.restaurant-photo {
+  display: block;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+
+.filters-panel {
+    background-color: #f5f7fa;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    padding: 16px;
+}
