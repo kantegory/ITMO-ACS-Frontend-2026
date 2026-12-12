@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск услуг — Sangel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="visually-hidden-focusable" href="#main-content">Перейти к основному содержимому</a>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand container flex-wrap" aria-label="Основное меню">
+            <a class="navbar-brand" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-wrap">
+                <a class="nav-link active" aria-current="page" href="index.html">Услуги</a>
+                <a class="nav-link" href="profile.html">Личный кабинет</a>
+                <a class="nav-link" href="login.html" data-guest>Вход</a>
+                <a class="nav-link" href="register.html" data-guest>Регистрация</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="container py-4">
+        <h1 class="h2 mb-3">Поиск охранных услуг</h1>
+        <form id="filters" class="row g-3 mb-4" role="search" aria-label="Поиск услуг">
+            <div class="col-md-4">
+                <label for="query" class="form-label">Услуга или компания</label>
+                <input id="query" name="search" class="form-control" type="search">
+            </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label">Категория</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="">Все категории</option>
+                    <option value="Охрана объектов">Охрана объектов</option>
+                    <option value="Пультовое наблюдение">Пультовое наблюдение</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="max-price" class="form-label">Цена до, ₽</label>
+                <input id="max-price" name="price" class="form-control" type="number" min="0" step="0.01">
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input id="discount" name="discount" class="form-check-input" type="checkbox">
+                    <label for="discount" class="form-check-label">Только со скидкой</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit" aria-controls="services">
+                    <svg class="icon me-1" aria-hidden="true" focusable="false"><use href="icons.svg#search"/></svg>
+                    Найти
+                </button>
+                <button class="btn btn-outline-secondary" type="reset" aria-controls="services">Сбросить</button>
+            </div>
+        </form>
+
+        <section aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Результаты поиска</h2>
+            <p id="results-count" role="status"></p>
+            <div id="catalog-error" role="alert"></div>
+            <div id="services" class="row g-3"></div>
+        </section>
+
+        <template id="service-card">
+            <div class="col-sm-6">
+                <article class="card card-body h-100">
+                    <h3 class="service-name h5"></h3>
+                    <p class="service-company mb-2"></p>
+                    <p>
+                        <span class="service-price-label visually-hidden">Цена:</span>
+                        <strong class="service-price"></strong>
+                        <span class="service-discount d-none">
+                            <span class="visually-hidden">Старая цена:</span>
+                            <del class="service-old-price text-body-secondary"></del>
+                        </span>
+                    </p>
+                    <div>
+                        <button class="btn btn-outline-primary" type="button">
+                            <svg class="icon me-1" aria-hidden="true" focusable="false"><use href="icons.svg#request"/></svg>
+                            Оставить заявку
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </template>
+
+        <dialog id="request-dialog" class="border rounded p-3" aria-labelledby="order-title" aria-describedby="request-service">
+            <h2 class="h5" id="order-title">Заявка на услугу</h2>
+            <p id="request-service"></p>
+            <p id="request-login" class="d-none"><a href="login.html">Войдите</a>, чтобы отправить заявку.</p>
+            <div id="request-error" role="alert"></div>
+            <form id="request-form" class="d-none">
+                <label for="description" class="form-label">Комментарий</label>
+                <textarea id="description" class="form-control mb-3" rows="3" maxlength="2048" autofocus></textarea>
+                <button class="btn btn-primary" type="submit">Отправить</button>
+            </form>
+            <form method="dialog" class="mt-2">
+                <button class="btn btn-outline-secondary" type="submit">Закрыть</button>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
