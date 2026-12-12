@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Миядзаки | Рестораны СПБ</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <link rel="stylesheet" href="style.css">
+    </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Рестораны СПБ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link active" aria-current="page" href="index.html">Рестораны</a>
+                <a class="nav-link" href="bookings.html">Мои Бронирования</a>
+                <a id="auth-link" class="nav-link" href="login.html">Вход</a>
+            </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        <h1>Миядзаки</h1>
+        <p>Японская кухня | Московский район | Средний чек 1200 ₽</p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            Забронировать столик
+        </button>
+        <img src="images/miyazaki.jpg" class="img-fluid mb-3 restaurant-photo" alt="Интерьер ресторана Миядзаки">
+        <h2>Меню</h2>
+        <ul>
+            <li>Рамен: 490 ₽</li>
+            <li>Ролл с лососем: 400 ₽</li>
+            <li>Моти: 250 ₽</li>
+        </ul>
+        <h2 class="mt-4">Отзывы гостей</h2>
+        <figure>
+            <blockquote class="blockquote">
+                <p>Рамен понравился, в зале достаточно светло, музыка не отвлекает</p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+                Иван | 5/5
+            </figcaption>
+        </figure>
+        <figure>
+            <blockquote class="blockquote">
+                <p>Очень вкусный Ролл с лососем, но обслуживание могло быть лучше</p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+                Мария | 4/5
+            </figcaption>
+        </figure>
+    </main>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Бронирование столика</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            <div class="modal-body">
+                <form id="booking-form">
+                    <div class="mb-3">
+                        <label for="booking-date" class="form-label">Дата</label>
+                        <input type="date" class="form-control" id="booking-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="booking-time" class="form-label">Время</label>
+                        <input type="time" class="form-control" id="booking-time" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="booking-guests" class="form-label">Количество Гостей</label>
+                        <input type="number" class="form-control" id="booking-guests" required min="1" max="8">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Подтвердить бронь</button>
+                </form>
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="booking.js"></script>
+    <script src="auth-nav.js"></script>
+  </body>
+
+</html>
