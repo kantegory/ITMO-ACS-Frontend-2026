@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m16 16 4 4"/>
+    </symbol>
+    <symbol id="request" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 14h6 M12 11v6"/>
+    </symbol>
+    <symbol id="login" viewBox="0 0 24 24">
+        <path d="M13 4h7v16h-7 M4 12h11 M10 7l5 5-5 5"/>
+    </symbol>
+    <symbol id="register" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/>
+        <path d="M3 20v-1a6 6 0 0 1 11-3 M16 12h6 M19 9v6"/>
+    </symbol>
+    <symbol id="logout" viewBox="0 0 24 24">
+        <path d="M11 4H4v16h7 M9 12h11 M15 7l5 5-5 5"/>
+    </symbol>
+</svg>
