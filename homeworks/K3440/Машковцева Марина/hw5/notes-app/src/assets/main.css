@@ -1,0 +1,21 @@
+body {
+  background-color: #f5f6f8;
+  color: #252a34;
+}
+
+main.container {
+  max-width: 900px;
+}
+
+.card {
+  border-color: #dee2e6;
+}
+
+.card-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-title {
+  overflow-wrap: anywhere;
+}
