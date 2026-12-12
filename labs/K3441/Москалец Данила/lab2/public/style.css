@@ -26,6 +26,17 @@ body :focus-visible {
     border-color: var(--field-border);
 }
 
+.icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -.125em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 #profile-email,
 #requests li {
     overflow-wrap: anywhere;
