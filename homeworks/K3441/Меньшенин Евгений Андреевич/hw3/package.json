@@ -1,0 +1,16 @@
+{
+  "name": "lozhka-hw3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Самостоятельная домашняя работа по фронтенду — hw3",
+  "scripts": {
+    "test": "node tests/integration.cjs",
+    "test:firefox": "BROWSER=firefox node tests/integration.cjs",
+    "audit": "node tests/audit.cjs",
+    "audit:states": "node tests/states.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "axe-core": "4.14.0"
+  }
+}

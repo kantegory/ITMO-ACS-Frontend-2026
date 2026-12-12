@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация — Ложка</title>
+
+
+
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+  </head>
+
+  <body><a href="#main-content" class="skip-link">Перейти к содержимому</a>
+    <nav class="navbar" aria-label="Главная навигация">
+      <div class="container py-2">
+        <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true">Л</span>Ложка</a><a class="btn btn-outline-primary" href="login.html">Уже есть аккаунт</a>
+      </div>
+    </nav>
+    <main class="auth-page" id="main-content" tabindex="-1">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <section class="paper-card auth-card mx-auto">
+              <span class="eyebrow">Присоединяйтесь</span>
+              <h1 class="section-title mt-2 mb-3">
+                Создайте свою кулинарную историю
+              </h1>
+              <p class="text-muted mb-4">
+                Сохраняйте любимое и делитесь собственными находками.
+              </p>
+              <form class="needs-validation" novalidate data-success="Аккаунт создан" aria-label="Регистрация"><p class="form-errors text-danger" role="alert" aria-live="assertive"></p>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="name">Имя</label><input class="form-control" id="name" required autocomplete="given-name" aria-describedby="name-error">
+                    <div class="invalid-feedback" id="name-error">Укажите имя.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="surname">Фамилия</label><input class="form-control" id="surname" required autocomplete="family-name" aria-describedby="surname-error">
+                    <div class="invalid-feedback" id="surname-error">Укажите фамилию.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="reg-email">Электронная почта</label><input class="form-control" id="reg-email" type="email" required autocomplete="email" aria-describedby="reg-email-error">
+                    <div class="invalid-feedback" id="reg-email-error">
+                      Введите корректный адрес.
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="reg-password">Пароль</label><input class="form-control" id="reg-password" type="password" minlength="8" required autocomplete="new-password" aria-describedby="reg-password-hint reg-password-error">
+                    <div class="form-text" id="reg-password-hint">Не менее 8 символов.</div>
+                    <div class="invalid-feedback" id="reg-password-error">Пароль слишком короткий.</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" id="terms" type="checkbox" required aria-describedby="terms-error"><label class="form-check-label" for="terms">Я принимаю правила сообщества</label>
+                      <div class="invalid-feedback" id="terms-error">Необходимо согласие.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-primary w-100" type="submit">
+                      Создать аккаунт
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <p class="text-center mt-4 mb-0">
+                Уже с нами? <a href="login.html" class="fw-bold">Войти</a>
+              </p>
+            </section>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <div class="auth-art" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="liveToast" class="toast">
+        <div class="toast-body"></div>
+      </div>
+    </div>
+    <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  <div id="announcements" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div></body>
+</html>

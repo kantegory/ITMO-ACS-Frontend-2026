@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Моя кухня — Ложка</title>
+
+
+
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+  </head>
+
+  <body><a href="#main-content" class="skip-link">Перейти к содержимому</a>
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Главная навигация">
+      <div class="container py-2">
+        <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true">Л</span>Ложка</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav mx-auto gap-lg-3">
+            <li><a class="nav-link" href="search.html">Рецепты</a></li>
+            <li><a class="nav-link" href="community.html">Сообщество</a></li>
+            <li>
+              <a class="nav-link active" href="profile.html" aria-current="page">Моя кухня</a>
+            </li>
+          </ul>
+          <a class="btn btn-outline-primary" href="login.html">Выйти</a>
+        </div>
+      </div>
+    </nav>
+    <main class="profile-page" id="main-content" tabindex="-1">
+      <div class="profile-cover" aria-hidden="true"></div>
+      <section class="container profile-layout pb-5">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4">
+            <div class="paper-card profile-card p-4">
+              <div class="avatar" aria-hidden="true">МП</div>
+              <h1 class="h2 mt-3 mb-1">Мария Петрова</h1>
+              <div class="text-muted mb-3">@maria.cooks · Санкт-Петербург</div>
+              <p>
+                Готовлю простую сезонную еду и верю, что хороший ужин способен
+                исправить любой день.
+              </p>
+              <button class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#editProfile" type="button">
+                <i class="bi bi-pencil me-2" aria-hidden="true"></i>Редактировать профиль
+              </button>
+              <div class="row g-2 mt-3">
+                <div class="col-4">
+                  <div class="stat">
+                    <strong>24</strong><small>рецепта</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat">
+                    <strong>1,8k</strong><small>читателей</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat">
+                    <strong>86</strong><small>подписок</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8 profile-content">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+              <div>
+                <span class="eyebrow">Личная коллекция</span>
+                <h2 class="section-title mt-1">Сохранённые рецепты</h2>
+              </div>
+              <button class="btn btn-primary" type="button">
+                <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Новый рецепт
+              </button>
+            </div>
+            <ul class="nav nav-pills profile-tabs mb-4" role="tablist" aria-label="Рецепты в личном кабинете">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#saved" type="button" role="tab" id="saved-tab" aria-controls="saved" aria-selected="true" tabindex="0">
+                  Сохранённые
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#mine" type="button" role="tab" id="mine-tab" aria-controls="mine" aria-selected="false" tabindex="-1">
+                  Мои публикации
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#drafts" type="button" role="tab" id="drafts-tab" aria-controls="drafts" aria-selected="false" tabindex="-1">
+                  Черновики
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="saved" role="tabpanel" aria-labelledby="saved-tab" tabindex="0">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <article class="paper-card hoverable">
+                      <div class="recipe-visual visual-2">
+                        <span class="food-emoji" aria-hidden="true">🥗</span>
+                      </div>
+                      <div class="p-4">
+                        <span class="tag-pill">Коллекция «На каждый день»</span>
+                        <h3 class="h4 mt-3">Зелёный боул</h3>
+                        <a href="recipe.html" class="fw-bold">Открыть рецепт</a>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="col-md-6">
+                    <article class="paper-card hoverable">
+                      <div class="recipe-visual visual-3">
+                        <span class="food-emoji" aria-hidden="true">🥞</span>
+                      </div>
+                      <div class="p-4">
+                        <span class="tag-pill">Коллекция «Завтраки»</span>
+                        <h3 class="h4 mt-3">Панкейки с ягодами</h3>
+                        <a href="recipe.html" class="fw-bold">Открыть рецепт</a>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="mine" role="tabpanel" aria-labelledby="mine-tab" tabindex="0">
+                <div class="paper-card p-5 text-center">
+                  <div class="display-5">👩‍🍳</div>
+                  <h3>Пора поделиться рецептом</h3>
+                  <p class="text-muted">
+                    Ваша первая публикация появится здесь.
+                  </p>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="drafts" role="tabpanel" aria-labelledby="drafts-tab" tabindex="0">
+                <div class="paper-card p-5 text-center">
+                  <h3>Черновиков пока нет</h3>
+                  <p class="text-muted mb-0">
+                    Начните новый рецепт и сохраните его на потом.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="modal fade" id="editProfile" tabindex="-1" aria-labelledby="editProfile-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form class="needs-validation" novalidate data-success="Профиль обновлён" aria-label="Редактирование профиля"><p class="form-errors text-danger" role="alert" aria-live="assertive"></p>
+            <div class="modal-header">
+              <h2 class="modal-title h4" id="editProfile-title">Редактировать профиль</h2>
+              <button class="btn-close" data-bs-dismiss="modal" type="button" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+              <label class="form-label" for="bio">О себе</label><textarea class="form-control" id="bio" rows="4" required aria-describedby="bio-hint">
+Готовлю простую сезонную еду и верю, что хороший ужин способен исправить любой день.</textarea>
+            <p id="bio-hint" class="form-text">Введите текст. Поле обязательно для заполнения.</p></div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">
+                Отмена</button><button class="btn btn-primary" type="submit">Сохранить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="liveToast" class="toast">
+        <div class="toast-body"></div>
+      </div>
+    </div>
+    <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  <div id="announcements" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div></body>
+</html>

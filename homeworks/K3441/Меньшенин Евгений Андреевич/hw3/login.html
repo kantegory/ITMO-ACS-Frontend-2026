@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — Ложка</title>
+<script src="assets/js/theme.js"></script>
+
+
+
+    <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+  </head>
+
+  <body><a href="#main-content" class="skip-link">Перейти к содержимому</a>
+    <nav class="navbar" aria-label="Главная навигация">
+      <div class="container py-2">
+        <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true">Л</span>Ложка</a><a class="btn btn-outline-primary" href="register.html">Создать аккаунт</a>
+      </div>
+    <div class="theme-control"><label for="color-theme">Цветовая тема</label><select id="color-theme" class="form-select form-select-sm" aria-label="Цветовая тема"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div></nav>
+    <main class="auth-page" id="main-content" tabindex="-1">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 d-none d-lg-block">
+            <div class="auth-art" aria-hidden="true"></div>
+          </div>
+          <div class="col-lg-6">
+            <section class="paper-card auth-card mx-auto">
+              <span class="eyebrow">С возвращением</span>
+              <h1 class="section-title mt-2 mb-3">Войдите на кухню</h1>
+              <p class="text-muted mb-4">
+                Ваши рецепты, подписки и подборки уже ждут.
+              </p>
+              <form class="needs-validation" novalidate data-success="Вы успешно вошли" aria-label="Вход в аккаунт"><p class="form-errors text-danger" role="alert" aria-live="assertive"></p>
+                <div class="mb-3">
+                  <label class="form-label" for="email">Электронная почта</label><input class="form-control" id="email" type="email" placeholder="name@example.com" required autocomplete="email" aria-describedby="email-error">
+                  <div class="invalid-feedback" id="email-error">Введите корректный адрес.</div>
+                </div>
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between">
+                    <label class="form-label" for="password">Пароль</label><a href="#" class="small">Забыли пароль?</a>
+                  </div>
+                  <input class="form-control" id="password" type="password" minlength="6" required autocomplete="current-password" aria-describedby="password-error">
+                  <div class="invalid-feedback" id="password-error">Не менее 6 символов.</div>
+                </div>
+                <div class="form-check mb-4">
+                  <input class="form-check-input" id="remember" type="checkbox"><label class="form-check-label" for="remember">Запомнить меня</label>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">
+                  Войти
+                </button>
+              </form>
+              <div class="text-center text-muted my-4">или</div>
+              <button class="btn btn-outline-dark w-100" type="button">
+                <i class="bi bi-google me-2" aria-hidden="true"></i>Продолжить с Google
+              </button>
+              <p class="text-center mt-4 mb-0">
+                Впервые здесь?
+                <a href="register.html" class="fw-bold">Зарегистрироваться</a>
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="liveToast" class="toast">
+        <div class="toast-body"></div>
+      </div>
+    </div>
+    <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  <div id="announcements" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div></body>
+</html>

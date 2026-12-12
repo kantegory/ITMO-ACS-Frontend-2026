@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-12T09:47:33.368Z",
+  "browser": "Chromium 151.0.7922.34",
+  "baseURL": "http://127.0.0.1:5173",
+  "checks": [
+    "home and featured recipe card render from Lab 3",
+    "search navigates to the catalog and opens the recipe",
+    "protected profile redirects to login and displays favorites after successful sign-in",
+    "notebook is absent from navigation, Vue routes and API"
+  ],
+  "screenshotFiles": [
+    "00-lozhka-home-desktop.png",
+    "01-recipe-card.png",
+    "02-catalog-search.png",
+    "03-auth-form.png",
+    "04-profile.png"
+  ],
+  "pageErrors": []
+}

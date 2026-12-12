@@ -1,0 +1,1526 @@
+{
+  "date": "2026-11-08T13:24:48.350Z",
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "state": "keyboard-outline-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "invalid-login-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"email\" type=\"email\" placeholder=\"name@example.com\" required=\"\" autocomplete=\"email\" aria-describedby=\"email-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#email"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"email\" type=\"email\" placeholder=\"name@example.com\" required=\"\" autocomplete=\"email\" aria-describedby=\"email-error\" aria-invalid=\"true\">",
+              "target": [
+                "#email"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"password\" type=\"password\" minlength=\"6\" required=\"\" autocomplete=\"current-password\" aria-describedby=\"password-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#password"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"password\" type=\"password\" minlength=\"6\" required=\"\" autocomplete=\"current-password\" aria-describedby=\"password-error\" aria-invalid=\"true\">",
+              "target": [
+                "#password"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "invalid-register-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"name\" required=\"\" autocomplete=\"given-name\" aria-describedby=\"name-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#name"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"name\" required=\"\" autocomplete=\"given-name\" aria-describedby=\"name-error\" aria-invalid=\"true\">",
+              "target": [
+                "#name"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"surname\" required=\"\" autocomplete=\"family-name\" aria-describedby=\"surname-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#surname"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"surname\" required=\"\" autocomplete=\"family-name\" aria-describedby=\"surname-error\" aria-invalid=\"true\">",
+              "target": [
+                "#surname"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"reg-email\" type=\"email\" required=\"\" autocomplete=\"email\" aria-describedby=\"reg-email-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#reg-email"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"reg-email\" type=\"email\" required=\"\" autocomplete=\"email\" aria-describedby=\"reg-email-error\" aria-invalid=\"true\">",
+              "target": [
+                "#reg-email"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"reg-password\" type=\"password\" minlength=\"8\" required=\"\" autocomplete=\"new-password\" aria-describedby=\"reg-password-hint reg-password-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#reg-password"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"reg-password\" type=\"password\" minlength=\"8\" required=\"\" autocomplete=\"new-password\" aria-describedby=\"reg-password-hint reg-password-error\" aria-invalid=\"true\">",
+              "target": [
+                "#reg-password"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "empty-search-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+                      "target": [
+                        "#type"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+              "target": [
+                "#type"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+                      "target": [
+                        "#difficulty"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+              "target": [
+                "#difficulty"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+                      "target": [
+                        "#time"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+              "target": [
+                "#time"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "comment-favorite-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "share-dialog-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profile-dialog-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "social-pressed-light",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "keyboard-outline-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "invalid-login-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"email\" type=\"email\" placeholder=\"name@example.com\" required=\"\" autocomplete=\"email\" aria-describedby=\"email-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#email"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"email\" type=\"email\" placeholder=\"name@example.com\" required=\"\" autocomplete=\"email\" aria-describedby=\"email-error\" aria-invalid=\"true\">",
+              "target": [
+                "#email"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"password\" type=\"password\" minlength=\"6\" required=\"\" autocomplete=\"current-password\" aria-describedby=\"password-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#password"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"password\" type=\"password\" minlength=\"6\" required=\"\" autocomplete=\"current-password\" aria-describedby=\"password-error\" aria-invalid=\"true\">",
+              "target": [
+                "#password"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "invalid-register-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"name\" required=\"\" autocomplete=\"given-name\" aria-describedby=\"name-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#name"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"name\" required=\"\" autocomplete=\"given-name\" aria-describedby=\"name-error\" aria-invalid=\"true\">",
+              "target": [
+                "#name"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"surname\" required=\"\" autocomplete=\"family-name\" aria-describedby=\"surname-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#surname"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"surname\" required=\"\" autocomplete=\"family-name\" aria-describedby=\"surname-error\" aria-invalid=\"true\">",
+              "target": [
+                "#surname"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"reg-email\" type=\"email\" required=\"\" autocomplete=\"email\" aria-describedby=\"reg-email-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#reg-email"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"reg-email\" type=\"email\" required=\"\" autocomplete=\"email\" aria-describedby=\"reg-email-error\" aria-invalid=\"true\">",
+              "target": [
+                "#reg-email"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "emptyValue",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<input class=\"form-control\" id=\"reg-password\" type=\"password\" minlength=\"8\" required=\"\" autocomplete=\"new-password\" aria-describedby=\"reg-password-hint reg-password-error\" aria-invalid=\"true\">",
+                      "target": [
+                        "#reg-password"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has no value; test color contrast with a value entered"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<input class=\"form-control\" id=\"reg-password\" type=\"password\" minlength=\"8\" required=\"\" autocomplete=\"new-password\" aria-describedby=\"reg-password-hint reg-password-error\" aria-invalid=\"true\">",
+              "target": [
+                "#reg-password"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "empty-search-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+                      "target": [
+                        "#type"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"type\" name=\"type\" data-filter=\"\">",
+              "target": [
+                "#type"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+                      "target": [
+                        "#difficulty"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"difficulty\" name=\"difficulty\" data-filter=\"\">\n                  <option value=\"\">Любая</option>\n                  <option value=\"easy\">Легко</option>\n                  <option value=\"medium\">Средне</option>\n                </select>",
+              "target": [
+                "#difficulty"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+                      "target": [
+                        "#time"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select class=\"form-select\" id=\"time\" name=\"time\" data-filter=\"\">",
+              "target": [
+                "#time"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "comment-favorite-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "share-dialog-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profile-dialog-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "social-pressed-dark",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": "bgImage",
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+                      "target": [
+                        "#color-theme"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element's background color could not be determined due to a background image"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<select id=\"color-theme\" class=\"form-select form-select-sm\" aria-label=\"Цветовая тема\"><option value=\"system\">Как в системе</option><option value=\"light\">Светлая</option><option value=\"dark\">Тёмная</option></select>",
+              "target": [
+                "#color-theme"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

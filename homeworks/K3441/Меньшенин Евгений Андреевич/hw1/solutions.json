@@ -1,0 +1,368 @@
+{
+  "froggy": [
+    {
+      "level": 1,
+      "title": "justify-content 1",
+      "solution": "justify-content: flex-end;"
+    },
+    {
+      "level": 2,
+      "title": "justify-content 2",
+      "solution": "justify-content: center;"
+    },
+    {
+      "level": 3,
+      "title": "justify-content 3",
+      "solution": "justify-content: space-around;"
+    },
+    {
+      "level": 4,
+      "title": "justify-content 4",
+      "solution": "justify-content: space-between;"
+    },
+    {
+      "level": 5,
+      "title": "align-items 1",
+      "solution": "align-items: flex-end;"
+    },
+    {
+      "level": 6,
+      "title": "align-items 2",
+      "solution": "justify-content: center;\nalign-items: center;"
+    },
+    {
+      "level": 7,
+      "title": "align-items 3",
+      "solution": "justify-content: space-around;\nalign-items: flex-end;"
+    },
+    {
+      "level": 8,
+      "title": "flex-direction 1",
+      "solution": "flex-direction: row-reverse;"
+    },
+    {
+      "level": 9,
+      "title": "flex-direction 2",
+      "solution": "flex-direction: column;"
+    },
+    {
+      "level": 10,
+      "title": "flex-direction 3",
+      "solution": "flex-direction: row-reverse;\njustify-content: flex-end;"
+    },
+    {
+      "level": 11,
+      "title": "flex-direction 4",
+      "solution": "flex-direction: column;\njustify-content: flex-end;"
+    },
+    {
+      "level": 12,
+      "title": "flex-direction 5",
+      "solution": "flex-direction: column-reverse;\njustify-content: space-between;"
+    },
+    {
+      "level": 13,
+      "title": "flex-direction 6",
+      "solution": "flex-direction: row-reverse;\njustify-content: center;\nalign-items: flex-end;"
+    },
+    {
+      "level": 14,
+      "title": "order 1",
+      "solution": "order: 2;"
+    },
+    {
+      "level": 15,
+      "title": "order 2",
+      "solution": "order: -1;"
+    },
+    {
+      "level": 16,
+      "title": "align-self 1",
+      "solution": "align-self: flex-end;"
+    },
+    {
+      "level": 17,
+      "title": "align-self 2",
+      "solution": "align-self: flex-end;\norder: 2;"
+    },
+    {
+      "level": 18,
+      "title": "flex-wrap 1",
+      "solution": "flex-wrap: wrap;"
+    },
+    {
+      "level": 19,
+      "title": "flex-wrap 2",
+      "solution": "flex-direction: column;\nflex-wrap: wrap;"
+    },
+    {
+      "level": 20,
+      "title": "flex-flow 1",
+      "solution": "flex-flow: column wrap;"
+    },
+    {
+      "level": 21,
+      "title": "align-content 1",
+      "solution": "align-content: flex-start;"
+    },
+    {
+      "level": 22,
+      "title": "align-content 2",
+      "solution": "align-content: flex-end;"
+    },
+    {
+      "level": 23,
+      "title": "align-content 3",
+      "solution": "flex-direction: column-reverse;\nalign-content: center;"
+    },
+    {
+      "level": 24,
+      "title": "align-content 4",
+      "solution": "flex-direction: column-reverse;\nflex-wrap: wrap-reverse;\nalign-content: space-between;\njustify-content: center;"
+    }
+  ],
+  "garden": [
+    {
+      "level": 1,
+      "title": "grid-column-start 1",
+      "solution": "grid-column-start: 3;"
+    },
+    {
+      "level": 2,
+      "title": "grid-column-start 2",
+      "solution": "grid-column-start: 5;"
+    },
+    {
+      "level": 3,
+      "title": "grid-column-end 1",
+      "solution": "grid-column-end: 4;"
+    },
+    {
+      "level": 4,
+      "title": "grid-column-end 2",
+      "solution": "grid-column-end: 2;"
+    },
+    {
+      "level": 5,
+      "title": "grid-column-end 3",
+      "solution": "grid-column-end: -2;"
+    },
+    {
+      "level": 6,
+      "title": "grid-column-start 3",
+      "solution": "grid-column-start: -3;"
+    },
+    {
+      "level": 7,
+      "title": "grid-column-end 4",
+      "solution": "grid-column-end: span 2;"
+    },
+    {
+      "level": 8,
+      "title": "grid-column-end 5",
+      "solution": "grid-column-end: span 5;"
+    },
+    {
+      "level": 9,
+      "title": "grid-column-start 4",
+      "solution": "grid-column-start: span 3;"
+    },
+    {
+      "level": 10,
+      "title": "grid-column 1",
+      "solution": "grid-column: 4 / 6;"
+    },
+    {
+      "level": 11,
+      "title": "grid-column 2",
+      "solution": "grid-column: 2 / 5;"
+    },
+    {
+      "level": 12,
+      "title": "grid-row-start 1",
+      "solution": "grid-row-start: 3;"
+    },
+    {
+      "level": 13,
+      "title": "grid-row-start 2",
+      "solution": "grid-row: 3 / 6;"
+    },
+    {
+      "level": 14,
+      "title": "grid-column-row 1",
+      "solution": "grid-column: 2;\ngrid-row: 5;"
+    },
+    {
+      "level": 15,
+      "title": "grid-column-row 2",
+      "solution": "grid-column: 2 / 6;\ngrid-row: 1 / 6;"
+    },
+    {
+      "level": 16,
+      "title": "grid-area 1",
+      "solution": "grid-area: 1 / 2 / 4 / 6;"
+    },
+    {
+      "level": 17,
+      "title": "grid-area 2",
+      "solution": "grid-area: 2 / 3 / 5 / 6;"
+    },
+    {
+      "level": 18,
+      "title": "order 1",
+      "solution": "order: 2;"
+    },
+    {
+      "level": 19,
+      "title": "order 2",
+      "solution": "order: -1;"
+    },
+    {
+      "level": 20,
+      "title": "grid-template-columns 1",
+      "solution": "grid-template-columns: 50% 50%;"
+    },
+    {
+      "level": 21,
+      "title": "grid-template-columns 2",
+      "solution": "grid-template-columns: repeat(8, 12.5%);"
+    },
+    {
+      "level": 22,
+      "title": "grid-template-columns 4",
+      "solution": "grid-template-columns: 100px 3em 40%;"
+    },
+    {
+      "level": 23,
+      "title": "grid-template-columns 5",
+      "solution": "grid-template-columns: 1fr 5fr;"
+    },
+    {
+      "level": 24,
+      "title": "grid-template-columns 3",
+      "solution": "grid-template-columns: 50px 1fr 1fr 1fr 50px;"
+    },
+    {
+      "level": 25,
+      "title": "grid-template-columns 6",
+      "solution": "grid-template-columns: 75px 3fr 2fr;"
+    },
+    {
+      "level": 26,
+      "title": "grid-template-rows 1",
+      "solution": "grid-template-rows: 50px 0 0 0 1fr;"
+    },
+    {
+      "level": 27,
+      "title": "grid-template 1",
+      "solution": "grid-template: 60% 1fr / 200px 1fr;"
+    },
+    {
+      "level": 28,
+      "title": "grid-template 2",
+      "solution": "grid-template: 1fr 50px / 20% 1fr;"
+    }
+  ],
+  "git": [
+    {
+      "id": "intro1",
+      "title": "Знакомство с Git Commit ",
+      "solution": "git commit;git commit"
+    },
+    {
+      "id": "intro2",
+      "title": "Ветвление в Git",
+      "solution": "git branch bugFix;git switch bugFix"
+    },
+    {
+      "id": "intro3",
+      "title": "Слияния веток в Git",
+      "solution": "git switch -c bugFix;git commit;git switch main;git commit;git merge bugFix"
+    },
+    {
+      "id": "intro4",
+      "title": "Введение в rebase",
+      "solution": "git switch -c bugFix;git commit;git switch main;git commit;git switch bugFix;git rebase main"
+    },
+    {
+      "id": "remote1",
+      "title": "Введение в клонирование",
+      "solution": "git clone"
+    },
+    {
+      "id": "remote2",
+      "title": "Удалённые ветки",
+      "solution": "git commit;git switch o/main;git commit"
+    },
+    {
+      "id": "remote3",
+      "title": "Git fetch",
+      "solution": "git fetch"
+    },
+    {
+      "id": "remote4",
+      "title": "Git pull",
+      "solution": "git pull"
+    },
+    {
+      "id": "remote5",
+      "title": "Коллективная работа",
+      "solution": "git clone;git fakeTeamwork 2;git commit ;git pull"
+    },
+    {
+      "id": "remote6",
+      "title": "Git push",
+      "solution": "git commit;git commit;git push"
+    },
+    {
+      "id": "remote7",
+      "title": "Расхождение в истории",
+      "solution": "git clone;git fakeTeamwork;git commit;git pull --rebase;git push"
+    },
+    {
+      "id": "remote8",
+      "title": "Заблокированная ветвь main",
+      "solution": "git branch -f main o/main; git switch -c feature C2; git push origin feature"
+    },
+    {
+      "id": "remoteAdvanced1",
+      "title": "Push Мастер!",
+      "solution": "git fetch;git rebase o/main side1;git rebase side1 side2;git rebase side2 side3;git rebase side3 main;git push"
+    },
+    {
+      "id": "remoteAdvanced2",
+      "title": "Слияние с удалённым репозиторием",
+      "solution": "git switch main;git pull;git merge side1;git merge side2;git merge side3;git push"
+    },
+    {
+      "id": "remoteAdvanced3",
+      "title": "Слежка за удалённым репозиторием",
+      "solution": "git switch -c side o/main;git commit;git pull --rebase;git push"
+    },
+    {
+      "id": "remoteAdvanced4",
+      "title": "Аргументы git push",
+      "solution": "git push origin main;git push origin foo"
+    },
+    {
+      "id": "remoteAdvanced5",
+      "title": "Аргументы для push -- расширенная версия!",
+      "solution": "git push origin main^:foo;git push origin foo:main"
+    },
+    {
+      "id": "remoteAdvanced6",
+      "title": "Аргументы для fetch",
+      "solution": "git fetch origin c3:foo;git fetch origin c6:main;git switch foo;git merge main"
+    },
+    {
+      "id": "remoteAdvanced7",
+      "title": "Пустой источник",
+      "solution": "git push origin :foo;git fetch origin :bar"
+    },
+    {
+      "id": "remoteAdvanced8",
+      "title": "Аргументы для pull",
+      "solution": "git pull origin c3:foo;git pull origin c2:side"
+    }
+  ]
+}

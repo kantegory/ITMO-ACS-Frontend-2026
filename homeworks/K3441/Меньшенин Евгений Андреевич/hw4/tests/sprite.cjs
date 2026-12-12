@@ -1,0 +1,13 @@
+const {chromium,firefox}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+(async()=>{const engine=process.env.BROWSER==='firefox'?firefox:chromium;const b=await engine.launch();const page=await b.newPage({viewport:{width:1440,height:1000}});const base=process.env.BASE_URL||'http://127.0.0.1:8766/hw4';const evidence=[];const seen=new Set();
+async function inspect(state){await page.waitForFunction(()=>[...document.querySelectorAll('svg.icon')].filter(n=>n.getBoundingClientRect().width>0).every(n=>n.getBBox().width>0&&n.getBBox().height>0));const icons=await page.locator('svg.icon').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().width>0).map(n=>({symbol:n.querySelector('use').getAttribute('href').split('#')[1],width:n.getBBox().width,height:n.getBBox().height,decorative:n.getAttribute('aria-hidden')==='true'})));icons.forEach(i=>{seen.add(i.symbol);assert.ok(i.width>0&&i.height>0&&i.decorative);});evidence.push({state,icons});}
+for(const theme of ['light','dark']){
+ for(const file of ['index','search','recipe','profile','community','login','register']){
+  await page.goto(`${base}/${file}.html`);await page.getByLabel('Цветовая тема').selectOption(theme);await inspect(file+'-'+theme);
+ }
+ await page.goto(base+'/recipe.html');await page.locator('[data-favorite]').click();const heart=page.locator('[data-favorite] .icon-heart');assert.notEqual(await heart.evaluate(n=>getComputedStyle(n).fill),'none');await page.locator('[data-favorite]').screenshot({path:path.join(__dirname,'../evidence',`saved-heart-${process.env.BROWSER||'chromium'}-${theme}.png`)});
+ await page.getByRole('button',{name:'Поделиться',exact:true}).click();await page.waitForFunction(()=>document.activeElement?.id==='shareModal');await inspect('share-dialog-'+theme);
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'/index.html');await inspect('mobile-'+theme);await page.setViewportSize({width:1440,height:1000});
+}
+const expected=['arrow-right','bookmark','chat','check-circle-fill','clock','google','heart','pencil','person-circle','plus-lg','search','share','star-fill','stars','menu','close','chevron-down'];assert.deepEqual([...seen].sort(),expected.sort());
+fs.writeFileSync(path.join(__dirname,'../evidence',`sprite-${process.env.BROWSER||'chromium'}.json`),JSON.stringify({date:new Date().toISOString(),browser:b.version(),symbols:[...seen].sort(),checks:evidence},null,2));console.log('PASS all 17 symbols render with nonzero geometry in '+b.version());await b.close();})().catch(e=>{console.error(e);process.exitCode=1;});
