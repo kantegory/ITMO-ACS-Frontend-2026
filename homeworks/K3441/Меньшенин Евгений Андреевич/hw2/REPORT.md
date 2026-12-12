@@ -48,6 +48,27 @@ Firefox проверен через настоящий backend DevTools: вре�
 
 Дополнительно axe-core с правилами WCAG A/AA и WCAG 2.1 A/AA не выявил нарушений на **7 страницах и 8 интерактивных состояниях**. В `incomplete` сохранены случаи определения контраста на градиентном фоне и на `select` со встроенной SVG-стрелкой Bootstrap. Они не переименованы в успешно пройденные проверки. Дополнительные измерения контраста и именованных элементов выполнены Firefox. Автоматические проверки и клавиатурные сценарии не заменяют отдельного полного теста с программой экранного доступа.
 
+## Сравнение Lighthouse до и после — 12.12.2026
+
+Повторно проверена только главная страница `index.html` исходной ЛР1 и текущей HW2. Оба запуска выполнены Lighthouse 13.6.0 в Chromium 151.0.7922.34 с одинаковыми desktop-настройками 1440 × 1000 и масштабом 1. Результаты от 08.11.2026 выше сохранены отдельно.
+
+| Версия | Accessibility | Неуспешные проверки | Предупреждения запуска |
+| --- | ---: | --- | --- |
+| До, ЛР1 | 95 | `color-contrast` — недостаточный контраст текста и фона | Нет |
+| После, HW2 | 100 | Нет | Нет |
+
+Исходная версия загружала Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Manrope и Lora с исходных CDN; ответы и применение стилей и шрифтов проверены до аудита. Во время аудита эти ресурсы также вернули HTTP 200. Запрос отсутствующего `favicon.ico` вернул 404; предупреждений запуска Lighthouse при этом нет. Сетевые ответы, настройки и происхождение снимков приведены в [сведениях о запуске](evidence/lighthouse-before-after/run.json).
+
+**До:** [HTML](evidence/lighthouse-before-after/before.html), [JSON](evidence/lighthouse-before-after/before.json).
+
+![Lighthouse Accessibility до изменений — 95](evidence/lighthouse-before-after/before.png)
+
+**После:** [HTML](evidence/lighthouse-before-after/after.html), [JSON](evidence/lighthouse-before-after/after.json).
+
+![Lighthouse Accessibility после изменений — 100](evidence/lighthouse-before-after/after.png)
+
+Автоматический аудит выявляет лишь часть проблем доступности; оценка не заменяет ручную проверку и тестирование с программой экранного доступа.
+
 ## Скриншоты
 
 ![Главная страница](evidence/index-desktop.png)
@@ -65,3 +86,21 @@ HTML5, CSS3, JavaScript, Bootstrap 5.3.3, Playwright 1.62.1, Chromium 151.0.7922
 ## Вывод
 
 Доступность всех семи страниц и динамических состояний улучшена и проверена в двух браузерах, Google Lighthouse и backend Firefox DevTools. Сохранены исходные данные проверок, включая одно предупреждение Firefox и неопределённые автоматические проверки контраста.
+
+
+## Дополнительный аудит шести страниц — 12.12.2026
+
+Автоматический аудит Accessibility при первоначальной загрузке каждой страницы без входа и взаимодействий, Lighthouse 13.6.0, Chromium 151.0.7922.34, desktop 1440 × 1000, DPR 1, throttling provided. Этот запуск относится к шести страницам; результаты главной страницы и замеры 08.11.2026 выше сохранены отдельно.
+
+В исходных страницах загрузились объявленные Google Fonts Manrope и Lora; текущие страницы не подключают их внешнюю таблицу стилей и используют запасные системные и serif-шрифты по CSS. CSS, JavaScript и шрифт иконок проверены; подмены ресурсов не применялись. На страницах без иконок загрузка шрифта иконок проверена отдельно, поскольку браузер не запрашивает неиспользуемый шрифт.
+
+Во всех шести исходных проверках обнаружен `color-contrast`; в текущих проверках непройденных автоматических проверок нет. Во всех 12 отчётах предупреждения Lighthouse и ошибки выполнения отсутствуют. Оценка не заменяет ручную проверку доступности, клавиатуры, скринридера и интерактивных состояний; они в этом запуске не проверялись.
+
+| Страница | До | После | Файлы до | Файлы после | Метаданные |
+| --- | ---: | ---: | --- | --- | --- |
+| search.html | 94 | 100 | [JSON](evidence/lighthouse-before-after/search/before.json), [HTML](evidence/lighthouse-before-after/search/before.html), [PNG](evidence/lighthouse-before-after/search/before.png) | [JSON](evidence/lighthouse-before-after/search/after.json), [HTML](evidence/lighthouse-before-after/search/after.html), [PNG](evidence/lighthouse-before-after/search/after.png) | [run.json](evidence/lighthouse-before-after/search/run.json) |
+| login.html | 92 | 100 | [JSON](evidence/lighthouse-before-after/login/before.json), [HTML](evidence/lighthouse-before-after/login/before.html), [PNG](evidence/lighthouse-before-after/login/before.png) | [JSON](evidence/lighthouse-before-after/login/after.json), [HTML](evidence/lighthouse-before-after/login/after.html), [PNG](evidence/lighthouse-before-after/login/after.png) | [run.json](evidence/lighthouse-before-after/login/run.json) |
+| register.html | 93 | 100 | [JSON](evidence/lighthouse-before-after/register/before.json), [HTML](evidence/lighthouse-before-after/register/before.html), [PNG](evidence/lighthouse-before-after/register/before.png) | [JSON](evidence/lighthouse-before-after/register/after.json), [HTML](evidence/lighthouse-before-after/register/after.html), [PNG](evidence/lighthouse-before-after/register/after.png) | [run.json](evidence/lighthouse-before-after/register/run.json) |
+| recipe.html | 96 | 100 | [JSON](evidence/lighthouse-before-after/recipe/before.json), [HTML](evidence/lighthouse-before-after/recipe/before.html), [PNG](evidence/lighthouse-before-after/recipe/before.png) | [JSON](evidence/lighthouse-before-after/recipe/after.json), [HTML](evidence/lighthouse-before-after/recipe/after.html), [PNG](evidence/lighthouse-before-after/recipe/after.png) | [run.json](evidence/lighthouse-before-after/recipe/run.json) |
+| profile.html | 96 | 100 | [JSON](evidence/lighthouse-before-after/profile/before.json), [HTML](evidence/lighthouse-before-after/profile/before.html), [PNG](evidence/lighthouse-before-after/profile/before.png) | [JSON](evidence/lighthouse-before-after/profile/after.json), [HTML](evidence/lighthouse-before-after/profile/after.html), [PNG](evidence/lighthouse-before-after/profile/after.png) | [run.json](evidence/lighthouse-before-after/profile/run.json) |
+| community.html | 92 | 100 | [JSON](evidence/lighthouse-before-after/community/before.json), [HTML](evidence/lighthouse-before-after/community/before.html), [PNG](evidence/lighthouse-before-after/community/before.png) | [JSON](evidence/lighthouse-before-after/community/after.json), [HTML](evidence/lighthouse-before-after/community/after.html), [PNG](evidence/lighthouse-before-after/community/after.png) | [run.json](evidence/lighthouse-before-after/community/run.json) |

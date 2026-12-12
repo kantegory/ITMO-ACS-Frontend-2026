@@ -1,22 +1,19 @@
 {
-  "checkedAt": "2026-11-08T13:19:36.860Z",
+  "checkedAt": "2026-12-12T09:47:33.368Z",
   "browser": "Chromium 151.0.7922.34",
-  "baseURL": "http://127.0.0.1:8080/",
-  "viewport": {
-    "desktop": "1440×1150",
-    "mobile": "390×844"
-  },
+  "baseURL": "http://127.0.0.1:5173",
   "checks": [
-    "mounted GET renders the real API notes and NoteCard props",
-    "real POST 201 followed by GET renders the created note and clears both inputs",
-    "empty second submission does not reuse the cleared reactive model or create a duplicate",
-    "after reload, Pinia persistence keeps cards visible when API requests are blocked",
-    "retry recovers the real API list",
-    "real GET [] displays the empty state and replaces the cached list",
-    "390px mobile viewport has no horizontal overflow",
-    "no uncaught browser JavaScript errors"
+    "home and featured recipe card render from Lab 3",
+    "search navigates to the catalog and opens the recipe",
+    "protected profile redirects to login and displays favorites after successful sign-in",
+    "notebook is absent from navigation, Vue routes and API"
   ],
-  "screenshots": 8,
-  "pageErrors": [],
-  "note": "Offline scenario blocks API requests in Playwright; empty state uses a temporary empty local database. Original database restored."
+  "screenshotFiles": [
+    "00-lozhka-home-desktop.png",
+    "01-recipe-card.png",
+    "02-catalog-search.png",
+    "03-auth-form.png",
+    "04-profile.png"
+  ],
+  "pageErrors": []
 }
