@@ -9,57 +9,42 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link visually-hidden-focusable" href="#main-content">Перейти к основному содержимому</a>
-    <header class="navbar bg-dark" data-bs-theme="dark">
-        <nav class="container flex-wrap gap-2" aria-label="Основная навигация">
-            <a class="navbar-brand fw-semibold" href="index.html">Sangel</a>
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link" href="index.html">Поиск услуг</a>
-                <a class="nav-link active" href="profile.html" aria-current="page">Личный кабинет</a>
+    <a class="visually-hidden-focusable" href="#main-content">Перейти к основному содержимому</a>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand container flex-wrap" aria-label="Основное меню">
+            <a class="navbar-brand" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-wrap">
+                <a class="nav-link" href="index.html">Услуги</a>
+                <a class="nav-link active" aria-current="page" href="profile.html">Личный кабинет</a>
                 <a class="nav-link" href="login.html" data-guest>Вход</a>
                 <a class="nav-link" href="register.html" data-guest>Регистрация</a>
             </div>
         </nav>
     </header>
 
-    <main class="container py-4" id="main-content" tabindex="-1">
-        <h1 class="h2 mb-4">Личный кабинет</h1>
-        <div id="profile-status" class="text-body-secondary" role="status"></div>
-        <div id="guest-profile" class="alert alert-light border" hidden>
-            Чтобы открыть профиль и посмотреть заявки, <a href="login.html">войдите в аккаунт</a> или <a href="register.html">зарегистрируйтесь</a>.
-        </div>
-        <div id="profile" class="row g-4" hidden>
-            <section class="col-md-4" aria-labelledby="profile-title">
-                <div class="card card-body">
-                    <h2 id="profile-title" class="h5 mb-3">Профиль</h2>
-                    <p id="profile-name" class="fw-semibold mb-1"></p>
-                    <p id="profile-email" class="text-body-secondary mb-3"></p>
-                    <div>
-                        <button id="logout" class="btn btn-outline-secondary" type="button">Выйти</button>
-                    </div>
-                </div>
-            </section>
-
-            <section class="col-md-8" aria-labelledby="requests-title">
-                <h2 id="requests-title" class="h5 mb-3">Мои заявки</h2>
-                <ul id="requests" class="list-group"></ul>
-                <p id="no-requests" class="text-body-secondary" hidden>Заявок пока нет. <a href="index.html">Перейти к поиску услуг</a>.</p>
-            </section>
-        </div>
-    </main>
-
-    <template id="request-item">
-        <li class="list-group-item py-3">
-            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                <h3 class="request-name h6 mb-0"></h3>
-                <span class="badge text-bg-light border">
-                    <span class="visually-hidden">Статус:</span>
-                    <span class="request-status"></span>
-                </span>
+    <main id="main-content" tabindex="-1" class="container py-4">
+        <h1 class="h2 mb-3">Личный кабинет</h1>
+        <p id="profile-status" role="status"></p>
+        <p id="guest-profile" class="d-none"><a href="login.html">Войдите</a> или <a href="register.html">зарегистрируйтесь</a>, чтобы посмотреть свои заявки.</p>
+        <div id="profile" class="d-none">
+            <div class="mb-4">
+                <p id="profile-name" class="fw-semibold mb-1"></p>
+                <p id="profile-email"></p>
+                <button id="logout" class="btn btn-outline-secondary" type="button">Выйти</button>
             </div>
-            <p class="request-company small text-body-secondary mb-0"></p>
-            <p class="request-description mb-0 mt-2" hidden></p>
-        </li>
-    </template>
+            <h2 class="h4">Мои заявки</h2>
+            <p id="no-requests" class="d-none">Заявок пока нет. <a href="index.html">Посмотреть услуги</a>.</p>
+            <ul id="requests" class="list-group"></ul>
+        </div>
+
+        <template id="request-item">
+            <li class="list-group-item">
+                <h3 class="request-name h6 mb-1"></h3>
+                <p class="request-company mb-1"></p>
+                <p class="request-status mb-0"></p>
+                <p class="request-description mb-0 mt-1 d-none"></p>
+            </li>
+        </template>
+    </main>
 </body>
 </html>

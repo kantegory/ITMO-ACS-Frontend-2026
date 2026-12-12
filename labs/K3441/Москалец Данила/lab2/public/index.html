@@ -9,12 +9,12 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link visually-hidden-focusable" href="#main-content">Перейти к основному содержимому</a>
-    <header class="navbar bg-dark" data-bs-theme="dark">
-        <nav class="container flex-wrap gap-2" aria-label="Основная навигация">
-            <a class="navbar-brand fw-semibold" href="index.html">Sangel</a>
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link active" href="index.html" aria-current="page">Поиск услуг</a>
+    <a class="visually-hidden-focusable" href="#main-content">Перейти к основному содержимому</a>
+    <header class="border-bottom">
+        <nav class="navbar navbar-expand container flex-wrap" aria-label="Основное меню">
+            <a class="navbar-brand" href="index.html">Sangel</a>
+            <div class="navbar-nav flex-wrap">
+                <a class="nav-link active" aria-current="page" href="index.html">Услуги</a>
                 <a class="nav-link" href="profile.html">Личный кабинет</a>
                 <a class="nav-link" href="login.html" data-guest>Вход</a>
                 <a class="nav-link" href="register.html" data-guest>Регистрация</a>
@@ -22,88 +22,74 @@
         </nav>
     </header>
 
-    <main class="container py-4" id="main-content" tabindex="-1">
-        <h1 class="h2 mb-4">Поиск охранных услуг</h1>
-        <div class="row g-4">
-            <div class="col-md-4 col-lg-3">
-                <form id="filters" class="card card-body" role="search" aria-labelledby="filters-title">
-                    <h2 id="filters-title" class="h5 mb-3">Фильтры</h2>
-                    <div class="mb-3">
-                        <label class="form-label" for="search">Услуга или компания</label>
-                        <input class="form-control" id="search" name="search" type="search" placeholder="Например, Рубеж">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="category">Категория</label>
-                        <select class="form-select" id="category" name="category">
-                            <option value="">Все категории</option>
-                            <option value="Охрана объектов">Охрана объектов</option>
-                            <option value="Пультовое наблюдение">Пультовое наблюдение</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="price">Цена до, ₽</label>
-                        <input class="form-control" id="price" name="price" type="number" min="0" step="0.01">
-                    </div>
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" id="discount" name="discount" type="checkbox">
-                        <label class="form-check-label" for="discount">Только со скидкой</label>
-                    </div>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button class="btn btn-primary" type="submit" aria-controls="services">Найти</button>
-                        <button class="btn btn-outline-secondary" type="reset" aria-controls="services">Сбросить</button>
-                    </div>
-                </form>
+    <main id="main-content" tabindex="-1" class="container py-4">
+        <h1 class="h2 mb-3">Поиск охранных услуг</h1>
+        <form id="filters" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label for="query" class="form-label">Услуга или компания</label>
+                <input id="query" name="search" class="form-control" type="search">
             </div>
-
-            <section class="col-md-8 col-lg-9" aria-labelledby="catalog-title">
-                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
-                    <h2 id="catalog-title" class="h5 mb-0">Каталог услуг</h2>
-                    <p id="results-count" class="text-body-secondary mb-0" role="status"></p>
+            <div class="col-md-4">
+                <label for="category" class="form-label">Категория</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="">Все категории</option>
+                    <option value="Охрана объектов">Охрана объектов</option>
+                    <option value="Пультовое наблюдение">Пультовое наблюдение</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="max-price" class="form-label">Цена до, ₽</label>
+                <input id="max-price" name="price" class="form-control" type="number" min="0" step="0.01">
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input id="discount" name="discount" class="form-check-input" type="checkbox">
+                    <label for="discount" class="form-check-label">Только со скидкой</label>
                 </div>
-                <div id="catalog-error" role="alert"></div>
-                <p id="no-results" class="alert alert-light border" hidden>По вашим фильтрам ничего не найдено.</p>
-                <div id="services" class="row row-cols-1 row-cols-lg-2 g-3"></div>
-            </section>
-        </div>
-    </main>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Найти</button>
+                <button class="btn btn-outline-secondary" type="reset">Сбросить</button>
+            </div>
+        </form>
 
-    <template id="service-card">
-        <div class="col">
-            <article class="card h-100">
-                <div class="card-body d-flex flex-column">
-                    <p class="service-company small text-body-secondary mb-2"></p>
-                    <h3 class="service-name h5 mb-3"></h3>
-                    <p class="mb-3">
+        <p id="results-count" role="status"></p>
+        <p id="no-results" class="d-none">Услуги не найдены.</p>
+        <div id="catalog-error" role="alert"></div>
+        <div id="services" class="row g-3"></div>
+
+        <template id="service-card">
+            <div class="col-sm-6">
+                <article class="card card-body h-100">
+                    <h2 class="service-name h5"></h2>
+                    <p class="service-company mb-2"></p>
+                    <p>
                         <span class="service-price-label visually-hidden">Цена:</span>
                         <strong class="service-price"></strong>
-                        <span class="service-discount" hidden>
-                            <span class="visually-hidden">Прежняя цена:</span>
-                            <del class="service-old-price small text-body-secondary ms-1"></del>
+                        <span class="service-discount d-none">
+                            <span class="visually-hidden">Старая цена:</span>
+                            <del class="service-old-price text-body-secondary"></del>
                         </span>
                     </p>
-                    <div>
-                        <button class="btn btn-outline-primary btn-sm" type="button" aria-haspopup="dialog" aria-controls="request-dialog">
-                            Оставить заявку
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </template>
+                    <div><button class="btn btn-outline-primary" type="button">Оставить заявку</button></div>
+                </article>
+            </div>
+        </template>
 
-    <dialog id="request-dialog" aria-labelledby="request-title" aria-describedby="request-service">
-        <h2 id="request-title" class="h5">Новая заявка</h2>
-        <p id="request-service" class="text-body-secondary"></p>
-        <div id="request-error" role="alert"></div>
-        <p id="request-login" hidden>Чтобы оставить заявку, <a href="login.html">войдите в аккаунт</a>.</p>
-        <form id="request-form" hidden>
-            <label class="form-label" for="description">Комментарий к заявке</label>
-            <textarea class="form-control mb-3" id="description" rows="3" maxlength="2048" autofocus></textarea>
-            <button class="btn btn-primary" type="submit">Создать заявку</button>
-        </form>
-        <form method="dialog" class="mt-3">
-            <button class="btn btn-outline-secondary" type="submit">Закрыть</button>
-        </form>
-    </dialog>
+        <dialog id="request-dialog" class="border rounded p-3" aria-labelledby="order-title">
+            <h2 class="h5" id="order-title">Заявка на услугу</h2>
+            <p id="request-service"></p>
+            <p id="request-login" class="d-none"><a href="login.html">Войдите</a>, чтобы отправить заявку.</p>
+            <div id="request-error" role="alert"></div>
+            <form id="request-form" class="d-none">
+                <label for="description" class="form-label">Комментарий</label>
+                <textarea id="description" class="form-control mb-3" rows="3" maxlength="2048"></textarea>
+                <button class="btn btn-primary" type="submit">Отправить</button>
+            </form>
+            <form method="dialog" class="mt-2">
+                <button class="btn btn-outline-secondary" type="submit">Закрыть</button>
+            </form>
+        </dialog>
+    </main>
 </body>
 </html>

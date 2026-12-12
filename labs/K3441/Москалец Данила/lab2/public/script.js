@@ -3,7 +3,7 @@ let accessToken = sessionStorage.getItem(tokenKey);
 
 function updateNavigation() {
     document.querySelectorAll("[data-guest]").forEach(link => {
-        link.hidden = Boolean(accessToken);
+        link.classList.toggle("d-none", Boolean(accessToken));
     });
 }
 
@@ -134,8 +134,8 @@ function setupCatalog(filters) {
     function openRequest(service) {
         selectedService = service;
         document.getElementById("request-service").textContent = service.name + " — " + service.company;
-        requestLogin.hidden = Boolean(accessToken);
-        requestForm.hidden = !accessToken;
+        requestLogin.classList.toggle("d-none", Boolean(accessToken));
+        requestForm.classList.toggle("d-none", !accessToken);
         requestForm.reset();
         requestError.replaceChildren();
         dialog.showModal();
@@ -155,7 +155,7 @@ function setupCatalog(filters) {
             if (service.discount) {
                 card.querySelector(".service-price-label").textContent = "Цена со скидкой:";
                 card.querySelector(".service-old-price").textContent = formatPrice.format(service.oldPrice);
-                card.querySelector(".service-discount").hidden = false;
+                card.querySelector(".service-discount").classList.remove("d-none");
             }
 
             const button = card.querySelector("button");
@@ -166,7 +166,7 @@ function setupCatalog(filters) {
         }
 
         counter.textContent = "Найдено: " + services.length;
-        noResults.hidden = services.length !== 0;
+        noResults.classList.toggle("d-none", services.length !== 0);
     }
 
     async function loadServices(query = new URLSearchParams()) {
@@ -175,7 +175,7 @@ function setupCatalog(filters) {
         pendingSearch = search;
         cards.replaceChildren();
         catalogError.replaceChildren();
-        noResults.hidden = true;
+        noResults.classList.add("d-none");
         counter.textContent = "Загружаем услуги…";
 
         try {
@@ -220,8 +220,8 @@ function setupCatalog(filters) {
         } catch (error) {
             if (error.status === 401) {
                 clearSession();
-                requestLogin.hidden = false;
-                requestForm.hidden = true;
+                requestLogin.classList.remove("d-none");
+                requestForm.classList.add("d-none");
                 requestLogin.querySelector("a").focus();
                 showError(requestError, "Сеанс завершён. Войдите снова.");
             } else {
@@ -239,7 +239,7 @@ async function loadProfile(profile) {
     const guest = document.getElementById("guest-profile");
     const status = document.getElementById("profile-status");
     if (!accessToken) {
-        guest.hidden = false;
+        guest.classList.remove("d-none");
         return;
     }
 
@@ -261,16 +261,16 @@ async function loadProfile(profile) {
             entry.querySelector(".request-status").textContent = request.status;
             const description = entry.querySelector(".request-description");
             description.textContent = request.description;
-            description.hidden = !request.description;
+            if (request.description) description.classList.remove("d-none");
             list.append(entry);
         }
-        document.getElementById("no-requests").hidden = requests.length !== 0;
-        profile.hidden = false;
+        document.getElementById("no-requests").classList.toggle("d-none", requests.length !== 0);
+        profile.classList.remove("d-none");
         status.textContent = "";
     } catch (error) {
         if (error.status === 401) {
             clearSession();
-            guest.hidden = false;
+            guest.classList.remove("d-none");
             status.textContent = "Сеанс завершён.";
         } else {
             status.textContent = "Не удалось загрузить профиль. Попробуйте обновить страницу.";
@@ -280,11 +280,8 @@ async function loadProfile(profile) {
 
 updateNavigation();
 
-const loginForm = document.getElementById("login-form");
-if (loginForm) setupAuth(loginForm, false);
-
-const registerForm = document.getElementById("register-form");
-if (registerForm) setupAuth(registerForm, true);
+const accountForm = document.getElementById("account-form");
+if (accountForm) setupAuth(accountForm, accountForm.hasAttribute("data-register"));
 
 const filters = document.getElementById("filters");
 if (filters) setupCatalog(filters);
