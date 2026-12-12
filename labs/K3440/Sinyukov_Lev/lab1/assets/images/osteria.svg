@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Уютный зал ресторана с сервированными столами">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#9b7557"/><stop offset="1" stop-color="#d5b292"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#6c523f"/><stop offset="1" stop-color="#322b25"/></linearGradient><radialGradient id="light"><stop stop-color="#ffe5a0" stop-opacity=".86"/><stop offset="1" stop-color="#ffe1a0" stop-opacity="0"/></radialGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#173f40"/><stop offset="1" stop-color="#729183"/></linearGradient></defs>
+<path fill="url(#wall)" d="M0 0h900v390H0z"/><path fill="url(#floor)" d="M0 390h900v210H0z"/>
+<path fill="#3e3b2e" d="M74 75h240v322H74zm515 0h238v322H589z"/><path fill="url(#glass)" d="M92 93h204v286H92zm515 0h202v286H607z"/>
+<path fill="#bba68a" d="M194 75h11v322h-11zm495 0h11v322h-11zM74 225h240v11H74zm515 0h238v11H589z"/>
+<path fill="#294d42" d="M94 331q58-113 116 0t86-35v83H94zm513 15q52-122 110-26t92-18v77H607z"/><circle cx="710" cy="156" r="39" fill="#e9bb75" opacity=".55"/>
+<path stroke="#523f33" stroke-width="8" d="M450 0v118M340 0v86M561 0v90"/><path fill="#49392f" d="M393 112h114l-21 36h-72zM294 82h91l-16 29h-59zm219 5h97l-17 30h-62z"/><ellipse cx="450" cy="163" rx="173" ry="125" fill="url(#light)"/><ellipse cx="339" cy="117" rx="115" ry="84" fill="url(#light)"/><ellipse cx="563" cy="120" rx="115" ry="84" fill="url(#light)"/>
+<path fill="#375144" d="M14 455q12-122 34-90t17 89zm35 0q25-99 41-76t4 75zm776 0q6-116 32-87t18 87zm39 0q19-91 35-71v71z"/>
+<path fill="#2a2a27" d="M235 488h12v112h-12zm408-5h12v117h-12z"/><ellipse cx="241" cy="475" rx="165" ry="47" fill="#2b2421"/><ellipse cx="647" cy="470" rx="170" ry="47" fill="#2b2421"/><ellipse cx="241" cy="459" rx="157" ry="36" fill="#b48c64"/><ellipse cx="647" cy="454" rx="162" ry="35" fill="#b48c64"/>
+<ellipse cx="153" cy="451" rx="39" ry="12" fill="#e7ddc9"/><ellipse cx="285" cy="455" rx="39" ry="12" fill="#e7ddc9"/><ellipse cx="562" cy="446" rx="39" ry="12" fill="#e7ddc9"/><ellipse cx="723" cy="451" rx="39" ry="12" fill="#e7ddc9"/>
+<path fill="#edd8a3" d="M213 409h55l-11 38h-33zm402-6h60l-12 42h-35z"/><path fill="#fff0c1" d="M234 387h9v28h-9zm409-9h9v30h-9z"/><path fill="#c5844f" d="M122 518h70v82h-17v-49h-37v49h-16zm177 1h78v81h-17v-48h-44v48h-17zm187-6h77v87h-17v-51h-44v51h-16zm224 3h83v84h-18v-50h-48v50h-17z"/>
+<path fill="#292b25" opacity=".2" d="M0 0h900v600H0z"/>
+</svg>
