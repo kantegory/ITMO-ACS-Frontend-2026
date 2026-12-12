@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Каталог ковров: поиск по названию, категории, форме, материалу, цвету и цене."
+    />
+    <title>Каталог ковров — CarpetShop</title>
+    <!-- Apply saved theme before CSS loads to prevent flash -->
+    <script src="js/theme.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- Theme variables are selected via data-theme on <html> -->
+    <link href="css/light.css" rel="stylesheet" />
+    <link href="css/dark.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable skip-link" href="#main"
+      >Перейти к основному содержимому</a
+    >
+    <header id="navbar"></header>
+
+    <main id="main" tabindex="-1" class="container mt-4">
+      <noscript>
+        <div class="alert alert-warning">
+          Для работы сайта необходим включённый JavaScript.
+        </div>
+      </noscript>
+
+      <h1 class="h2 mb-4">Каталог ковров</h1>
+
+      <div
+        id="message"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <form
+            id="filter-form"
+            role="search"
+            aria-labelledby="filter-title"
+            class="border rounded p-3 filter-panel"
+          >
+            <h2 id="filter-title" class="h5">Поиск и фильтры</h2>
+
+            <div class="mb-3">
+              <label for="f-text" class="form-label">Название</label>
+              <input
+                type="text"
+                id="f-text"
+                class="form-control"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="f-category" class="form-label">Категория</label>
+              <select id="f-category" class="form-select">
+                <option value="">Все</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="f-shape" class="form-label">Форма</label>
+              <select id="f-shape" class="form-select">
+                <option value="">Любая</option>
+                <option value="RECTANGLE">Прямоугольник</option>
+                <option value="SQUARE">Квадрат</option>
+                <option value="CIRCLE">Круг</option>
+                <option value="ELLIPSE">Овал</option>
+                <option value="RUNNER">Дорожка</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="f-material" class="form-label">Материал</label>
+              <input
+                type="text"
+                id="f-material"
+                class="form-control"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="f-color" class="form-label">Цвет</label>
+              <input
+                type="text"
+                id="f-color"
+                class="form-control"
+                autocomplete="off"
+              />
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="form-label fs-6">Цена, ₽</legend>
+              <div class="input-group">
+                <label for="f-price-min" class="visually-hidden"
+                  >Цена от, ₽</label
+                >
+                <input
+                  type="number"
+                  id="f-price-min"
+                  class="form-control"
+                  placeholder="от"
+                  min="0"
+                />
+                <label for="f-price-max" class="visually-hidden"
+                  >Цена до, ₽</label
+                >
+                <input
+                  type="number"
+                  id="f-price-max"
+                  class="form-control"
+                  placeholder="до"
+                  min="0"
+                />
+              </div>
+            </fieldset>
+
+            <div class="form-check mb-3">
+              <input type="checkbox" id="f-handmade" class="form-check-input" />
+              <label for="f-handmade" class="form-check-label"
+                >Ручная работа</label
+              >
+            </div>
+
+            <div class="mb-3">
+              <label for="f-sort" class="form-label">Сортировка</label>
+              <select id="f-sort" class="form-select">
+                <option value="">По умолчанию</option>
+                <option value="price_asc">Сначала дешёвые</option>
+                <option value="price_desc">Сначала дорогие</option>
+                <option value="rating">По рейтингу</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-2">
+              Найти
+            </button>
+            <button
+              type="button"
+              id="reset-btn"
+              class="btn btn-outline-secondary w-100"
+            >
+              Сбросить фильтры
+            </button>
+          </form>
+        </div>
+
+        <section class="col-md-9" aria-labelledby="results-title">
+          <h2 id="results-title" class="visually-hidden">Результаты поиска</h2>
+          <p id="total" class="text-muted" role="status" aria-live="polite"></p>
+          <ul
+            id="carpets"
+            class="row list-unstyled"
+            aria-labelledby="results-title"
+            aria-busy="true"
+          ></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="container py-4 text-muted">
+      <p class="mb-0">CarpetShop — учебный проект</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/search.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+/* Тёмная тема (подключается, если в системе включён тёмный режим) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* поверхности и текст */
+  --bg-color: #121417;
+  --surface-color: #1e2227;
+  --text-color: #e9ecef;
+  --muted-color: #adb5bd;
+  --border-color: #3a4047;
+  --input-border-color: #6c757d;
+
+  /* ссылки и фокус */
+  --link-color: #6ea8fe;
+  --link-hover-color: #9ec5fe;
+  --visited-link-color: #c29ffa;
+  --focus-color: #6ea8fe;
+
+  /* акцентные цвета для кнопок и сообщений об ошибках */
+  --danger-color: #ea868f;
+  --success-color: #75b798;
+  --secondary-btn-color: #adb5bd;
+
+  /* стрелка у выпадающих списков */
+  --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+  /* блоки сообщений (alert) */
+  --alert-danger-text: #ea868f;
+  --alert-danger-bg: #2c0b0e;
+  --alert-danger-border: #842029;
+  --alert-success-text: #75b798;
+  --alert-success-bg: #051b11;
+  --alert-success-border: #0f5132;
+  --alert-warning-text: #ffda6a;
+  --alert-warning-bg: #332701;
+  --alert-warning-border: #664d03;
+}
