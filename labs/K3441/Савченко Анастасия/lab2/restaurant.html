@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ресторан</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Столик</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Рестораны</a></li>
+            <li class="nav-item"><a class="nav-link" href="bookings.html">Мои брони</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Личный кабинет</a></li>
+          </ul>
+          <a class="btn btn-outline-secondary" href="login.html" id="logout">Выйти</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+    <a href="index.html">Назад к ресторанам</a>
+
+    <div class="row mt-3">
+      <div class="col-lg-8">
+        <h1 id="name"></h1>
+        <p class="text-secondary" id="address"></p>
+        <p id="info"></p>
+        <p id="description"></p>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <img src="img/placeholder.svg" class="img-fluid rounded restaurant-photo w-100" alt="Фото ресторана">
+          </div>
+          <div class="col-md-4 mb-3">
+            <img src="img/placeholder.svg" class="img-fluid rounded restaurant-photo w-100" alt="Фото ресторана">
+          </div>
+          <div class="col-md-4 mb-3">
+            <img src="img/placeholder.svg" class="img-fluid rounded restaurant-photo w-100" alt="Фото ресторана">
+          </div>
+        </div>
+
+        <h2 class="mt-4">Меню</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Блюдо</th>
+              <th>Категория</th>
+              <th>Цена</th>
+            </tr>
+          </thead>
+          <tbody id="menu">
+          </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+          <h2 class="mb-0">Отзывы</h2>
+          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#reviewModal" data-auth>Оставить отзыв</button>
+        </div>
+
+        <div id="reviews"></div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h5 card-title">Бронирование</h2>
+            <p class="card-text" id="hours"></p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" data-auth>Забронировать столик</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="bookingForm">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="bookingModalLabel">Бронирование столика</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="date" class="form-label">Дата</label>
+            <input type="date" class="form-control" id="date" name="reservation_date" required>
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label for="start" class="form-label">Начало</label>
+              <input type="time" class="form-control" id="start" name="reservation_start" required>
+            </div>
+            <div class="col-6 mb-3">
+              <label for="end" class="form-label">Конец</label>
+              <input type="time" class="form-control" id="end" name="reservation_end" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="guests" class="form-label">Количество гостей</label>
+            <input type="number" class="form-control" id="guests" name="guest_count" min="1" required>
+          </div>
+          <div class="mb-3">
+            <label for="table" class="form-label">Столик</label>
+            <select class="form-select" id="table" name="tableId" required>
+            </select>
+          </div>
+          <div>
+            <label for="notes" class="form-label">Комментарий</label>
+            <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Забронировать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="reviewForm">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="reviewModalLabel">Новый отзыв</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="rating" class="form-label">Оценка</label>
+            <select class="form-select" id="rating" name="rating">
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+          <div>
+            <label for="comment" class="form-label">Отзыв</label>
+            <textarea class="form-control" id="comment" name="comment" rows="4" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Отправить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="container border-top py-3 text-secondary">Столик, 2026</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="js/api.js"></script>
+  <script src="js/restaurant.js"></script>
+</body>
+</html>
