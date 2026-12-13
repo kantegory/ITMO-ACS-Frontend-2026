@@ -1,0 +1,9 @@
+{
+  "name": "jobhub-vue-lab4",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "vite --port 8080", "dev": "vite", "build": "vite build", "preview": "vite preview", "json-server": "json-server --watch db.json --port 3001" },
+  "dependencies": { "@vitejs/plugin-vue": "latest", "axios": "latest", "bootstrap": "latest", "pinia": "latest", "pinia-persists": "latest", "vite": "latest", "vue": "latest", "vue-router": "latest" },
+  "devDependencies": {}
+}

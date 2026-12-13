@@ -1,0 +1,7 @@
+<template><article class="vacancy-card card border-0 shadow-sm h-100"><div class="card-body"><div class="d-flex gap-3"><span class="company-logo flex-shrink-0">{{ vacancy.companyLogo || vacancy.companyName?.[0] }}</span><div class="flex-grow-1"><RouterLink :to="`/vacancies/${vacancy.id}`" class="h5 fw-bold d-block mb-1">{{ vacancy.title }}</RouterLink><RouterLink :to="`/companies/${vacancy.companyId}`" class="text-muted small">{{ vacancy.companyName }}</RouterLink><p class="salary fw-bold mt-2 mb-2">{{ salary }}</p><div class="d-flex flex-wrap gap-2"><span class="meta-badge">{{ vacancy.location }}</span><span class="meta-badge">{{ formats[vacancy.workFormat] || vacancy.workFormat }}</span><span class="meta-badge">{{ vacancy.experience === 'none' ? 'Без опыта' : vacancy.experience + ' лет' }}</span></div><p class="text-muted small mt-3 mb-0">{{ vacancy.description }}</p></div></div></div></article></template>
+<script setup>
+import { computed } from 'vue'
+const props = defineProps({ vacancy: { type: Object, required: true } })
+const formats = { remote: 'Удалённо', office: 'Офис', hybrid: 'Гибрид' }
+const salary = computed(() => props.vacancy.salaryFrom && props.vacancy.salaryTo ? `${props.vacancy.salaryFrom.toLocaleString('ru-RU')} – ${props.vacancy.salaryTo.toLocaleString('ru-RU')} ₽` : props.vacancy.salaryFrom ? `от ${props.vacancy.salaryFrom.toLocaleString('ru-RU')} ₽` : 'По договорённости')
+</script>

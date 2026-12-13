@@ -1,0 +1,8 @@
+<template><main id="main-content" class="container py-4"><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><RouterLink to="/">Главная</RouterLink></li><li class="breadcrumb-item active">Компании</li></ol></nav><div class="row align-items-end g-3 mb-4"><div class="col-lg-7"><h1 class="h3 mb-1">Компании</h1><p class="text-muted mb-0">Более 3 200 работодателей публикуют вакансии на JobHub</p></div><div class="col-lg-5"><input v-model="query" class="form-control" type="search" placeholder="Найти компанию по названию"></div></div><div v-if="loading" class="alert alert-info">Загрузка…</div><div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"><div v-for="company in filtered" :key="company.id" class="col"><article class="company-card card h-100 shadow-sm"><div class="card-body"><div class="company-logo mb-3">{{ company.logo }}</div><h2 class="h5">{{ company.name }}</h2><p class="text-muted">{{ company.industry }} · {{ company.size }}</p><p>{{ company.description }}</p><RouterLink :to="`/companies/${company.id}`" class="btn btn-outline-primary btn-sm">Смотреть компанию</RouterLink></div><div class="card-footer bg-transparent">{{ company.vacanciesCount }} вакансий</div></article></div></div></main></template>
+<script setup>
+import { computed, onMounted, ref } from 'vue'
+import { jobhubApi } from '@/api/jobhub'
+const companies = ref([]); const loading = ref(true); const query = ref('')
+const filtered = computed(() => companies.value.filter(c => c.name.toLowerCase().includes(query.value.toLowerCase())))
+onMounted(async () => { try { companies.value = (await jobhubApi.getCompanies()).data } finally { loading.value = false } })
+</script>
