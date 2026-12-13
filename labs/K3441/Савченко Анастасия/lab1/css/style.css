@@ -1,0 +1,18 @@
+.restaurant-card__photo {
+  height: 180px;
+  object-fit: cover;
+}
+
+.restaurant-card__price {
+  color: #198754;
+  font-weight: bold;
+}
+
+.restaurant-photo {
+  height: 220px;
+  object-fit: cover;
+}
+
+.auth-form {
+  max-width: 400px;
+}
