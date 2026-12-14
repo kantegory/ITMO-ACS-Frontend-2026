@@ -1,0 +1,12 @@
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+#app > main { flex: 1; width: 100%; }
+.sort-select { width: auto; }
+.company-logo { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #e7f5ff, #b5dfff); color: #0b5fb8; font-weight: 700; font-size: 1.4rem; }
+.category-icon { font-size: 2rem; margin-bottom: .5rem; }
+.meta-badge { border: var(--meta-border); color: var(--meta-text); background: var(--meta-bg); border-radius: 8px; padding: .25rem .6rem; font-size: .8rem; }
+.salary { color: var(--salary); }
+.site-footer { background: var(--surface-bg); border-top: var(--surface-border); }
+.auth-card { margin: auto; }
+.vacancy-card .card-body { padding: 1.4rem; }
+.apply-overlay { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 1rem; background: rgba(5, 25, 50, .55); }
+.apply-dialog { width: min(100%, 640px); }

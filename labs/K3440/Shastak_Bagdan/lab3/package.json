@@ -1,0 +1,9 @@
+{
+  "name": "jobhub-vue-lab3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "vite --port 8081", "dev": "vite --port 8081", "build": "vite build", "preview": "vite preview --port 8081" },
+  "dependencies": { "@vitejs/plugin-vue": "latest", "axios": "latest", "bootstrap": "latest", "vite": "latest", "vue": "latest", "vue-router": "latest" },
+  "devDependencies": {}
+}
