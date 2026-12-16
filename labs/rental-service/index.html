@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Аренда жилья — но сначала оплати комиссию</title>
+    <meta name="color-scheme" content="light dark">
+    <script src="js/theme.js"></script>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+<nav aria-label="Основная навигация" class="navbar navbar-expand-lg bg-body shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Аренда жилья</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Меню">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#list"></use></svg>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+
+            <div class="d-flex flex-row align-items-center w-100 gap-2 gap-lg-3 mt-2 mt-lg-0 flex-wrap">
+
+                <form role="search" aria-label="Поиск объявлений" class="flex-grow-1 m-0" style="min-width: 0;" onsubmit="return false">
+                    <label for="search-query" class="visually-hidden">Поиск по названию объекта</label>
+                    <input type="search" class="form-control bg-body-tertiary border-0 mb-0" id="search-query" placeholder="Поиск по названию...">
+                </form>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a class="nav-link p-0 me-2 auth-only" href="cabinet.html">Личный кабинет</a>
+                    <a class="btn btn-outline-primary btn-sm guest-only" href="login.html">Вход</a>
+                    <a class="btn btn-primary btn-sm guest-only" href="register.html">Регистрация</a>
+                    <div class="d-inline-flex align-items-center gap-1">
+                        <label class="small" for="theme-choice">Тема</label>
+                        <select class="form-select form-select-sm w-auto" id="theme-choice">
+                            <option value="system">Как в системе</option>
+                            <option value="light">Светлая</option>
+                            <option value="dark">Тёмная</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline-danger btn-sm auth-only" type="button" onclick="logout()">Выйти</button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Найдите идеальное жильё</h1>
+        <p class="lead mb-0">Ну или останьтесь без дома(</p>
+    </div>
+</section>
+
+<div class="container py-4">
+    <!-- Панель фильтров -->
+    <div class="filter-panel mb-4">
+        <form aria-label="Фильтры каталога" class="row g-3 align-items-center" onsubmit="return false">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold" for="filter-type">Тип недвижимости</label>
+                <select class="form-select" id="filter-type">
+                    <option value="">Любой</option>
+                    <option value="apartment">Квартира</option>
+                    <option value="house">Дом</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold" for="filter-city">Город</label>
+                <select class="form-select" id="filter-city">
+                    <option value="">Любой</option>
+                    <option value="Москва">Москва</option>
+                    <option value="Санкт-Петербург">Санкт-Петербург</option>
+                    <option value="Казань">Казань</option>
+                    <option value="Екатеринбург">Екатеринбург</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="filter-price">
+                    Максимальная цена: <span aria-hidden="true" id="filter-price-value" class="text-primary">200 000 ₽</span>
+                </label>
+                <input type="range" class="form-range" id="filter-price"
+                       min="10000" max="200000" step="5000" value="200000" aria-valuetext="200 000 рублей">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-outline-secondary w-100" id="btn-reset">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x-circle"></use></svg> Сброс
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <h2 class="h5 mb-3">Найденные объекты</h2>
+    <p id="search-status" class="visually-hidden" role="status"></p>
+    <div class="row g-4" id="property-list"></div>
+</div>
+</main>
+
+<footer class="mt-5 text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 Аренда жилья. Лабораторная работа.</p>
+    </div>
+</footer>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
