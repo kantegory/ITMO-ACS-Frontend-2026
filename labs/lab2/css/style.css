@@ -1,0 +1,17 @@
+body { background: #faf9f7; color: #242424; }
+.navbar-brand { color: #714523; }
+.btn-primary { --bs-btn-bg: #7a4b2b; --bs-btn-border-color: #7a4b2b; --bs-btn-hover-bg: #633b20; --bs-btn-hover-border-color: #633b20; --bs-btn-active-bg: #633b20; --bs-btn-active-border-color: #633b20; }
+.btn-outline-primary { --bs-btn-color: #7a4b2b; --bs-btn-border-color: #7a4b2b; --bs-btn-hover-bg: #7a4b2b; --bs-btn-hover-border-color: #7a4b2b; }
+a { color: #754729; }
+a:hover { color: #57351e; }
+.filter-box, .form-card { background: #fff; border: 1px solid #e4e0dc; border-radius: 6px; padding: 20px; }
+.form-card { max-width: 430px; }
+.simple-card { border-color: #e4e0dc; }
+.restaurant-card { height: 100%; }
+.restaurant-card img { width: 100%; height: 190px; object-fit: cover; background: #e8e4df; }
+.restaurant-card .card-body { display: flex; flex-direction: column; }
+.restaurant-card .btn { align-self: flex-start; margin-top: auto; }
+.detail-photo { width: 100%; height: 220px; object-fit: cover; background: #e8e4df; border-radius: 4px; }
+.review { border-bottom: 1px solid #e4e0dc; padding: 0 0 13px; margin-bottom: 13px; }
+.review:last-child { border-bottom: 0; }
+@media (max-width: 575px) { .detail-photo { height: 180px; } }

@@ -30,3 +30,12 @@ pnpm-debug.log*
 # Vim files
 *~
 *.swp
+
+# Локальные инструкции и настройки ИИ-помощников во всех лабораторных
+AGENTS.md
+.codex/
+.agents/
+.claude/
+.cursor/
+.aider*
+.continue/

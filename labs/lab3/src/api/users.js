@@ -1,0 +1,16 @@
+import client from './client'
+
+export async function login(email, password) {
+  const { data } = await client.post('/login', { email, password })
+  return data
+}
+
+export async function register(name, email, password) {
+  const { data } = await client.post('/register', { name, email, password })
+  return data
+}
+
+export async function getUser(id) {
+  const { data } = await client.get(`/users/${encodeURIComponent(id)}`)
+  return data
+}
