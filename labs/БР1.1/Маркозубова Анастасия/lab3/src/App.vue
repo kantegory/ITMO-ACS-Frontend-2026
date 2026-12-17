@@ -27,5 +27,7 @@ onUnmounted(() => window.removeEventListener("session-expired", expire));
       />
     </RouterView>
   </main>
-  <footer class="container">© 2026 FinderJobs · Работа и сотрудники</footer>
+  <footer class="text-center pb-4 mx-2">
+    <p class="mb-0">© 2026 ООО «ФиндерДжобс»</p>
+  </footer>
 </template>

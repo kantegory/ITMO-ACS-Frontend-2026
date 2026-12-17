@@ -10,6 +10,15 @@ const proxy = {
 export default defineConfig({
   plugins: [vue()],
   server: {
+    watch: {
+      ignored: [
+        "**/.defense/**",
+        "**/*.docx",
+        "**/*.pdf",
+        "**/*.tmp",
+        "**/~$*",
+      ],
+    },
     port: Number(process.env.WEB_PORT || 5173),
     strictPort: true,
     proxy,

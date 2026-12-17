@@ -45,7 +45,7 @@ function submit() {
 </script>
 <template>
   <section class="card narrow">
-    <h1>{{ register ? "Создать аккаунт" : "Войти в FinderJobs" }}</h1>
+    <h1>{{ register ? "Регистрация" : "Вход" }}</h1>
     <TaskStatus :loading="loading" :error="error" :success="success" />
     <form @submit.prevent="submit">
       <template v-if="register"
@@ -74,7 +74,7 @@ function submit() {
       <FormField
         v-model="form.email"
         name="email"
-        label="Email"
+        label="Почта"
         type="email"
         autocomplete="email"
         required

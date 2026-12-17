@@ -98,7 +98,8 @@ async function register(page, role) {
       fullPage: true,
     });
   await page.goto(base);
-  await visible(page.getByRole("heading", { name: /Работа, которая/ }));
+  await visible(page.getByRole("heading", { name: /Найдите работу/ }));
+  await visible(page.locator(".home-vacancies .vacancy-card").first());
   await save("01-home");
   await page.goto(base + "/profile");
   await page.waitForURL("**/login?next=**");
@@ -261,6 +262,29 @@ async function register(page, role) {
     ),
   );
   await save("07-mobile");
+  await page.getByRole("button", { name: "Открыть меню", exact: true }).click();
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Открыть меню", exact: true })
+      .getAttribute("aria-expanded"),
+    "true",
+  );
+  await page.getByRole("link", { name: "Отклики", exact: true }).click();
+  await page.waitForURL("**/applications");
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Открыть меню", exact: true })
+      .getAttribute("aria-expanded"),
+    "false",
+  );
+  await page.goto(base + "/");
+  await visible(page.locator(".home-vacancies .vacancy-card").first());
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await save("08-home-mobile");
   await page.evaluate(() =>
     localStorage.setItem("finderjobs-token", "expired"),
   );

@@ -7,6 +7,7 @@ const dark = ref(
 );
 function apply() {
   document.documentElement.dataset.theme = dark.value ? "dark" : "light";
+  document.documentElement.dataset.bsTheme = dark.value ? "dark" : "light";
 }
 apply();
 export function useTheme() {
