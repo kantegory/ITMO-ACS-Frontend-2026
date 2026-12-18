@@ -1,0 +1,68 @@
+/* ДЗ3: роли цветов. Меняется палитра, а правила компонентов остаются общими. */
+:root {
+  --text-color: #222;
+  --muted-color: #595959;
+  --border-color: #aaa;
+  --surface: #fff;
+  --panel-surface: #eee;
+  --selected-surface: #ddd;
+  --button-bg: #2d2d29;
+  --button-text: #fff;
+  --focus-color: #555;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --text-color: #eee;
+  --muted-color: #bbb;
+  --border-color: #777;
+  --surface: #222;
+  --panel-surface: #303030;
+  --selected-surface: #444;
+  --button-bg: #ddd;
+  --button-text: #222;
+  --focus-color: #ddd;
+}
+:root {
+  --ink: var(--text-color);
+  --muted: var(--muted-color);
+  --line: var(--border-color);
+  --panel: var(--panel-surface);
+  --selected: var(--selected-surface);
+  font-size: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
