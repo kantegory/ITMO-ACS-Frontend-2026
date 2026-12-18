@@ -1,0 +1,26 @@
+{
+  "name": "prigotovili-lab3",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "api": "node server.cjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.*"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "axios": "^1.8.0",
+    "bootstrap": "5.3.8",
+    "json-server": "0.17.4",
+    "json-server-auth": "2.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.0",
+    "@vitejs/plugin-vue": "^5.2.0"
+  }
+}
