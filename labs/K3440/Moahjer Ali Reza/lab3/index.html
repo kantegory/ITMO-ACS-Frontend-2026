@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Каталог ковров: поиск по названию, категории, форме, материалу, цвету и цене."
+    />
+    <title>Каталог ковров — CarpetShop</title>
+    <!-- Apply saved theme before CSS loads to prevent flash -->
+    <script>
+      const theme = localStorage.getItem('carpetshop_theme') || 'system'
+      const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      document.documentElement.dataset.themeChoice = theme
+      document.documentElement.dataset.theme = theme === 'system' ? system : theme
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable skip-link" href="#main">Перейти к основному содержимому</a>
+    <noscript>Для работы сайта необходим включённый JavaScript.</noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "carpetshop-lab3",
+  "version": "1.0.0",
+  "description": "CarpetShop Vue SPA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.3",
+    "json-server": "^0.17.4",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^7.3.8"
+  }
+}
