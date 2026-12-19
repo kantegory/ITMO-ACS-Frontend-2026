@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рестораны</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Перейти к содержимому</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md bg-body-tertiary" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Столик</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Рестораны</a></li>
+            <li class="nav-item"><a class="nav-link" href="bookings.html">Мои брони</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Личный кабинет</a></li>
+          </ul>
+          <button class="btn btn-outline-dark me-2" type="button" id="themeToggle">Тёмная тема</button>
+          <a class="btn btn-outline-dark" href="login.html" id="logout">Выйти</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4" id="main">
+    <h1 class="mb-4">Рестораны</h1>
+
+    <div class="row">
+      <aside class="col-md-4 col-lg-3 mb-4" aria-labelledby="filtersTitle">
+        <form class="card card-body" id="filters">
+          <h2 class="h5" id="filtersTitle">Фильтры</h2>
+
+          <div class="mb-3">
+            <label for="search" class="form-label">Название</label>
+            <input type="text" class="form-control" id="search" name="name_like">
+          </div>
+
+          <div class="mb-3">
+            <label for="cuisine" class="form-label">Кухня</label>
+            <select class="form-select" id="cuisine" name="cuisine">
+              <option value="">Любая</option>
+              <option value="Итальянская">Итальянская</option>
+              <option value="Японская">Японская</option>
+              <option value="Грузинская">Грузинская</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="city" class="form-label">Город</label>
+            <select class="form-select" id="city" name="city">
+              <option value="">Любой</option>
+              <option value="Санкт-Петербург">Санкт-Петербург</option>
+              <option value="Москва">Москва</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="price" class="form-label">Цена</label>
+            <select class="form-select" id="price" name="price">
+              <option value="">Любая</option>
+              <option value="₽">Недорого</option>
+              <option value="₽₽">Средне</option>
+              <option value="₽₽₽">Дорого</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Найти</button>
+        </form>
+      </aside>
+
+      <div class="col-md-8 col-lg-9">
+        <div class="row" id="restaurants" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container border-top py-3 text-secondary">Столик, 2026</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
