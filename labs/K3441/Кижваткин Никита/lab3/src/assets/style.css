@@ -1,0 +1,250 @@
+:root {
+  color-scheme: light;
+  --tb-accent: #c2410c;
+  --tb-accent-hover: #9a3412;
+  --tb-accent-soft: #ffedd5;
+  --tb-bg: #faf7f2;
+  --tb-surface: #ffffff;
+  --tb-text: #1f2937;
+  --tb-muted: #6b7280;
+  --tb-border: #e7e0d6;
+  --tb-star: #f59e0b;
+  /* Bootstrap-овские #6c757d и #dc3545 на нашем фоне дают контраст меньше 4.5:1. */
+  --tb-secondary: #5c636a;
+  --tb-on-secondary: #fff;
+  --tb-danger: #b02a37;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--tb-secondary);
+  --bs-btn-border-color: var(--tb-secondary);
+  --bs-btn-hover-color: var(--tb-on-secondary);
+  --bs-btn-hover-bg: var(--tb-secondary);
+  --bs-btn-hover-border-color: var(--tb-secondary);
+  --bs-btn-active-color: var(--tb-on-secondary);
+  --bs-btn-active-bg: var(--tb-secondary);
+  --bs-btn-active-border-color: var(--tb-secondary);
+}
+
+.text-secondary {
+  color: var(--tb-secondary) !important;
+}
+
+.text-danger {
+  color: var(--tb-danger) !important;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--tb-danger);
+  --bs-btn-border-color: var(--tb-danger);
+  --bs-btn-hover-color: var(--tb-on-secondary);
+  --bs-btn-hover-bg: var(--tb-danger);
+  --bs-btn-hover-border-color: var(--tb-danger);
+  --bs-btn-active-color: var(--tb-on-secondary);
+  --bs-btn-active-bg: var(--tb-danger);
+  --bs-btn-active-border-color: var(--tb-danger);
+}
+
+body {
+  background: var(--tb-bg);
+  color: var(--tb-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.navbar-brand .icon {
+  color: var(--tb-accent);
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--tb-accent);
+  --bs-btn-border-color: var(--tb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tb-accent-hover);
+  --bs-btn-hover-border-color: var(--tb-accent-hover);
+  --bs-btn-active-bg: var(--tb-accent-hover);
+  --bs-btn-active-color: #fff;
+}
+
+.text-accent {
+  color: var(--tb-accent) !important;
+}
+
+.hero {
+  background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%);
+  color: #fff;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.card {
+  background: var(--tb-surface);
+  border-color: var(--tb-border);
+  color: var(--tb-text);
+}
+
+.restaurant-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+/* Цветные обложки вместо фотографий: класс зависит от кухни. */
+.cover {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #64748b, #334155);
+}
+
+.cover .icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.cover-lg {
+  aspect-ratio: 21 / 9;
+}
+
+.cover-georgian { background: linear-gradient(135deg, #b91c1c, #f97316); }
+.cover-japanese { background: linear-gradient(135deg, #0f766e, #22d3ee); }
+.cover-italian  { background: linear-gradient(135deg, #15803d, #facc15); }
+.cover-russian  { background: linear-gradient(135deg, #1e3a8a, #60a5fa); }
+.cover-lebanese { background: linear-gradient(135deg, #7c3aed, #f472b6); }
+
+.rating {
+  color: var(--tb-star);
+  font-weight: 600;
+}
+
+.price-level {
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.price-level .off {
+  color: var(--tb-muted);
+  opacity: 0.4;
+}
+
+.filters {
+  position: sticky;
+  top: 1rem;
+}
+
+.auth-card {
+  max-width: 440px;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--tb-accent-soft);
+  color: var(--tb-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.menu-item + .menu-item {
+  border-top: 1px dashed var(--tb-border);
+}
+
+.text-muted-tb {
+  color: var(--tb-muted);
+}
+
+footer {
+  border-top: 1px solid var(--tb-border);
+  color: var(--tb-muted);
+}
+
+/* Тёмная тема: по умолчанию следует настройке ОС, переключатель в шапке сохраняет выбор. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --tb-accent: #fb923c;
+    --tb-accent-hover: #f97316;
+    --tb-accent-soft: #431407;
+    --tb-bg: #121212;
+    --tb-surface: #1e1e1e;
+    --tb-text: #e5e7eb;
+    --tb-muted: #9ca3af;
+    --tb-border: #2f2f2f;
+    --tb-secondary: #adb5bd;
+    --tb-on-secondary: #121212;
+    --tb-danger: #ea868f;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tb-accent: #fb923c;
+  --tb-accent-hover: #f97316;
+  --tb-accent-soft: #431407;
+  --tb-bg: #121212;
+  --tb-surface: #1e1e1e;
+  --tb-text: #e5e7eb;
+  --tb-muted: #9ca3af;
+  --tb-border: #2f2f2f;
+  --tb-secondary: #adb5bd;
+  --tb-on-secondary: #121212;
+  --tb-danger: #ea868f;
+}
+
+.btn-accent {
+  --bs-btn-color: #fff;
+}
+
+[data-theme="dark"] .btn-accent,
+[data-bs-theme="dark"] .btn-accent {
+  --bs-btn-color: #111;
+  --bs-btn-hover-color: #111;
+  --bs-btn-active-color: #111;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: var(--tb-accent);
+  color: #fff;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+.navbar {
+  background: var(--tb-surface) !important;
+}

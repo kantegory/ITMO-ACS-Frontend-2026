@@ -1,0 +1,147 @@
+:root {
+  --tb-accent: #c2410c;
+  --tb-accent-hover: #9a3412;
+  --tb-accent-soft: #ffedd5;
+  --tb-bg: #faf7f2;
+  --tb-surface: #ffffff;
+  --tb-text: #1f2937;
+  --tb-muted: #6b7280;
+  --tb-border: #e7e0d6;
+  --tb-star: #f59e0b;
+}
+
+body {
+  background: var(--tb-bg);
+  color: var(--tb-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.navbar-brand .icon {
+  color: var(--tb-accent);
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.btn-accent {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--tb-accent);
+  --bs-btn-border-color: var(--tb-accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tb-accent-hover);
+  --bs-btn-hover-border-color: var(--tb-accent-hover);
+  --bs-btn-active-bg: var(--tb-accent-hover);
+  --bs-btn-active-color: #fff;
+}
+
+.text-accent {
+  color: var(--tb-accent) !important;
+}
+
+.hero {
+  background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%);
+  color: #fff;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.card {
+  background: var(--tb-surface);
+  border-color: var(--tb-border);
+  color: var(--tb-text);
+}
+
+.restaurant-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+/* Цветные обложки вместо фотографий: класс зависит от кухни. */
+.cover {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #64748b, #334155);
+}
+
+.cover .icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.cover-lg {
+  aspect-ratio: 21 / 9;
+}
+
+.cover-georgian { background: linear-gradient(135deg, #b91c1c, #f97316); }
+.cover-japanese { background: linear-gradient(135deg, #0f766e, #22d3ee); }
+.cover-italian  { background: linear-gradient(135deg, #15803d, #facc15); }
+.cover-russian  { background: linear-gradient(135deg, #1e3a8a, #60a5fa); }
+.cover-lebanese { background: linear-gradient(135deg, #7c3aed, #f472b6); }
+
+.rating {
+  color: var(--tb-star);
+  font-weight: 600;
+}
+
+.price-level {
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.price-level .off {
+  color: var(--tb-muted);
+  opacity: 0.4;
+}
+
+.filters {
+  position: sticky;
+  top: 1rem;
+}
+
+.auth-card {
+  max-width: 440px;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--tb-accent-soft);
+  color: var(--tb-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.menu-item + .menu-item {
+  border-top: 1px dashed var(--tb-border);
+}
+
+.text-muted-tb {
+  color: var(--tb-muted);
+}
+
+footer {
+  border-top: 1px solid var(--tb-border);
+  color: var(--tb-muted);
+}

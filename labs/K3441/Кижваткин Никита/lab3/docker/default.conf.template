@@ -1,0 +1,22 @@
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    # API бэкенда: тот же origin, CORS не нужен.
+    location /api/ {
+        proxy_pass ${API_UPSTREAM};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # Файлы сборки с хэшем в имени кэшируются надолго.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # History-режим vue-router: неизвестные пути отдают index.html.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

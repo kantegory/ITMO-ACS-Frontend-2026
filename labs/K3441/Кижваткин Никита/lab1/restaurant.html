@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TableBook — Пхали-Хинкали</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+          <svg class="icon"><use href="img/sprite.svg#logo"></use></svg>TableBook
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Рестораны</a></li>
+            <li class="nav-item"><a class="nav-link" href="bookings.html">Мои брони</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="profile.html">
+              <svg class="icon"><use href="img/sprite.svg#user"></use></svg> Кабинет
+            </a>
+            <a class="btn btn-accent" href="login.html">Войти</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Рестораны</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Пхали-Хинкали</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div id="photos" class="carousel slide rounded-4 overflow-hidden mb-4" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#photos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Фото 1"></button>
+            <button type="button" data-bs-target="#photos" data-bs-slide-to="1" aria-label="Фото 2"></button>
+            <button type="button" data-bs-target="#photos" data-bs-slide-to="2" aria-label="Фото 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="cover cover-lg cover-georgian"><svg class="icon"><use href="img/sprite.svg#dish"></use></svg></div></div>
+            <div class="carousel-item"><div class="cover cover-lg cover-italian"><svg class="icon"><use href="img/sprite.svg#dish"></use></svg></div></div>
+            <div class="carousel-item"><div class="cover cover-lg cover-lebanese"><svg class="icon"><use href="img/sprite.svg#dish"></use></svg></div></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#photos" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Назад</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#photos" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span><span class="visually-hidden">Вперёд</span>
+          </button>
+        </div>
+
+        <h1 class="h2">Пхали-Хинкали</h1>
+        <p class="d-flex flex-wrap gap-3 text-muted-tb">
+          <span class="rating"><svg class="icon"><use href="img/sprite.svg#star"></use></svg> 4.7</span>
+          <span><svg class="icon"><use href="img/sprite.svg#pin"></use></svg> Санкт-Петербург, Большая Морская, 27</span>
+          <span class="price-level">₽₽<span class="off">₽₽</span></span>
+        </p>
+        <p>Грузинская кухня: хинкали ручной лепки, хачапури из тандыра и домашнее вино. Уютный зал на 60 гостей в центре города.</p>
+
+        <ul class="nav nav-tabs mt-4" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#menu" type="button" role="tab">Меню</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">Отзывы (3)</button></li>
+        </ul>
+        <div class="tab-content card border-top-0 rounded-top-0 p-3 mb-4">
+          <div class="tab-pane fade show active" id="menu" role="tabpanel">
+            <div class="menu-item d-flex justify-content-between py-2"><div><strong>Хинкали с говядиной</strong><div class="small text-muted-tb">1 шт., бульон внутри</div></div><span class="fw-semibold">90 ₽</span></div>
+            <div class="menu-item d-flex justify-content-between py-2"><div><strong>Хачапури по-аджарски</strong><div class="small text-muted-tb">С яйцом и сливочным маслом</div></div><span class="fw-semibold">590 ₽</span></div>
+            <div class="menu-item d-flex justify-content-between py-2"><div><strong>Пхали ассорти</strong><div class="small text-muted-tb">Шпинат, свёкла, фасоль с орехами</div></div><span class="fw-semibold">520 ₽</span></div>
+            <div class="menu-item d-flex justify-content-between py-2"><div><strong>Чашушули</strong><div class="small text-muted-tb">Острая тушёная говядина</div></div><span class="fw-semibold">720 ₽</span></div>
+          </div>
+          <div class="tab-pane fade" id="reviews" role="tabpanel">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><strong>Анна</strong><span class="rating"><svg class="icon"><use href="img/sprite.svg#star"></use></svg> 5</span></div>
+              <p class="mb-1">Лучшие хинкали в городе, обязательно вернёмся.</p>
+              <small class="text-muted-tb">12 ноября 2026</small>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><strong>Дмитрий</strong><span class="rating"><svg class="icon"><use href="img/sprite.svg#star"></use></svg> 4</span></div>
+              <p class="mb-1">Вкусно, но в пятницу вечером шумно.</p>
+              <small class="text-muted-tb">3 ноября 2026</small>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between"><strong>Ольга</strong><span class="rating"><svg class="icon"><use href="img/sprite.svg#star"></use></svg> 5</span></div>
+              <p class="mb-1">Отличный сервис, столик ждал нас без опозданий.</p>
+              <small class="text-muted-tb">28 октября 2026</small>
+            </div>
+            <hr>
+            <form id="review-form">
+              <h2 class="h6">Оставить отзыв</h2>
+              <div class="row g-2">
+                <div class="col-sm-3">
+                  <label class="visually-hidden" for="review-rating">Оценка</label>
+                  <select class="form-select" id="review-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+                </div>
+                <div class="col-sm-9">
+                  <label class="visually-hidden" for="review-text">Текст отзыва</label>
+                  <input class="form-control" id="review-text" placeholder="Ваши впечатления" required>
+                </div>
+              </div>
+              <button class="btn btn-outline-secondary btn-sm mt-2" type="submit">Отправить</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card shadow-sm filters">
+          <div class="card-body">
+            <h2 class="h5">Забронировать столик</h2>
+            <p class="small text-muted-tb">Вместимость зала — 60 гостей. Бронь подтверждается сразу.</p>
+            <button class="btn btn-accent w-100" data-bs-toggle="modal" data-bs-target="#booking-modal">
+              <svg class="icon"><use href="img/sprite.svg#calendar"></use></svg> Выбрать время
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="modal fade" id="booking-modal" tabindex="-1" aria-labelledby="booking-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="booking-form">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="booking-title">Бронирование: Пхали-Хинкали</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-2">
+              <div class="col-6"><label class="form-label" for="b-date">Дата</label><input class="form-control" id="b-date" type="date" required></div>
+              <div class="col-6"><label class="form-label" for="b-time">Время</label><input class="form-control" id="b-time" type="time" value="19:00" required></div>
+              <div class="col-12"><label class="form-label" for="b-guests">Гостей</label><input class="form-control" id="b-guests" type="number" min="1" max="20" value="2" required></div>
+              <div class="col-12"><label class="form-label" for="b-comment">Комментарий</label><textarea class="form-control" id="b-comment" rows="2" placeholder="Например, столик у окна"></textarea></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-accent">Забронировать</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast text-bg-success" role="status" aria-live="polite">
+        <div class="toast-body">Столик забронирован! Детали — в разделе «Мои брони».</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4">
+    <div class="container small">© 2026 TableBook — бронирование столиков в ресторанах</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
