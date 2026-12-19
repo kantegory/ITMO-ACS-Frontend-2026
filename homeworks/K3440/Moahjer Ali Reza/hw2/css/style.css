@@ -1,0 +1,64 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.carpet-img {
+    height: 160px;
+    background-color: #dee2e6;
+}
+
+.carpet-img-big {
+    height: 320px;
+    background-color: #dee2e6;
+}
+
+/* ---------- доступность ---------- */
+
+/* ссылки и вспомогательный текст с достаточным контрастом (≥ 4.5:1) на сером фоне */
+a {
+    color: #0a58ca;
+}
+
+.text-muted {
+    color: #495057 !important;
+}
+
+.required-mark {
+    color: #b02a37;
+}
+
+/* красная контурная кнопка: стандартный цвет Bootstrap не проходит по контрасту */
+.btn-outline-danger {
+    --bs-btn-color: #b02a37;
+    --bs-btn-border-color: #b02a37;
+    --bs-btn-hover-bg: #b02a37;
+    --bs-btn-hover-border-color: #b02a37;
+    --bs-btn-active-bg: #b02a37;
+    --bs-btn-active-border-color: #b02a37;
+}
+
+/* заметный фокус при навигации с клавиатуры */
+:focus-visible {
+    outline: 3px solid #0a58ca;
+    outline-offset: 2px;
+}
+
+.navbar :focus-visible {
+    outline-color: #fff;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* ссылка «Перейти к основному содержимому» появляется при фокусе */
+.skip-link:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    border: 2px solid #0a58ca;
+    border-radius: 0.25rem;
+}
