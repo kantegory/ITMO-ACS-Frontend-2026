@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаборатория метрик</title>
+  <link rel="stylesheet" href="/bootstrap.css"><link rel="stylesheet" href="/shared/style.css">
+</head>
+<body>
+<header><nav aria-label="Основная навигация">
+<strong><svg aria-hidden="true"><use href="/shared/icons.svg#chart"/></svg>Лаборатория метрик</strong>
+<a class="btn" href="#list">Запуски</a><a class="btn" href="#profile">Кабинет</a>
+<button id="theme" class="btn"><svg aria-hidden="true"><use href="/shared/icons.svg#theme"/></svg>Тема</button>
+</nav></header>
+<main class="wrap">
+<div class="overline" id="stage"></div>
+<section id="auth" class="panel auth" hidden>
+<h1 id="title">Вход</h1>
+<form><label for="alias">Псевдоним</label><input class="form-control mb-3" id="alias" autocomplete="username" pattern="[A-Za-z0-9_\-]{3,20}" required>
+<label for="pass">Пароль</label><input class="form-control mb-3" id="pass" type="password" autocomplete="current-password" required minlength="8" maxlength="100">
+<p>Используйте вымышленные данные. Псевдоним от 3 до 20 латинских букв или цифр, пароль от 8 символов.</p>
+<button class="btn primary w-100 mb-3" id="submit">Войти</button></form>
+<a id="switch" href="#register">Регистрация</a>
+</section>
+<section id="profile" class="panel auth" hidden><h1>Личный кабинет</h1><p id="who"></p>
+<a class="btn primary" href="#list">К запускам</a> <button class="btn" id="out">Выйти</button></section>
+<section id="list" hidden>
+<h1>Запуски моделей</h1><p>Выберите две версии одной серии. Первая станет базой сравнения.</p>
+<form class="row g-3 align-items-end mb-4" id="filters">
+<div class="col-12 col-md-6"><label for="q">Поиск по названию</label><input type="search" id="q" class="form-control" placeholder="Например, Atlas"></div>
+<div class="col-12 col-md-4"><label for="kind">Тип данных</label><select id="kind" class="form-select"><option value="">Все типы</option><option>Текст</option><option>Изображения</option><option>Аудио</option></select></div>
+<div class="col-12 col-md-2"><button class="btn primary w-100">Найти</button></div></form>
+<div class="panel results"><table><caption class="visually-hidden">Запуски и результаты</caption>
+<thead><tr><th>Модель</th><th class="optional">Данные</th><th class="optional">Шаг</th><th>Точность</th><th>Время</th></tr></thead>
+<tbody></tbody></table></div>
+<div class="resultbar"><span role="status" id="count"></span><button class="btn primary" id="compare" disabled>Сравнить</button></div>
+<div class="alertline" id="summary" hidden></div>
+</section>
+<p role="alert" id="error" class="mt-3"></p>
+</main><script type="module" src="/lab1/main.js"></script>
+</body></html>

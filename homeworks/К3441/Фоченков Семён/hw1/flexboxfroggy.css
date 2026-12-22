@@ -1,0 +1,133 @@
+/* Flexbox Froggy. Каждое правило относится к отдельному уровню. */
+
+/* Уровень 1 */
+#pond {
+  justify-content: flex-end;
+}
+
+/* Уровень 2 */
+#pond {
+  justify-content: center;
+}
+
+/* Уровень 3 */
+#pond {
+  justify-content: space-around;
+}
+
+/* Уровень 4 */
+#pond {
+  justify-content: space-between;
+}
+
+/* Уровень 5 */
+#pond {
+  align-items: flex-end;
+}
+
+/* Уровень 6 */
+#pond {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Уровень 7 */
+#pond {
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+/* Уровень 8 */
+#pond {
+  flex-direction: row-reverse;
+}
+
+/* Уровень 9 */
+#pond {
+  flex-direction: column;
+}
+
+/* Уровень 10 */
+#pond {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Уровень 11 */
+#pond {
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Уровень 12 */
+#pond {
+  flex-direction: column-reverse;
+  justify-content: space-between;
+}
+
+/* Уровень 13 */
+#pond {
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Уровень 14 */
+.yellow {
+  order: 1;
+}
+
+/* Уровень 15 */
+.red {
+  order: -1;
+}
+
+/* Уровень 16 */
+.yellow {
+  align-self: flex-end;
+}
+
+/* Уровень 17 */
+.yellow {
+  order: 1;
+  align-self: flex-end;
+}
+
+/* Уровень 18 */
+#pond {
+  flex-wrap: wrap;
+}
+
+/* Уровень 19 */
+#pond {
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+/* Уровень 20 */
+#pond {
+  flex-flow: column wrap;
+}
+
+/* Уровень 21 */
+#pond {
+  align-content: flex-start;
+}
+
+/* Уровень 22 */
+#pond {
+  align-content: flex-end;
+}
+
+/* Уровень 23 */
+#pond {
+  flex-direction: column-reverse;
+  align-content: center;
+}
+
+/* Уровень 24 */
+#pond {
+  flex-flow: column-reverse wrap-reverse;
+  justify-content: center;
+  align-content: space-between;
+}

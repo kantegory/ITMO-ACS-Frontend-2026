@@ -1,0 +1,113 @@
+{
+  "version": "12.8.2",
+  "score": 1,
+  "title": 1,
+  "final": "http://127.0.0.1:4181/app/#/",
+  "failed": [],
+  "audits": [
+    {
+      "id": "aria-allowed-attr",
+      "score": 1
+    },
+    {
+      "id": "aria-allowed-role",
+      "score": 1
+    },
+    {
+      "id": "aria-conditional-attr",
+      "score": 1
+    },
+    {
+      "id": "aria-deprecated-role",
+      "score": 1
+    },
+    {
+      "id": "aria-hidden-body",
+      "score": 1
+    },
+    {
+      "id": "aria-hidden-focus",
+      "score": 1
+    },
+    {
+      "id": "aria-prohibited-attr",
+      "score": 1
+    },
+    {
+      "id": "aria-required-attr",
+      "score": 1
+    },
+    {
+      "id": "aria-roles",
+      "score": 1
+    },
+    {
+      "id": "aria-valid-attr-value",
+      "score": 1
+    },
+    {
+      "id": "aria-valid-attr",
+      "score": 1
+    },
+    {
+      "id": "button-name",
+      "score": 1
+    },
+    {
+      "id": "color-contrast",
+      "score": 1
+    },
+    {
+      "id": "document-title",
+      "score": 1
+    },
+    {
+      "id": "heading-order",
+      "score": 1
+    },
+    {
+      "id": "html-has-lang",
+      "score": 1
+    },
+    {
+      "id": "html-lang-valid",
+      "score": 1
+    },
+    {
+      "id": "label",
+      "score": 1
+    },
+    {
+      "id": "link-name",
+      "score": 1
+    },
+    {
+      "id": "meta-viewport",
+      "score": 1
+    },
+    {
+      "id": "select-name",
+      "score": 1
+    },
+    {
+      "id": "table-duplicate-name",
+      "score": 1
+    },
+    {
+      "id": "target-size",
+      "score": 1
+    },
+    {
+      "id": "td-headers-attr",
+      "score": 1
+    },
+    {
+      "id": "table-fake-caption",
+      "score": 1
+    },
+    {
+      "id": "td-has-header",
+      "score": 1
+    }
+  ]
+}

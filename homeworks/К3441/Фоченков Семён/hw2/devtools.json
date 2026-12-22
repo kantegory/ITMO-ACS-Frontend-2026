@@ -1,0 +1,24 @@
+{
+  "browser": "Firefox 153.0",
+  "tool": "Firefox DevTools Accessibility Inspector",
+  "screen": "Сравнение Atlas A и Atlas B",
+  "types": [
+    "CONTRAST",
+    "KEYBOARD",
+    "TEXT_LABEL"
+  ],
+  "status": "completed",
+  "focusCheck": {
+    "on": {
+      "focused": true,
+      "outline": "rgb(189, 75, 0) solid 3px",
+      "offset": "3px"
+    },
+    "off": {
+      "focused": false,
+      "outline": "rgb(255, 255, 255) 3px",
+      "offset": "0px"
+    }
+  },
+  "findings": []
+}

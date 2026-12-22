@@ -1,0 +1,8 @@
+{"models":[
+  {"id":1,"name":"Atlas A","kind":"Текст","step":1200,"quality":82,"latency":94},
+  {"id":2,"name":"Atlas B","kind":"Текст","step":1800,"quality":86,"latency":108},
+  {"id":3,"name":"Orbit A","kind":"Изображения","step":600,"quality":76,"latency":52},
+  {"id":4,"name":"Orbit B","kind":"Изображения","step":900,"quality":81,"latency":49},
+  {"id":5,"name":"Echo A","kind":"Аудио","step":2400,"quality":89,"latency":130},
+  {"id":6,"name":"Echo B","kind":"Аудио","step":3000,"quality":88,"latency":115}
+]}

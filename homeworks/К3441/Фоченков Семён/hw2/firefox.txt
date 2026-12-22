@@ -1,0 +1,53 @@
+- banner:
+  - navigation "Основная навигация":
+    - strong: Лаборатория метрик
+    - link "Запуски":
+      - /url: "#/"
+    - link "Кабинет":
+      - /url: "#/profile"
+    - button "Тёмная тема"
+- main:
+  - text: 03 / Каталог экспериментов
+  - heading "Запуски моделей" [level=1]
+  - paragraph: Выберите две версии одной серии. Первая станет базой сравнения.
+  - text: Поиск по названию
+  - searchbox "Поиск по названию": Atlas
+  - text: Тип данных
+  - combobox "Тип данных":
+    - option "Все типы"
+    - option "Текст" [selected]
+    - option "Изображения"
+    - option "Аудио"
+  - button "Найти"
+  - button "Сбросить"
+  - table "Результаты измерений по запускам моделей":
+    - caption: Результаты измерений по запускам моделей
+    - rowgroup:
+      - row "Модель Данные Шаг Точность Время":
+        - columnheader "Модель"
+        - columnheader "Данные"
+        - columnheader "Шаг"
+        - columnheader "Точность"
+        - columnheader "Время"
+    - rowgroup:
+      - row "Atlas A Текст 1200 82 % 94 мс":
+        - cell "Atlas A":
+          - checkbox "Atlas A" [checked]
+          - text: Atlas A
+        - cell "Текст"
+        - cell "1200"
+        - cell "82 %"
+        - cell "94 мс"
+      - row "Atlas B Текст 1800 86 % 108 мс":
+        - cell "Atlas B":
+          - checkbox "Atlas B" [checked]
+          - text: Atlas B
+        - cell "Текст"
+        - cell "1800"
+        - cell "86 %"
+        - cell "108 мс"
+  - status: Найдено 2 · Выбрано 2 из 2
+  - button "Сравнить"
+  - heading "Atlas B относительно Atlas A" [level=2]
+  - text: Точность +4 п. п. Время ответа +14 мс
+  - paragraph: Чем выше точность и меньше время ответа, тем лучше.
