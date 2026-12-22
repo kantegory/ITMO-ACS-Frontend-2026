@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="RESERVA — поиск ресторанов и бронирование столиков в Санкт-Петербурге." name="description"/>
+  <title>
+   RESERVA — рестораны и бронирование столиков
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <script defer="" src="assets/js/app.js">
+  </script>
+ </head>
+ <body data-page="search">
+  <header class="site-header">
+   <div class="container header-inner">
+    <a aria-label="RESERVA, главная" class="brand" href="index.html">
+     RESERVA
+    </a>
+    <nav aria-label="Основная навигация" class="header-nav" id="site-navigation">
+     <a aria-current="page" href="index.html">
+      Рестораны
+     </a>
+     <a href="bookings.html">
+      Мои бронирования
+     </a>
+     <a href="profile.html">
+      Личный кабинет
+     </a>
+    </nav>
+    <div class="header-actions">
+     <a class="button button-outline button-sm" href="login.html">
+      Войти
+     </a>
+     <a class="button button-primary button-sm" href="register.html">
+      Регистрация
+     </a>
+    </div>
+    <button aria-controls="site-navigation" aria-expanded="false" aria-label="Открыть меню" class="mobile-menu" type="button">
+     ☰
+    </button>
+   </div>
+  </header>
+  <main>
+   <section aria-labelledby="hero-title" class="hero container">
+    <div class="hero-panel">
+     <div class="hero-content">
+      <span class="eyebrow">
+       Санкт-Петербург
+      </span>
+      <h1 id="hero-title">
+       Рестораны и бронирование столиков
+      </h1>
+      <p>
+       Выберите ресторан по кухне, району и среднему чеку. Сохраните бронирование в личном кабинете.
+      </p>
+      <a class="button button-primary" href="#restaurants">
+       Смотреть рестораны
+      </a>
+     </div>
+     <div class="hero-art">
+      <img alt="Зал ресторана" src="assets/images/osteria.png"/>
+     </div>
+    </div>
+    <form aria-label="Быстрый поиск ресторанов" class="search-bar" id="hero-search">
+     <div class="field">
+      <span aria-hidden="true" class="field-icon">
+       ⌕
+      </span>
+      <div>
+       <label for="search-query">
+        Ресторан или кухня
+       </label>
+       <input id="search-query" placeholder="Название или кухня" type="search"/>
+      </div>
+     </div>
+     <div class="field">
+      <span aria-hidden="true" class="field-icon">
+       ⌖
+      </span>
+      <div>
+       <label for="hero-location">
+        Район
+       </label>
+       <select id="hero-location">
+        <option value="">
+         Любой район
+        </option>
+        <option value="Центр">
+         Центр
+        </option>
+        <option value="Петроградская">
+         Петроградская
+        </option>
+        <option value="Васильевский остров">
+         Васильевский остров
+        </option>
+       </select>
+      </div>
+     </div>
+     <div class="field">
+      <span aria-hidden="true" class="field-icon">
+       ♧
+      </span>
+      <div>
+       <label for="hero-cuisine">
+        Кухня
+       </label>
+       <select id="hero-cuisine">
+        <option value="">
+         Любая кухня
+        </option>
+        <option value="Итальянская">
+         Итальянская
+        </option>
+        <option value="Авторская">
+         Авторская
+        </option>
+        <option value="Европейская">
+         Европейская
+        </option>
+       </select>
+      </div>
+     </div>
+     <button class="button button-primary" type="submit">
+      Найти столик
+     </button>
+    </form>
+   </section>
+   <section aria-labelledby="restaurants-title" class="section container" id="restaurants">
+    <div class="section-head">
+     <div>
+      <span class="eyebrow">
+       Каталог
+      </span>
+      <h2 id="restaurants-title">
+       Рестораны
+      </h2>
+     </div>
+    </div>
+    <div class="catalog-layout">
+     <aside aria-labelledby="filters-title" class="filter-panel">
+      <h3 id="filters-title">
+       Фильтры
+      </h3>
+      <form id="filters-form">
+       <div class="filter-group">
+        <h4>
+         Кухня
+        </h4>
+        <label>
+         <input name="cuisine" type="checkbox" value="Итальянская"/>
+         Итальянская
+        </label>
+        <label>
+         <input name="cuisine" type="checkbox" value="Авторская"/>
+         Авторская
+        </label>
+        <label>
+         <input name="cuisine" type="checkbox" value="Европейская"/>
+         Европейская
+        </label>
+       </div>
+       <div class="filter-group">
+        <h4>
+         Район
+        </h4>
+        <select aria-label="Выбрать район" name="location">
+         <option value="">
+          Все районы
+         </option>
+         <option value="Центр">
+          Центр
+         </option>
+         <option value="Петроградская">
+          Петроградская
+         </option>
+         <option value="Васильевский остров">
+          Васильевский остров
+         </option>
+        </select>
+       </div>
+       <div class="filter-group">
+        <h4>
+         Средний чек на человека
+        </h4>
+        <label>
+         <input name="price" type="checkbox" value="1500"/>
+         До 1 500 ₽
+        </label>
+        <label>
+         <input name="price" type="checkbox" value="2500"/>
+         До 2 500 ₽
+        </label>
+        <label>
+         <input name="price" type="checkbox" value="4000"/>
+         До 4 000 ₽
+        </label>
+       </div>
+       <button class="filter-reset" type="reset">
+        Сбросить фильтры
+       </button>
+      </form>
+     </aside>
+     <div>
+      <div class="results-top">
+       <h3>
+        Все места
+       </h3>
+       <span aria-live="polite" id="result-count">
+        4 ресторана
+       </span>
+      </div>
+      <div class="cards-grid" id="restaurant-list">
+       <article class="restaurant-card" data-cuisine="Авторская" data-location="Петроградская" data-name="Листва" data-price="2400">
+        <div class="card-art">
+         <img alt="Зелёная терраса ресторана Листва" src="assets/images/terrace.png"/>
+        </div>
+        <div class="card-body">
+         <div class="card-title-row">
+          <h4>
+           <a href="restaurant.html">
+            Листва
+           </a>
+          </h4>
+          <span class="rating">
+           ★ 4,9
+          </span>
+         </div>
+         <p class="card-meta">
+          Авторская кухня · Петроградская · 2 400 ₽
+         </p>
+         <div class="card-footer">
+          <a aria-label="Подробнее о ресторане Листва" href="restaurant.html">
+           Подробнее
+          </a>
+         </div>
+        </div>
+       </article>
+       <article class="restaurant-card" data-cuisine="Итальянская" data-location="Центр" data-name="Остерия" data-price="1800">
+        <div class="card-art">
+         <img alt="Зал итальянского ресторана Остерия" src="assets/images/osteria.png"/>
+        </div>
+        <div class="card-body">
+         <div class="card-title-row">
+          <h4>
+           <a href="restaurant.html?place=osteria">
+            Остерия
+           </a>
+          </h4>
+          <span class="rating">
+           ★ 4,8
+          </span>
+         </div>
+         <p class="card-meta">
+          Итальянская кухня · Центр · 1 800 ₽
+         </p>
+         <div class="card-footer">
+          <a aria-label="Подробнее о ресторане Остерия" href="restaurant.html?place=osteria">
+           Подробнее
+          </a>
+         </div>
+        </div>
+       </article>
+       <article class="restaurant-card" data-cuisine="Европейская" data-location="Васильевский остров" data-name="Тихий вечер" data-price="2900">
+        <div class="card-art">
+         <img alt="Вечерний зал ресторана Тихий вечер" src="assets/images/supper.png"/>
+        </div>
+        <div class="card-body">
+         <div class="card-title-row">
+          <h4>
+           <a href="restaurant.html?place=supper">
+            Тихий вечер
+           </a>
+          </h4>
+          <span class="rating">
+           ★ 4,9
+          </span>
+         </div>
+         <p class="card-meta">
+          Европейская кухня · Васильевский остров · 2 900 ₽
+         </p>
+         <div class="card-footer">
+          <a aria-label="Подробнее о ресторане Тихий вечер" href="restaurant.html?place=supper">
+           Подробнее
+          </a>
+         </div>
+        </div>
+       </article>
+       <article class="restaurant-card" data-cuisine="Европейская" data-location="Центр" data-name="Мята" data-price="1400">
+        <div class="card-art">
+         <img alt="Терраса ресторана Мята" src="assets/images/terrace.png"/>
+        </div>
+        <div class="card-body">
+         <div class="card-title-row">
+          <h4>
+           <a href="restaurant.html?place=mint">
+            Мята
+           </a>
+          </h4>
+          <span class="rating">
+           ★ 4,7
+          </span>
+         </div>
+         <p class="card-meta">
+          Европейская кухня · Центр · 1 400 ₽
+         </p>
+         <div class="card-footer">
+          <a aria-label="Подробнее о ресторане Мята" href="restaurant.html?place=mint">
+           Подробнее
+          </a>
+         </div>
+        </div>
+       </article>
+      </div>
+      <div class="empty-state" id="empty-state" role="status">
+       <h3>
+        Ничего не найдено
+       </h3>
+       <p class="muted">
+        Измените параметры поиска.
+       </p>
+       <button class="button button-outline" id="empty-reset" type="button">
+        Сбросить фильтры
+       </button>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer">
+   <div class="container">
+    <div class="footer-grid">
+     <div>
+      <a class="brand" href="index.html">
+       RESERVA
+      </a>
+      <p>
+       Сервис бронирования ресторанов. Учебный проект ИТМО.
+      </p>
+     </div>
+     <div>
+      <h3>
+       Сервис
+      </h3>
+      <a href="index.html#restaurants">
+       Рестораны
+      </a>
+      <a href="bookings.html">
+       Мои бронирования
+      </a>
+     </div>
+     <div>
+      <h3>
+       Аккаунт
+      </h3>
+      <a href="login.html">
+       Вход
+      </a>
+      <a href="register.html">
+       Регистрация
+      </a>
+      <a href="profile.html">
+       Личный кабинет
+      </a>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <span>
+      © 2026 RESERVA
+     </span>
+    </div>
+   </div>
+  </footer>
+  <div aria-live="polite" class="toast-message" id="toast-message" role="status">
+  </div>
+ </body>
+</html>

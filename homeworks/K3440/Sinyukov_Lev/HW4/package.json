@@ -1,0 +1,14 @@
+{
+  "name": "reserva-hw4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RESERVA HW4: shared SVG icon sprite and independent API",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}
+

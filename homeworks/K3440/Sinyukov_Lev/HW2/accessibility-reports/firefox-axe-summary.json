@@ -1,0 +1,74 @@
+[
+  {
+    "page": "index",
+    "url": "http://localhost:3847/index.html",
+    "violations": [],
+    "passes": 26,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ]
+  },
+  {
+    "page": "restaurant",
+    "url": "http://localhost:3847/restaurant.html",
+    "violations": [],
+    "passes": 28,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ]
+  },
+  {
+    "page": "login",
+    "url": "http://localhost:3847/login.html",
+    "violations": [],
+    "passes": 23,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 2
+      }
+    ]
+  },
+  {
+    "page": "register",
+    "url": "http://localhost:3847/register.html",
+    "violations": [],
+    "passes": 24,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 2
+      }
+    ]
+  },
+  {
+    "page": "profile",
+    "url": "http://localhost:3847/profile.html",
+    "violations": [],
+    "passes": 24,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ]
+  },
+  {
+    "page": "bookings",
+    "url": "http://localhost:3847/bookings.html",
+    "violations": [],
+    "passes": 21,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 3
+      }
+    ]
+  }
+]
