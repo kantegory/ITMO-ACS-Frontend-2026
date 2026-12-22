@@ -14,13 +14,23 @@ const routes = [
   { path: '/', component: HomePage, meta: { title: 'Рестораны' } },
   { path: '/restaurants/:id', component: RestaurantPage, meta: { title: 'Ресторан' } },
   { path: '/login', component: AuthPage, props: { mode: 'login' }, meta: { title: 'Вход' } },
-  { path: '/register', component: AuthPage, props: { mode: 'register' }, meta: { title: 'Регистрация' } },
+  {
+    path: '/register',
+    component: AuthPage,
+    props: { mode: 'register' },
+    meta: { title: 'Регистрация' },
+  },
   { path: '/profile', component: ProfilePage, meta: { title: 'Личный кабинет', auth: true } },
-  { path: '/:pathMatch(.*)*', redirect: '/' }
+  { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
-const router = createRouter({ history: createWebHistory(), routes, scrollBehavior: to => to.hash ? { el: to.hash, behavior: 'smooth' } : { top: 0 } });
-router.beforeEach(to => {
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, behavior: 'smooth' } : { top: 0 }),
+});
+router.beforeEach((to) => {
   document.title = `${to.meta.title || 'Столик'} — Столик`;
-  if (to.meta.auth && !useAuth().user.value) return { path: '/login', query: { next: to.fullPath } };
+  if (to.meta.auth && !useAuth().user.value)
+    return { path: '/login', query: { next: to.fullPath } };
 });
 createApp(App).use(router).mount('#app');
