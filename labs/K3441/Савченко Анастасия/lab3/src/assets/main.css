@@ -1,0 +1,82 @@
+:root {
+  --bg-color: #ffffff;
+  --surface-color: #f8f9fa;
+  --surface-rgb: 248, 249, 250;
+  --text-color: #212529;
+  --muted-color: #5c636a;
+  --border-color: #dee2e6;
+  --link-color: #0a58ca;
+  --link-rgb: 10, 88, 202;
+  --price-color: #146c43;
+}
+
+:root[data-theme="dark"] {
+  --bg-color: #1b1e23;
+  --surface-color: #262a31;
+  --surface-rgb: 38, 42, 49;
+  --text-color: #e9ecef;
+  --muted-color: #adb5bd;
+  --border-color: #3d434c;
+  --link-color: #8bb9fe;
+  --link-rgb: 139, 185, 254;
+  --price-color: #75b798;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .btn-close,
+:root[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+:root[data-theme="dark"] img {
+  filter: brightness(0.8);
+}
+
+body {
+  --bs-body-bg: var(--bg-color);
+  --bs-body-color: var(--text-color);
+  --bs-emphasis-color: var(--text-color);
+  --bs-secondary-color: var(--muted-color);
+  --bs-tertiary-bg: var(--surface-color);
+  --bs-tertiary-bg-rgb: var(--surface-rgb);
+  --bs-border-color: var(--border-color);
+  --bs-border-color-translucent: var(--border-color);
+  --bs-link-color: var(--link-color);
+  --bs-link-color-rgb: var(--link-rgb);
+  --bs-link-hover-color-rgb: var(--link-rgb);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.navbar {
+  --bs-navbar-color: var(--muted-color);
+  --bs-navbar-hover-color: var(--text-color);
+  --bs-navbar-active-color: var(--text-color);
+  --bs-navbar-brand-color: var(--text-color);
+  --bs-navbar-brand-hover-color: var(--text-color);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--text-color);
+  --bs-btn-border-color: var(--text-color);
+  --bs-btn-hover-color: var(--bg-color);
+  --bs-btn-hover-bg: var(--text-color);
+  --bs-btn-hover-border-color: var(--text-color);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--link-color);
+  --bs-btn-border-color: var(--link-color);
+}
+
+.text-secondary {
+  color: var(--muted-color) !important;
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+  stroke: currentColor;
+  fill: none;
+}
