@@ -1,0 +1,327 @@
+{
+  "users": [
+    {
+      "email": "anna@example.com",
+      "password": "$2a$10$bfH6BV5aAE6s3evV0eTte.jeYkg3P6B6ckgclb/wWDN7GXqlZ3J.m",
+      "name": "Анна Смирнова",
+      "phone_num": "+7 900 123-45-67",
+      "id": 1
+    }
+  ],
+  "restaurants": [
+    {
+      "id": 1,
+      "name": "Trattoria Roma",
+      "city": "Санкт-Петербург",
+      "address": "Невский пр., 10",
+      "cuisine": "Итальянская",
+      "price": "₽₽",
+      "rating": 4.7,
+      "opening_time": "12:00",
+      "closing_time": "23:00",
+      "description": "Паста ручной работы и дровяная печь. Есть летняя терраса."
+    },
+    {
+      "id": 2,
+      "name": "Sakura",
+      "city": "Санкт-Петербург",
+      "address": "ул. Рубинштейна, 5",
+      "cuisine": "Японская",
+      "price": "₽₽₽",
+      "rating": 4.5,
+      "opening_time": "13:00",
+      "closing_time": "00:00",
+      "description": "Суши, роллы и рамен. Открытая кухня."
+    },
+    {
+      "id": 3,
+      "name": "Хачапури и вино",
+      "city": "Москва",
+      "address": "Тверская ул., 20",
+      "cuisine": "Грузинская",
+      "price": "₽",
+      "rating": 4.6,
+      "opening_time": "11:00",
+      "closing_time": "23:00",
+      "description": "Хачапури из печи и грузинские вина."
+    },
+    {
+      "id": 4,
+      "name": "Osteria Verde",
+      "city": "Санкт-Петербург",
+      "address": "Большая Конюшенная ул., 7",
+      "cuisine": "Итальянская",
+      "price": "₽₽",
+      "rating": 4.4,
+      "opening_time": "12:00",
+      "closing_time": "22:00",
+      "description": "Небольшая остерия с домашней кухней."
+    },
+    {
+      "id": 5,
+      "name": "Udon House",
+      "city": "Москва",
+      "address": "ул. Покровка, 12",
+      "cuisine": "Японская",
+      "price": "₽",
+      "rating": 4.3,
+      "opening_time": "11:00",
+      "closing_time": "22:00",
+      "description": "Удон и донбури, быстрые обеды."
+    },
+    {
+      "id": 6,
+      "name": "Мцхета",
+      "city": "Санкт-Петербург",
+      "address": "ул. Марата, 33",
+      "cuisine": "Грузинская",
+      "price": "₽₽",
+      "rating": 4.8,
+      "opening_time": "12:00",
+      "closing_time": "23:00",
+      "description": "Хинкали, шашлык и живая музыка по пятницам."
+    }
+  ],
+  "menu": [
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "name": "Брускетта с томатами",
+      "category": "Закуски",
+      "price": 390
+    },
+    {
+      "id": 2,
+      "restaurantId": 1,
+      "name": "Карбонара",
+      "category": "Основные блюда",
+      "price": 690
+    },
+    {
+      "id": 3,
+      "restaurantId": 1,
+      "name": "Пицца Маргарита",
+      "category": "Основные блюда",
+      "price": 650
+    },
+    {
+      "id": 4,
+      "restaurantId": 1,
+      "name": "Тирамису",
+      "category": "Десерты",
+      "price": 450
+    },
+    {
+      "id": 5,
+      "restaurantId": 2,
+      "name": "Филадельфия",
+      "category": "Роллы",
+      "price": 790
+    },
+    {
+      "id": 6,
+      "restaurantId": 2,
+      "name": "Тонкоцу рамен",
+      "category": "Супы",
+      "price": 650
+    },
+    {
+      "id": 7,
+      "restaurantId": 3,
+      "name": "Хачапури по-аджарски",
+      "category": "Выпечка",
+      "price": 520
+    },
+    {
+      "id": 8,
+      "restaurantId": 3,
+      "name": "Хинкали",
+      "category": "Основные блюда",
+      "price": 90
+    },
+    {
+      "id": 9,
+      "restaurantId": 4,
+      "name": "Лазанья",
+      "category": "Основные блюда",
+      "price": 620
+    },
+    {
+      "id": 10,
+      "restaurantId": 5,
+      "name": "Удон с говядиной",
+      "category": "Основные блюда",
+      "price": 490
+    },
+    {
+      "id": 11,
+      "restaurantId": 6,
+      "name": "Шашлык из баранины",
+      "category": "Основные блюда",
+      "price": 780
+    },
+    {
+      "id": 12,
+      "restaurantId": 6,
+      "name": "Пхали",
+      "category": "Закуски",
+      "price": 350
+    }
+  ],
+  "tables": [
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "name": "A1",
+      "place": "зал",
+      "seats": 2
+    },
+    {
+      "id": 2,
+      "restaurantId": 1,
+      "name": "A2",
+      "place": "зал",
+      "seats": 4
+    },
+    {
+      "id": 3,
+      "restaurantId": 1,
+      "name": "T1",
+      "place": "терраса",
+      "seats": 6
+    },
+    {
+      "id": 4,
+      "restaurantId": 2,
+      "name": "B1",
+      "place": "зал",
+      "seats": 2
+    },
+    {
+      "id": 5,
+      "restaurantId": 2,
+      "name": "B2",
+      "place": "у бара",
+      "seats": 4
+    },
+    {
+      "id": 6,
+      "restaurantId": 3,
+      "name": "C1",
+      "place": "зал",
+      "seats": 4
+    },
+    {
+      "id": 7,
+      "restaurantId": 4,
+      "name": "D1",
+      "place": "зал",
+      "seats": 2
+    },
+    {
+      "id": 8,
+      "restaurantId": 5,
+      "name": "E1",
+      "place": "зал",
+      "seats": 2
+    },
+    {
+      "id": 9,
+      "restaurantId": 6,
+      "name": "F1",
+      "place": "зал",
+      "seats": 4
+    },
+    {
+      "id": 10,
+      "restaurantId": 6,
+      "name": "F2",
+      "place": "веранда",
+      "seats": 8
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "userId": 0,
+      "author": "Мария",
+      "rating": 5,
+      "comment": "Очень вкусная карбонара, столик у окна дали без проблем."
+    },
+    {
+      "id": 2,
+      "restaurantId": 1,
+      "userId": 0,
+      "author": "Игорь",
+      "rating": 4,
+      "comment": "Вкусно, но в пятницу вечером шумно."
+    },
+    {
+      "id": 3,
+      "restaurantId": 6,
+      "userId": 0,
+      "author": "Ольга",
+      "rating": 5,
+      "comment": "Лучшие хинкали в городе."
+    },
+    {
+      "rating": 5,
+      "comment": "Вкусный рамен, быстро обслужили.",
+      "restaurantId": 2,
+      "userId": 1,
+      "author": "Анна Смирнова",
+      "id": 4
+    }
+  ],
+  "bookings": [
+    {
+      "reservation_date": "2026-12-20",
+      "reservation_start": "19:00",
+      "reservation_end": "21:00",
+      "guest_count": 2,
+      "tableId": 1,
+      "notes": "",
+      "restaurantId": 1,
+      "userId": 1,
+      "status": "pending",
+      "id": 1
+    },
+    {
+      "tableId": 4,
+      "guest_count": 2,
+      "restaurantId": 2,
+      "status": "confirmed",
+      "reservation_date": "2026-12-24",
+      "reservation_start": "20:00",
+      "reservation_end": "22:00",
+      "userId": 1,
+      "notes": "",
+      "id": 2
+    },
+    {
+      "tableId": 6,
+      "guest_count": 4,
+      "restaurantId": 3,
+      "status": "confirmed",
+      "reservation_date": "2026-11-28",
+      "reservation_start": "18:00",
+      "reservation_end": "20:00",
+      "userId": 1,
+      "notes": "",
+      "id": 3
+    },
+    {
+      "tableId": 3,
+      "guest_count": 6,
+      "restaurantId": 1,
+      "status": "cancelled",
+      "reservation_date": "2026-11-15",
+      "reservation_start": "13:00",
+      "reservation_end": "14:30",
+      "userId": 1,
+      "notes": "",
+      "id": 4
+    }
+  ]
+}
