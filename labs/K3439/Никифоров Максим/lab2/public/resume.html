@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Моё резюме — Vacancies</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/resume.js"></script>
+  </head>
+  <body>
+    <nav class="container toolbar">
+      <a class="navbar-brand fw-bold" href="index.html">Vacancies</a>
+      <div id="account"></div>
+    </nav>
+    <main class="container">
+      <p id="error" class="alert alert-danger" hidden></p>
+      <form id="resume" method="post" class="card p-4" hidden>
+        <h1>Моё резюме</h1>
+        <p id="identity" class="text-secondary"></p>
+        <label>Желаемая должность
+          <input class="form-control" name="title" required>
+        </label>
+        <label>Город
+          <input class="form-control" name="city" required>
+        </label>
+        <label>Навыки
+          <input class="form-control" name="skills" required>
+        </label>
+        <label>Опыт работы
+          <textarea class="form-control" name="experience" rows="4" required></textarea>
+        </label>
+        <button class="btn btn-success">Сохранить резюме</button>
+        <span id="saved" role="status"></span>
+      </form>
+    </main>
+  </body>
+</html>
