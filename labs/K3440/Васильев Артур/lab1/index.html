@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренировки — Ритм</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">К содержанию</a>
+  <header>
+    <nav class="container d-flex align-items-center" aria-label="Основная навигация">
+      <a class="logo" href="index.html">Ритм</a>
+      <a href="index.html" aria-current="page">Тренировки</a>
+      <a href="blog.html">Блог</a>
+      <a class="btn btn-dark ms-auto" id="user" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <div class="d-flex align-items-baseline gap-3">
+      <h1>Тренировки</h1>
+      <span id="count" role="status"></span>
+    </div>
+
+    <form id="filters" class="row g-3 align-items-end mb-4" aria-label="Поиск тренировок">
+      <div class="col-12 col-md-4">
+        <label for="search">Название</label>
+        <input id="search" class="form-control" type="search" placeholder="Например, кардио">
+      </div>
+      <div class="col-6 col-md">
+        <label for="level">Уровень</label>
+        <select id="level" class="form-select">
+          <option value="">Любой</option>
+          <option>Начальный</option>
+          <option>Средний</option>
+          <option>Продвинутый</option>
+        </select>
+      </div>
+      <div class="col-6 col-md">
+        <label for="type">Тип</label>
+        <select id="type" class="form-select">
+          <option value="">Все типы</option>
+          <option>Кардио</option>
+          <option>Силовая</option>
+          <option>Растяжка</option>
+          <option>Йога</option>
+        </select>
+      </div>
+      <div class="col-6 col-md">
+        <label for="minutes">Длительность</label>
+        <select id="minutes" class="form-select">
+          <option value="">Любая</option>
+          <option value="10">До 10 мин</option>
+          <option value="15">До 15 мин</option>
+          <option value="20">До 20 мин</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-auto">
+        <button type="reset" class="btn btn-outline-dark w-100">Сбросить</button>
+      </div>
+    </form>
+
+    <div id="results" class="row g-4"></div>
+    <template id="card">
+      <article class="col-sm-6 col-lg-4">
+        <a class="workout" href="workout.html">
+          <div class="cover">
+            <img alt="" width="800" height="480">
+            <span class="time"></span>
+          </div>
+          <p class="meta"></p>
+          <h2></h2>
+        </a>
+      </article>
+    </template>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>
