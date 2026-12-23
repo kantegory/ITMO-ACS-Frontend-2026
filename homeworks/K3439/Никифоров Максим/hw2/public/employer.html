@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Мои вакансии — Vacancies</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/employer.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Основное меню" class="container toolbar">
+      <a class="navbar-brand fw-bold" href="index.html">Vacancies</a>
+      <div id="account"></div>
+    </nav>
+    <main class="container">
+      <p id="error" role="alert" class="alert alert-danger" hidden></p>
+      <section id="office" hidden>
+        <h1>Мои вакансии</h1>
+        <p id="identity" class="text-break"></p>
+        <button id="create" class="btn btn-success mb-3">Добавить вакансию</button>
+        <div id="notice" role="status"></div>
+        <div id="jobs"></div>
+      </section>
+
+      <div class="modal" id="editor" tabindex="-1" aria-labelledby="editor-title">
+        <div class="modal-dialog">
+          <form id="job" class="modal-content p-3">
+            <h2 class="h4" id="editor-title">Новая вакансия</h2>
+            <label>Должность
+              <input class="form-control" name="title" required>
+            </label>
+            <label>Город
+              <input class="form-control" name="city" required>
+            </label>
+            <label>Зарплата в месяц, ₽
+              <input class="form-control" type="number" min="1" name="salary" required>
+            </label>
+            <label>Отрасль
+              <select class="form-select" name="industry">
+                <option>IT</option>
+                <option>Дизайн</option>
+                <option>Маркетинг</option>
+                <option>Финансы</option>
+                <option>Образование</option>
+              </select>
+            </label>
+            <label>Опыт работы
+              <select class="form-select" name="experience">
+                <option>Без опыта</option>
+                <option>1–3 года</option>
+                <option>3–6 лет</option>
+                <option>Более 6 лет</option>
+              </select>
+            </label>
+            <label>Описание
+              <textarea class="form-control" name="description" required></textarea>
+            </label>
+            <label>Требования
+              <textarea class="form-control" name="requirements" required></textarea>
+            </label>
+            <span class="text-danger" id="problem" role="alert"></span>
+            <div>
+              <button type="submit" class="btn btn-success">Сохранить</button>
+              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

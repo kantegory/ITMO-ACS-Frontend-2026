@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Вакансии — Vacancies</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/index.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Основное меню" class="container toolbar">
+      <a class="navbar-brand fw-bold" href="index.html">Vacancies</a>
+      <div id="account"></div>
+    </nav>
+    <main class="container">
+      <p id="error" role="alert" class="alert alert-danger" hidden></p>
+      <h1>Поиск вакансий</h1>
+      <form id="filters" class="card p-3">
+        <div class="input-group">
+          <input class="form-control" type="search" name="q" placeholder="Должность или компания" aria-label="Должность или компания">
+          <button class="btn btn-success">Найти</button>
+        </div>
+        <div class="row g-2">
+          <label class="col-md-4">Отрасль
+            <select class="form-select" name="industry">
+              <option value="">Все отрасли</option>
+              <option>IT</option>
+              <option>Дизайн</option>
+              <option>Маркетинг</option>
+              <option>Финансы</option>
+              <option>Образование</option>
+            </select>
+          </label>
+          <label class="col-md-4">Зарплата от, ₽
+            <input class="form-control" type="number" name="salary" min="0">
+          </label>
+          <label class="col-md-4">Опыт работы
+            <select class="form-select" name="experience">
+              <option value="">Любой опыт</option>
+              <option>Без опыта</option>
+              <option>1–3 года</option>
+              <option>3–6 лет</option>
+              <option>Более 6 лет</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <h2 class="h5 mb-0" aria-live="polite">Вакансии (<span id="count"></span>)</h2>
+        <button class="btn btn-outline-dark btn-sm" type="reset" form="filters">Сбросить</button>
+      </div>
+      <div id="results"></div>
+    </main>
+  </body>
+</html>
